@@ -2,6 +2,7 @@
 // =============================================================================
 // File        : snn_accelerator_generic.v
 // Module      : snn_accelerator_generic
+// Author      : Koduru Yagnesh Kumar
 // Description : Technology-Independent, Parameterizable Multi-Core SNN Accelerator
 //               Targeting Generic ASIC (TSMC/GF/Samsung) and Multi-FPGA Architectures.
 //               Features:

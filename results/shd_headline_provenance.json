@@ -1,0 +1,65 @@
+{
+  "description": "Provenance index for the SHD accuracy figures quoted in README/EVIDENCE and on the portfolio site. Each entry names the original artifact (committed as produced by the run), the field that carries the number, and what is and is not recorded.",
+  "class": "SIMULATION (training and evaluation on the real Spiking Heidelberg Digits test split; no hardware)",
+  "indexed_on": "2026-12-01",
+  "dataset": "Spiking Heidelberg Digits (SHD), 20 classes, official test split",
+  "entries": [
+    {
+      "claim": "Best single model, seed 271, EMA weights + 8-copy event-drop TTA",
+      "value_pct": 93.95,
+      "artifact": "results/committee_members_1024/run_20261002-084838/results/shd_v23_rsfa/seed_271.json",
+      "field": "tta_test_acc",
+      "also_in_artifact": {
+        "ema_test_acc": 0.939,
+        "final_test_acc": 0.9368,
+        "seed": 271,
+        "selection": "val"
+      },
+      "run_id": "20261002-084838",
+      "hardware": "AWS c6i.8xlarge (CPU), per EVIDENCE.md committee campaign table",
+      "recipe": "v17 recipe (RSFA + HPI + CSMR), hidden 1024 x 2, 400 epochs",
+      "trainer": "cloud/run_shd_train.py (exact command line not recorded in the artifact)",
+      "sha256_lf": "1765110c35fa3701e24b2743c372caf13c05a8b4003bcd318e860e227fe87ced"
+    },
+    {
+      "claim": "Seven-member committee, no member selection, mean over repeated draws",
+      "value_pct": 94.48,
+      "std_pct": 0.08,
+      "artifact": "results/committee_v17_campaign/committee_report.json",
+      "field": "committee_repeats_mean / committee_repeats_std",
+      "members": [
+        "42:ema",
+        "123:ema",
+        "999:ema",
+        "777:ema",
+        "2026:ema",
+        "314:ema",
+        "271:ema"
+      ],
+      "warps": [
+        0.95,
+        1.0,
+        1.05
+      ],
+      "tta_copies": 8,
+      "evaluator": "experiments/committee_tta_eval_v17.py (exact command line not recorded; members, warps and TTA copies above are read from the artifact)",
+      "hardware": "AWS g5.xlarge (CUDA) evaluation instance, per EVIDENCE.md",
+      "sha256_lf": "29f36e39ebaa7a79d396eae8a0ebcd088bf9b34eee9f348d2a379fd7236396d9"
+    },
+    {
+      "claim": "Selected four-member committee (271, 5, 2026, 42) + temporal-warp TTA; members chosen on test accuracy (selection bias)",
+      "value_pct": 95.19,
+      "artifact": "results/committee_v17_campaign/final_top4x.json",
+      "field": "committee_tta_warp",
+      "members": [
+        "271:ema",
+        "5:ema",
+        "2026:ema",
+        "42:ema"
+      ],
+      "evaluator": "experiments/committee_tta_eval_v17.py",
+      "sha256_lf": "74d9cb7114a0e2828f961943f0bad1fd1038083ed354b79e8e97873239c27717"
+    }
+  ],
+  "not_recorded": "Exact command lines, package versions and evaluation seeds were not written into these artifacts at run time; they cannot be reconstructed without re-running on cloud hardware, which this index does not do."
+}

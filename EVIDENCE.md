@@ -670,6 +670,16 @@ Member runs (all v17 recipe: RSFA + HPI + CSMR, hidden 1024 x 2):
 | 777 | c6i.8xlarge | 400 | 91.92 | 92.49 | 20261002-084558 |
 | 11 | c6i.8xlarge | 320 (watchdog) | partial | - | 20261004-205850 |
 
+Committed artifacts for the quoted figures (2026-12-01; the campaign
+folders are otherwise git-ignored): seed 271 member
+`results/committee_members_1024/run_20261002-084838/results/shd_v23_rsfa/seed_271.json`
+(`tta_test_acc` 0.9395), no-selection committee
+`results/committee_v17_campaign/committee_report.json`
+(`committee_repeats_mean` 0.9448, std 0.0008), selected top-4
+`results/committee_v17_campaign/final_top4x.json` (`committee_tta_warp`
+0.9519). Index with hashes and what was not recorded:
+`results/shd_headline_provenance.json`.
+
 Committee results (normalized output averaging; full grid in
 results/committee_v17_campaign/):
 

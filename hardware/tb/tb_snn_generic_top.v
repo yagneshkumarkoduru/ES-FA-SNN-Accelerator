@@ -44,6 +44,9 @@ module tb_snn_generic_top;
     wire irq_timestep_done;
     wire irq_overflow;
 
+    reg [31:0] axi_rdata_capture;
+    integer    errors;
+
     snn_accelerator_generic #(
         .NUM_CORES(NUM_CORES),
         .NEURONS_PER_CORE(NEURONS_PER_CORE),
@@ -104,6 +107,22 @@ module tb_snn_generic_top;
     end
     endtask
 
+    task axi_read(input [11:0] addr, output [31:0] data);
+    begin
+        @(posedge clk);
+        s_axi_araddr  <= addr;
+        s_axi_arvalid <= 1'b1;
+        s_axi_rready  <= 1'b1;
+        wait(s_axi_arready);
+        @(posedge clk);
+        s_axi_arvalid <= 1'b0;
+        wait(s_axi_rvalid);
+        data = s_axi_rdata;
+        @(posedge clk);
+        s_axi_rready  <= 1'b0;
+    end
+    endtask
+
     initial begin
         clk = 0;
         rst_n = 0;
@@ -115,6 +134,7 @@ module tb_snn_generic_top;
         s_axis_spike_tvalid = 0;
         s_axis_spike_tdata = 0;
         m_axis_spike_tready = 1;
+        errors = 0;
 
         #20 rst_n = 1;
         #20;
@@ -135,7 +155,31 @@ module tb_snn_generic_top;
         s_axis_spike_tvalid <= 1'b0;
 
         #200;
-        $display("PASS: Generic Multi-Core SNN Accelerator verification completed.");
+
+        // Self-checking register readback: 16 spikes were streamed and the
+        // ingestion buffer never backpressures, so the ingested-spike counter
+        // must read exactly 16 and the status register must report running.
+        axi_read(12'h018, axi_rdata_capture);
+        if (axi_rdata_capture !== 32'd16) begin
+            $display("FAIL: spikes_in_cnt reads %0d, expected 16.", axi_rdata_capture);
+            errors = errors + 1;
+        end else begin
+            $display("PASS: spikes_in_cnt reads 16 after streaming 16 spikes.");
+        end
+
+        axi_read(12'h004, axi_rdata_capture);
+        if (axi_rdata_capture[0] !== 1'b1) begin
+            $display("FAIL: status busy bit reads %b, expected 1.", axi_rdata_capture[0]);
+            errors = errors + 1;
+        end else begin
+            $display("PASS: status register reports running (busy).");
+        end
+
+        if (errors == 0) begin
+            $display("PASS: Generic Multi-Core SNN Accelerator register checks completed.");
+        end else begin
+            $display("FAIL: %0d register checks failed.", errors);
+        end
         $finish;
     end
 

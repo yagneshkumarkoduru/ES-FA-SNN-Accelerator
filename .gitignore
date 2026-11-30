@@ -55,3 +55,20 @@ results/shd_rplif_v4_*/
 data/
 *.ckpt.pt
 *_ema.pt
+
+# Generated training and run artifacts (kept local, not versioned)
+*.pt
+*.pth
+*.npz
+*.npy
+*.bin
+*.exe
+*.dcp
+*.zip
+__pycache__/
+*.pyc
+output/*.log
+results/cloud_shd_*/shd_console.log
+cloud/iam/
+results/hardware_validation/**/proj/
+

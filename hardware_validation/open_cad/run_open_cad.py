@@ -27,10 +27,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -85,6 +87,22 @@ def _run(command: list[str], env: dict[str, str], cwd: Path) -> subprocess.Compl
         print(result.stderr[-2000:])
         raise SystemExit(f"command failed ({result.returncode}): {' '.join(command)}")
     return result
+
+
+def _git_commit() -> str:
+    """Short commit of the checked-out tree, with '-dirty' if tracked files changed."""
+    try:
+        head = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT), check=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            capture_output=True, text=True, cwd=str(PROJECT_ROOT), check=True,
+        ).stdout.strip()
+        return head + ("-dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
 
 
 def _parse_yosys_stat(output: str) -> tuple[dict[str, int], int]:
@@ -149,7 +167,7 @@ def main() -> int:
         PROJECT_ROOT,
     )
     simulation = _run([vvp, str(vvp_path)], env, PROJECT_ROOT)
-    simulation_pass = "PASS:" in simulation.stdout
+    simulation_pass = "PASS:" in simulation.stdout and "FAIL" not in simulation.stdout
     spike_line = re.search(r"Total spikes fired\s*:\s*(\d+)", simulation.stdout)
     stdp_line = re.search(r"STDP weight updates\s*:\s*(\d+)", simulation.stdout)
     cycles_line = re.search(r"Total active cycles\s*:\s*(\d+)", simulation.stdout)
@@ -161,10 +179,12 @@ def main() -> int:
         tb_exe = out_dir / f"{tb.stem}.vvp"
         _run([iverilog, "-g2012", "-o", str(tb_exe), *supporting_paths, str(tb)], env, PROJECT_ROOT)
         tb_run = _run([vvp, str(tb_exe)], env, PROJECT_ROOT)
+        tb_output = tb_run.stdout + tb_run.stderr
         testbench_results.append(
             {
                 "testbench": tb.name,
-                "pass": "PASS:" in (tb_run.stdout + tb_run.stderr),
+                # A bench passes only if it reports PASS and no check reports FAIL.
+                "pass": "PASS:" in tb_output and "FAIL" not in tb_output,
             }
         )
     testbenches_passed = sum(1 for entry in testbench_results if entry["pass"])
@@ -237,6 +257,16 @@ def main() -> int:
             "iverilog": iverilog_version,
             "yosys": yosys_version,
             "nextpnr": nextpnr_version,
+        },
+        "provenance": {
+            "command": "python hardware_validation/open_cad/run_open_cad.py"
+            + ("" if args.freq == 50.0 else f" --freq {args.freq}"),
+            "git_commit": _git_commit(),
+            "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "platform": platform.platform(),
+            "python": platform.python_version(),
+            "nextpnr_seed": 1,
+            "pass_rule": "a testbench passes only if its output contains 'PASS:' and no 'FAIL'",
         },
         "boundary": (
             "Open-source toolchain evidence only: behavioral simulation, generic "

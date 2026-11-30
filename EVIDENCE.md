@@ -106,12 +106,16 @@ These are known engineering gaps, not fundamental claims failures.
 Class: DIGITAL SOURCE VERIFICATION (behavioral simulation + mapped netlist)
 
 Flow: `hardware_validation/open_cad/run_open_cad.py` (OSS CAD Suite; no
-vendor tools, no board). Report: `out/open_cad_report.json`.
+vendor tools, no board). Committed report:
+`results/hardware_validation/open_cad/open_cad_report.json` (re-run
+2026-12-01 from a clean clone at commit 4dbc55f; command, commit, date,
+platform and nextpnr seed are recorded in its `provenance` block). The
+default `--out-dir` (`out/`) is git-ignored scratch space.
 
 | Claim | Value | Class | Source |
 |---|---|---|---|
-| Testbench result | PASS: 6 spikes fired, 12 active cycles, 1 STDP weight update (weight 22 as expected) | SIMULATION (Icarus Verilog 14.0) | `out/open_cad_report.json` |
-| Supporting unit testbenches | **9/9 PASS** (scheduler ordering, event queue, LIF PE thresholding, BRAM readback, bank arbitration, spike routing, both top integrations) | SIMULATION (Icarus Verilog 14.0) | same (`supporting_testbenches`) |
+| Testbench result | PASS: 6 spikes fired, 12 active cycles, 1 STDP weight update (weight 22 as expected) | SIMULATION (Icarus Verilog 14.0) | `results/hardware_validation/open_cad/open_cad_report.json` |
+| Supporting unit testbenches | **9/9 PASS** (scheduler ordering, event queue, LIF PE thresholding, BRAM readback, bank arbitration, spike routing, both top integrations); with the top-level bench, 10/10 testbenches pass | SIMULATION (Icarus Verilog 14.0) | same (`supporting_testbenches`) |
 | ECP5 synthesis | 890 cells: LUT4 308, TRELLIS_FF 395, TRELLIS_DPR16X4 48, CCU2C 97, PFUMX 37, L6MUX21 2 | TARGET BUILD (Yosys 0.68+120) | same |
 | Routed timing estimate | Fmax 132.29 MHz at a 50 MHz target (PASS) | TARGET BUILD (nextpnr-ecp5) | same |
 
@@ -121,6 +125,14 @@ registered outputs one delta early (`tb_neuron_bram`, `tb_spike_router`,
 `tb_weight_bram_bank`); the LIF PE testbench had no assertions; one
 testbench used a non-standard success marker. All nine testbenches now
 assert explicit PASS criteria.
+
+Correction (2026-12-01): `tb_snn_generic_top.v` printed PASS
+unconditionally until commit a4b9245, which makes it read back
+`spikes_in_cnt` and the status busy bit and print FAIL on a mismatch
+(a mutated expected value was confirmed to fail). The flow also counted any
+bench whose output contained `PASS:` as passing, even with a FAIL line;
+since commit 4dbc55f a bench passes only with PASS: and no FAIL. Figures
+above are from the re-run after both fixes.
 
 Boundary: open-source toolchain evidence only. No vendor timing signoff,
 no board measurement, no power measurement. This flow replaces the
@@ -787,10 +799,11 @@ Findings:
 - [x] Multi-seed training runs with error bars (done 2026-09-12: 3 seeds on SHD)
 - [x] Named published SOTA baseline comparison (done 2026-09-12: snntorch head-to-head)
 - [x] Open-source CAD verification of the RTL (done 2026-09-21: top-level
-      simulation PASS; 10/10 supporting testbenches pass, including
-      `tb_snn_backtoback.v` after the advanced-scheduler output-hold fix; 890
-      cells on ECP5 and 132.29 MHz routed estimate;
-      `hardware_validation/open_cad/`)
+      simulation PASS; 9/9 committed supporting testbenches pass, 10/10
+      with the top-level bench; 890 cells on ECP5 and 132.29 MHz routed
+      estimate; `results/hardware_validation/open_cad/open_cad_report.json`.
+      `tb_snn_backtoback.v` and the advanced-scheduler output-hold fix are
+      not yet committed, so they are not part of this count)
 - [x] Add recurrent connections to close gap vs SRNN/PLIF published SOTA
       (done 2026-09-12: RPLIF, +3.61pp over the PLIF ablation; a -14.58pp gap
       remains and is decomposed in this ledger)

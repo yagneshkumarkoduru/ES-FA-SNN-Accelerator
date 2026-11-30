@@ -1,0 +1,85 @@
+{
+  "boundary": "Open-source toolchain evidence only: behavioral simulation, generic synthesis statistics, and a routed timing estimate. No vendor timing signoff, no board measurement, no power measurement.",
+  "flow": "esfa-open-cad",
+  "freq_target_mhz": 50.0,
+  "place_and_route": {
+    "fmax_mhz": 132.29,
+    "passed_target": true
+  },
+  "provenance": {
+    "command": "python hardware_validation/open_cad/run_open_cad.py",
+    "generated_utc": "2026-11-30T20:00:54Z",
+    "git_commit": "4dbc55f",
+    "nextpnr_seed": 1,
+    "pass_rule": "a testbench passes only if its output contains 'PASS:' and no 'FAIL'",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.15"
+  },
+  "simulation": {
+    "active_cycles": 12,
+    "pass": true,
+    "spikes_fired": 6,
+    "stdp_weight_updates": 1,
+    "testbench": "tb_esfa_rtl.v"
+  },
+  "supporting_testbenches": {
+    "passed": 9,
+    "results": [
+      {
+        "pass": true,
+        "testbench": "tb_advanced_scheduler.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_basic_scheduler.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_event_queue.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_lif_neuron_pe.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_neuron_bram.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_snn_generic_top.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_spike_router.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_top.v"
+      },
+      {
+        "pass": true,
+        "testbench": "tb_weight_bram_bank.v"
+      }
+    ],
+    "total": 9
+  },
+  "synthesis": {
+    "cells": {
+      "CCU2C": 97,
+      "L6MUX21": 2,
+      "LUT4": 308,
+      "PFUMX": 37,
+      "TRELLIS_DPR16X4": 48,
+      "TRELLIS_FF": 395
+    },
+    "total_cells": 890
+  },
+  "target": "Lattice ECP5 25k (CABGA381, speed grade 6)",
+  "tools": {
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-381-gb5fdf0647-dirty)",
+    "nextpnr": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-8-g7c0c1c40)",
+    "yosys": "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+  },
+  "top": "esfa_top_core"
+}

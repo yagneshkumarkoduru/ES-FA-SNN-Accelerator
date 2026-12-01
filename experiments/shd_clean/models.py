@@ -209,7 +209,7 @@ class DelaySynapses(nn.Module):
         if cfg.delays:
             # positions uniform over the window; sigma is a schedule, not a parameter
             self.pos = nn.Parameter(torch.rand(n_out, n_in) * (self.D - 1))
-        self.register_buffer("sigma", torch.tensor(float(self.D) / 2.0))
+        self.sigma = float(self.D) / 2.0  # schedule value (plain float: no device sync)
         self.hard = False  # True: exact integer delays (forward), STE to positions
 
     def delays_int(self) -> torch.Tensor:
@@ -223,12 +223,12 @@ class DelaySynapses(nn.Module):
         taps = torch.arange(self.D, device=w.device, dtype=w.dtype)
         p = self.pos.clamp(0, self.D - 1).unsqueeze(-1)
         if self.hard or int_mode:
-            soft = torch.exp(-0.5 * ((taps - p) / max(float(self.sigma), 0.5)) ** 2)
+            soft = torch.exp(-0.5 * ((taps - p) / max(self.sigma, 0.5)) ** 2)
             soft = soft / soft.sum(-1, keepdim=True)
             hard = (taps == p.round()).to(w.dtype)
             g = _ste(soft, hard)
         else:
-            s = max(float(self.sigma), 1e-3)
+            s = max(self.sigma, 1e-3)
             g = torch.exp(-0.5 * ((taps - p) / s) ** 2)
             g = g / g.sum(-1, keepdim=True).clamp_min(1e-12)
         return w.unsqueeze(-1) * g  # (O, I, D): tap k means delay k
@@ -363,7 +363,7 @@ class ShdNet(nn.Module):
         self.out_w = QWeight((N_CLASSES, n_prev), torch.empty(N_CLASSES, n_prev).uniform_(-bound, bound), cfg.w_bits)
         self.ko_raw = nn.Parameter(_inv_bounded(torch.full((N_CLASSES,), cfg.readout_shift), 1.0, 8.0),
                                    requires_grad=cfg.learn_readout_shift)
-        self.log_temp = nn.Parameter(torch.tensor(math.log(4.0)))  # training-only logit scale
+        self.log_temp = nn.Parameter(torch.tensor(math.log(2.0)))  # training-only logit scale
         self.int_mode = False
         self.last_rates: List[float] = []
 
@@ -373,7 +373,7 @@ class ShdNet(nn.Module):
 
     def set_sigma(self, sigma: float) -> None:
         for m in self.delay_modules():
-            m.sigma.fill_(sigma)
+            m.sigma = float(sigma)
 
     def set_int_mode(self, on: bool) -> None:
         self.int_mode = on
@@ -412,7 +412,9 @@ class ShdNet(nn.Module):
             if t >= self.cfg.sum_start:
                 score = score + o
         n_steps = ro.shape[1] - self.cfg.sum_start
-        logits = (score / (n_steps * THR)).float() * self.log_temp.exp()
+        # normalise by the integrator DC gain 2^ko so the logit scale does not
+        # depend on the readout time constant (argmax is unaffected)
+        logits = (score * inv_ko / (n_steps * THR)).float() * self.log_temp.exp()
         stats = {"score": score, "spike_counts": torch.stack(counts, 1)}
         return logits, stats
 

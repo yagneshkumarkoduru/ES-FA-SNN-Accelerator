@@ -88,6 +88,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--no-test", action="store_true", help="screening run: never touch the test file")
     p.add_argument("--device", default="cuda")
     p.add_argument("--max-train-batches", type=int, default=0, help="debug: limit batches per epoch")
+    p.add_argument("--cuda-graph", action="store_true",
+                   help="capture the training step in a CUDA graph (recaptured every epoch; drops the last partial batch)")
     return p.parse_args(argv)
 
 
@@ -114,6 +116,26 @@ def sigma_at(epoch: int, epochs: int, d: int, anneal_end: float, sigma_min: floa
         return sigma_min
     # geometric decay from D/2 to sigma_min
     return s0 * (sigma_min / s0) ** (epoch / end)
+
+
+def train_step(model: ShdNet, opt: torch.optim.Optimizer, xb: torch.Tensor, yb: torch.Tensor,
+               args: argparse.Namespace, cfg: NetConfig, zero: bool) -> torch.Tensor:
+    """One optimisation step without host synchronisation (CUDA-graph safe).
+    Returns [loss * batch, correct, spikes] as a float64 tensor."""
+    logits, st = model(xb)
+    loss = F.cross_entropy(logits, yb, label_smoothing=args.label_smoothing)
+    if args.rate_lambda > 0:
+        rate = st["spike_counts"].sum(1) / (xb.shape[1] * sum(cfg.hidden))
+        loss = loss + args.rate_lambda * F.relu(rate - args.rate_target).mean()
+    if zero:
+        opt.zero_grad(set_to_none=True)
+    loss.backward()
+    if args.grad_clip > 0:
+        torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip, foreach=True)
+    opt.step()
+    return torch.stack([loss.detach().double() * xb.shape[0],
+                        (st["score"].argmax(1) == yb).sum().double(),
+                        st["spike_counts"].detach().sum().double()])
 
 
 @torch.no_grad()
@@ -178,7 +200,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         groups.append({"params": pos_params, "lr": args.lr_pos, "base": args.lr_pos, "weight_decay": 0.0})
     if ab_params:
         groups.append({"params": ab_params, "lr": args.lr_ab, "base": args.lr_ab, "weight_decay": 0.0})
-    opt = torch.optim.AdamW(groups)
+    opt = torch.optim.AdamW(groups, capturable=bool(args.cuda_graph and dev.type == "cuda"))
     gen = torch.Generator(device=dev).manual_seed(args.seed + 1000)
 
     n_par = model.n_params_inference()
@@ -235,31 +257,46 @@ def main(argv: Optional[List[str]] = None) -> int:
         model.train()
         perm = torch.randperm(n_tr, device=dev, generator=gen)
         t_ep = time.time()
-        tl = tc = 0.0
-        sp = 0.0
+        acc_t = torch.zeros(3, device=dev, dtype=torch.float64)  # loss sum, correct, spikes
         nb = 0
-        for bi in range(0, n_tr, args.batch_size):
+        use_graph = args.cuda_graph and dev.type == "cuda"
+        n_full = n_tr // args.batch_size if use_graph else math.ceil(n_tr / args.batch_size)
+        graph = None
+        for bnum in range(n_full):
+            bi = bnum * args.batch_size
             idx = perm[bi:bi + args.batch_size]
-            xb = x_tr[idx].float()
+            xb = augment(x_tr[idx].float(), gen, args.aug_ch_shift, args.aug_time_stretch,
+                         args.aug_drop_ch, args.aug_drop_t)
             yb = y_tr[idx]
-            xb = augment(xb, gen, args.aug_ch_shift, args.aug_time_stretch, args.aug_drop_ch, args.aug_drop_t)
-            logits, st = model(xb)
-            loss = F.cross_entropy(logits, yb, label_smoothing=args.label_smoothing)
-            if args.rate_lambda > 0:
-                rate = st["spike_counts"].sum(1) / (xb.shape[1] * sum(cfg.hidden))
-                loss = loss + args.rate_lambda * F.relu(rate - args.rate_target).mean()
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            if args.grad_clip > 0:
-                torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
-            opt.step()
-            tl += float(loss.detach()) * len(yb)
-            tc += float((st["score"].argmax(1) == yb).sum())
-            sp += float(st["spike_counts"].sum())
+            if use_graph and bnum >= 3:
+                if graph is None:
+                    torch.cuda.synchronize()
+                    static_x = xb.clone()
+                    static_y = yb.clone()
+                    opt.zero_grad(set_to_none=True)
+                    graph = torch.cuda.CUDAGraph()
+                    with torch.cuda.graph(graph):
+                        static_out = train_step(model, opt, static_x, static_y, args, cfg, zero=False)
+                static_x.copy_(xb)
+                static_y.copy_(yb)
+                graph.replay()
+                acc_t += static_out
+            else:
+                if use_graph:
+                    # eager warm-up steps on a side stream before capture
+                    s = torch.cuda.Stream()
+                    s.wait_stream(torch.cuda.current_stream())
+                    with torch.cuda.stream(s):
+                        acc_t += train_step(model, opt, xb, yb, args, cfg, zero=True)
+                    torch.cuda.current_stream().wait_stream(s)
+                else:
+                    acc_t += train_step(model, opt, xb, yb, args, cfg, zero=True)
             nb += 1
             if args.max_train_batches and nb >= args.max_train_batches:
                 break
+        del graph
         seen = min(n_tr, nb * args.batch_size)
+        tl, tc, sp = (float(v) for v in acc_t.tolist())
         ev = evaluate(model, x_va, y_va)
         dt = time.time() - t_ep
         h = {"epoch": ep + 1, "train_loss": round(tl / seen, 4), "train_acc": round(tc / seen, 4),

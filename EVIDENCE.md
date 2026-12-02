@@ -834,10 +834,91 @@ Validation errors are speaker-specific: German "neun" is recognised in 4 of
 
 ### Final runs (test read once per run, MEASURED)
 
-| Pool | Recipe | Seeds | Test acc | Artifact |
-|---|---|---|---|---|
-| f_ssa | spiking self-attention (SG-FA backbone), final epoch | 11-13 | 92.89, 92.31, 92.76 | S3 run 20261202-080717 |
-| f_r1, f_r2, f_r3, f_full | see `cloud/jobs/final_*.tsv` | | PENDING (see below) | S3 runs 20261202-074755, -073630, -073655, -074658, -075300 |
+Protocol for every row: SHD official test file (2,264 samples), 140 input
+channels (700 pooled by 5), 10 ms bins, T = 100; training speakers 0-3 and
+6-11; split rows train on the train file minus speakers 6 and 7 and select
+epoch and weights (raw or EMA, second half of training) on validation; each
+run reads test once. DA-SNN rows: soft (Gaussian) delays, TTA warpshift5
+(5 views: identity, time stretch 0.92 and 1.08, channel shift -1 and +1),
+both fixed on validation in screening. Recipes: `cloud/jobs/final_*.tsv`.
+Records: `results/shd_sota/final/20261202-<run>/results/<tag>/seed_<s>.json`
+(validation history, selected epoch, the single test read); probabilities and
+checkpoints stay in S3.
+
+| Pool | Recipe | Params | TTA | Selection | Seeds | Test acc per seed | Mean +/- SD | Best seed | Val mean | Runs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f_r1 | LIF 512x2, A2 aug, 150 ep | 690,176 | warpshift5 | val epoch/weights | 11-16 | 95.76, 95.85, 94.48, 95.58, 95.94, 95.67 | 95.55 +/- 0.54 | 95.94 | 84.90 | 074755 |
+| f_r2 | f_r1 + mixup 0.5, 300 ep | 690,176 | warpshift5 | val epoch/weights | 11-16 | 94.30, 93.90, 94.35, 94.96, 94.30, 94.08 | 94.31 +/- 0.36 | 94.96 | 85.72 | 073630, 073655 |
+| f_r3 | adLIF 256x2, mixup 0.5, 300 ep | 216,064 | warpshift5 | val epoch/weights | 11-16 | 94.70, 95.27, 94.70, 95.32, 95.36, 93.46 | 94.80 +/- 0.72 | 95.36 | 85.24 | 073630, 073655 |
+| f_ssa | spiking self-attention (SG-FA backbone), 120 ep | 155,028 | none | final epoch, raw (fixed beforehand) | 11-16 | 92.89, 92.31, 92.76, 92.71, 93.24, 92.62 | 92.75 +/- 0.31 | 93.24 | 84.41 | 080717 |
+| f_full | f_r1 recipe on the whole train file | 690,176 | warpshift5 | final epoch, EMA (fixed beforehand) | 31-37 | 95.23, 95.80, 95.58, 95.94, 95.54, 95.49, 95.32 | 95.56 +/- 0.25 | 95.94 | none | 074658, 075300 |
+| f_kd, f_kdfull | distilled students (3 + 3 seeds) | 690,176 | warpshift5 | | 21-23, 41-43 | RUNNING (S3 runs 20261202-110100, -110121) | | | | |
+
+Which pool is the headline: no single headline pool was written down before
+the test reads. What was fixed beforehand (`docs/SOTA_PUSH.md`, commit
+a94208e; job lists e73a917 and 7be1fad): split mode is the primary protocol
+and the full-train variant is secondary and labelled separately; the three
+split recipes were launched side by side without a designated primary. By
+the pre-written rule, the validation-chosen split pool is f_r2 (highest
+validation mean, 85.72), which is the weakest DA-SNN pool on test (94.31 +/-
+0.36). The pool means are therefore reported side by side above; 95.55
+(f_r1) and 95.56 (f_full) are the best pools by test and are not claimed as a
+validation-selected headline.
+
+Negative result on selection: validation (speakers 6 and 7, about 85%) does
+not track test (about 95%) per recipe or per seed. The validation-best single
+member of the 24-member split pool (f_r2/seed_15, val 87.43) scores 94.30 on
+test. Two validation speakers cannot rank configurations within about 1
+point; the next batch needs speaker-fold cross-validation for selection.
+
+### Committees (MEASURED; members, weights and combination rule from validation only)
+
+`results/shd_sota/final/committee_pool24.json` (pool: f_r1, f_r2, f_r3,
+f_ssa, 24 members, all split mode). Combination rule per size chosen by
+validation accuracy of the greedy committee: per-member temperature scaling
+fitted on validation NLL ("tscale") or plain probability averaging ("prob").
+This committee is fully validation-selected and is the clean committee number.
+
+| Size | Rule (chosen on val) | Val-greedy test | Val-greedy val | Unselected first 3/5/7 seeds | Mean over all subsets |
+|---|---|---|---|---|---|
+| 3 | tscale | 95.85 | 88.74 | 95.85 | 95.41 +/- 0.70 (2024 subsets) |
+| 5 | tscale | 96.02 | 88.66 | 96.07 | not enumerated |
+| 7 | tscale | 95.76 | 88.66 | 96.02 | not enumerated |
+
+Plain probability averaging (same greedy procedure): 95.80 / 95.76 / 93.60
+for sizes 3 / 5 / 7. The drop at 7 comes from the SSA members dominating the
+mean: DA-SNN time-averaged softmax outputs are nearly flat (max probability
+0.11 to 0.21, fitted temperature about 0.17) while SSA outputs are sharp
+(0.80, temperature about 0.77). Temperature scaling, fitted on validation,
+removed it.
+
+`results/shd_sota/final/committee_full_train.json` (secondary protocol;
+f_full has no validation, so no selection: first N seeds by number, and the
+mean over every N-subset):
+
+| Size | First-N test | Mean over all subsets |
+|---|---|---|
+| 3 | 95.94 | 95.83 +/- 0.19 (35 subsets) |
+| 5 | 95.89 | 95.88 +/- 0.10 (21 subsets) |
+| 7 | 95.89 | 95.89 (1 subset) |
+
+### Gap to targets (MEASURED vs target 96.5 and vs published clean SOTA 93.79 +/- 0.76, SE-adLIF)
+
+| Model | Validation-selected (primary) | Gap to 96.5 / to 93.79 | Other pools, side by side |
+|---|---|---|---|
+| Single (seed mean) | f_r2 94.31 +/- 0.36 | -2.19 / +0.52 | f_r1 95.55, f_full 95.56, f_r3 94.80, f_ssa 92.75 |
+| 3-member committee | 95.85 | -0.65 / +2.06 | full-train first 3: 95.94 |
+| 5-member committee | 96.02 | -0.48 / +2.23 | full-train first 5: 95.89 |
+| 7-member committee | 95.76 | -0.74 / +1.97 | full-train all 7: 95.89 |
+
+### Screening completeness (MEASURED)
+
+18 of 54 screening seed records did not reach their last epoch (3 spot
+reclaims after 3 minutes, instances stopped to free the shared vCPU quota,
+and the 3 h hard stop); the screening table marks them `running` and uses
+only completed seeds for the selected-validation column. Lesson: size
+`--hours` from measured s/epoch x epochs x jobs per GPU with margin; wide
+models ran 2-5x slower than the per-job estimate.
 
 ### Spend (USD)
 
@@ -848,10 +929,11 @@ ledger), on-demand from the AWS Pricing API (g6.xlarge 0.8048/h, us-east-1).
 |---|---|---|---|
 | 2 pilots | g4dn spot 0.2031, g6 spot 0.6585 | 0.46 + 0.11 | 0.16 |
 | 3 screen launches reclaimed by spot after 3 min | g4dn spot | 0.26 | 0.06 |
-| 5 screen instances + 1 overflow | g6 on-demand | 10.8 | 8.72 |
-| 1 overflow on L40S spot (reclaimed after 5 min) | g6e spot 1.6356 | 0.1 | 0.16 |
-| final pool (3), SSA pool, full-train (2), 1 duplicate stopped after 10 min | g6 on-demand | about 11.7 estimated, at most 19.1 by hard stops | about 9.4, at most 15.4 |
-| **Total** | | | **about 18.6 estimated, at most 24.5** |
+| 5 screen instances + 1 overflow (end = last S3 backup write) | g6 on-demand | 10.84 | 8.72 |
+| 1 overflow on L40S spot (reclaimed after 5 min) | g6e spot 1.6356 | 0.13 | 0.21 |
+| final pools (3 DA-SNN, 1 SSA), full-train (2), 1 duplicate stopped after 10 min | g6 on-demand | 11.46 | 9.23 |
+| distillation (2 instances) | g6 on-demand | RUNNING, about 1.8 h each | about 2.9 estimated |
+| **Total so far (MEASURED from ledger and S3 write times, +2 min per instance)** | | | **18.58 at 11:10 UTC with the 2 distillation instances just started; about 21.3 when they end** |
 
 Negative or neutral results kept: speaker-adversarial training (no gain),
 350-channel input (-2 points vs LIF 512), binary input (-1.6), adLIF

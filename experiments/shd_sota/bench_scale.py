@@ -42,13 +42,15 @@ class LadderNet(nn.Module):
         return self.readout(h).mean(-1)
 
 
-def run(f1, f2, groups, neuron, dev, budget_s=60.0):
+def run(f1, f2, groups, neuron, dev, budget_s=60.0, max_batch=256):
     torch.manual_seed(0)
     m = LadderNet(f1, f2, groups, neuron).to(dev)
     opt = torch.optim.Adam(m.parameters(), 1e-3)
     params = sum(p.numel() for p in m.parameters())
     res = {"f1": f1, "f2": f2, "groups": groups, "neuron": neuron, "neurons": m.neurons, "params": params}
     for b in (256, 128, 64, 32, 16, 8, 4, 2, 1):
+        if b > max_batch:
+            continue
         try:
             torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
             x = (torch.rand(b, 100, 700, device=dev) < 0.02).float()
@@ -79,14 +81,17 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--neurons", default="lif,adlif")
+    p.add_argument("--scales", default="", help="comma list of ladder indices (0, 1, 2); default all")
     a = p.parse_args()
     dev = torch.device("cuda")
     # about 50k, 500k, 5M neurons: neurons = 700 F1 + 175 F2 with F2 = F1
-    ladder = [(57, 57, 1), (571, 571, 1), (5714, 5714, 571)]
+    ladder = [(57, 57, 1), (571, 571, 1), (5712, 5712, 714)]  # groups must divide the filter count
+    if a.scales:
+        ladder = [ladder[int(i)] for i in a.scales.split(",")]
     out = []
     for f1, f2, g in ladder:
         for neuron in a.neurons.split(","):
-            r = run(f1, f2, g, neuron, dev)
+            r = run(f1, f2, g, neuron, dev, max_batch=256 if f1 < 1000 else 4)
             print(json.dumps(r), flush=True)
             out.append(r)
     a.out.parent.mkdir(parents=True, exist_ok=True)

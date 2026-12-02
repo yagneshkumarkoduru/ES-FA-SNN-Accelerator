@@ -846,3 +846,11 @@ activate under set -u, fixed in cloud-runner b7957d7, terminated by hand),
 spot capacity unavailable): about USD 0.11 total, estimated from launch and
 end times. Screen 1 (run 20261202-052222, g6 on-demand, 2 h hard stop, max
 about USD 1.6) launched; results pending.
+
+Screen 2 (regularisation, validation only, `cloud/entry_small_screen2.sh`,
+commit d59dfae): first launch 20261202-052641 used `--hours 2.5`; the
+bootstrap's integer arithmetic aborted before any trap, so the instance had
+no hard stop and wrote no logs. Terminated by hand within about 2 minutes
+(about USD 0.03 on-demand); cloud-runner 960513d now rejects fractional hours.
+Rerun 20261202-052759 (g6.xlarge on-demand, spot refused, 3 h hard stop, max
+about USD 2.4) launched; results pending.

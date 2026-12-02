@@ -1,0 +1,155 @@
+{
+ "generated": "2026-12-02T10:29:05+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "159fd2fbebd254041a02f5eba2071656c6e18b6b",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rows": [
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s3_F0_1x128_float",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 85.52,
+    "mean": 79.85,
+    "min": 70.7,
+    "n": 5,
+    "std": 5.68
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s3_F1_1x128_qat",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 80.33,
+    "mean": 76.95,
+    "min": 68.78,
+    "n": 5,
+    "std": 4.7
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 47120,
+   "tag": "s3_F2_1x150_qat",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 87.65,
+    "mean": 78.8,
+    "min": 66.63,
+    "n": 5,
+    "std": 7.76
+   },
+   "weight_memory_kib": 45.84
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 43796,
+   "tag": "s3_F3_2x96_qat",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 86.7,
+    "mean": 79.04,
+    "min": 68.31,
+    "n": 5,
+    "std": 6.67
+   },
+   "weight_memory_kib": 42.55
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s3_F4_1x128_qat_rate",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 85.76,
+    "mean": 78.16,
+    "min": 68.9,
+    "n": 5,
+    "std": 6.6
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s3_F5_1x128_qat_smreadout",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 88.77,
+    "mean": 79.19,
+    "min": 70.06,
+    "n": 5,
+    "std": 6.67
+   },
+   "weight_memory_kib": 36.37
+  }
+ ]
+}

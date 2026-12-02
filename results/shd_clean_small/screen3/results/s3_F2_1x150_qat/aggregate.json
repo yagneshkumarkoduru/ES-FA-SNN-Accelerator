@@ -1,0 +1,132 @@
+{
+ "commands": [
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --val-fold 0 --seed 300 --no-delays --tag s3_F2_1x150_qat --hidden 150 --qat",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --val-fold 1 --seed 301 --no-delays --tag s3_F2_1x150_qat --hidden 150 --qat",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --val-fold 2 --seed 302 --no-delays --tag s3_F2_1x150_qat --hidden 150 --qat",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --val-fold 3 --seed 303 --no-delays --tag s3_F2_1x150_qat --hidden 150 --qat",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --val-fold 4 --seed 304 --no-delays --tag s3_F2_1x150_qat --hidden 150 --qat"
+ ],
+ "git_commits": [
+  "159fd2fbebd254041a02f5eba2071656c6e18b6b"
+ ],
+ "label": "SIMULATION (PyTorch training on real SHD data)",
+ "model_config": {
+  "delays": false,
+  "dropout": 0.0,
+  "hidden": [
+   150
+  ],
+  "hsi": true,
+  "kv_range": [
+   1.0,
+   7.0
+  ],
+  "kw_range": [
+   1.0,
+   9.0
+  ],
+  "learn_readout_shift": true,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "adapt",
+  "readout_loss": "sum",
+  "readout_shift": 4.0,
+  "recurrent": true,
+  "reset": "hard",
+  "sum_start": 0,
+  "w_bits": 8
+ },
+ "n_seeds": 5,
+ "params_inference": 47120,
+ "per_seed": [
+  {
+   "seed": 300,
+   "selected_epoch": 278,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8152,
+   "weights": "raw"
+  },
+  {
+   "seed": 301,
+   "selected_epoch": 243,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.6663,
+   "weights": "raw"
+  },
+  {
+   "seed": 302,
+   "selected_epoch": 212,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8093,
+   "weights": "raw"
+  },
+  {
+   "seed": 303,
+   "selected_epoch": 211,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8765,
+   "weights": "raw"
+  },
+  {
+   "seed": 304,
+   "selected_epoch": 258,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.7729,
+   "weights": "raw"
+  }
+ ],
+ "split": {
+  "mode": "fold",
+  "n_train": 6711,
+  "n_val": 1445,
+  "val_speakers": [
+   2,
+   6
+  ]
+ },
+ "tag": "s3_F2_1x150_qat",
+ "test_acc": {
+  "mean": null,
+  "n": 0,
+  "std": null
+ },
+ "test_int_exact_acc": {
+  "mean": null,
+  "n": 0,
+  "std": null
+ },
+ "test_mode": null,
+ "val_acc_selected": {
+  "max": 87.65,
+  "mean": 78.8,
+  "min": 66.63,
+  "n": 5,
+  "std": 7.76
+ },
+ "weight_memory_kib": 45.84
+}

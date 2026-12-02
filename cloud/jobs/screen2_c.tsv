@@ -1,7 +1,0 @@
-s2_d10_dt5_1	--tag s2_d10_dt5 --seed 1 --epochs 150 --no-test --screen-policies --dt-ms 5 --max-delay 50 --t-shift 10 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --drop-bin 0.02
-s2_d10_dt5_2	--tag s2_d10_dt5 --seed 2 --epochs 150 --no-test --screen-policies --dt-ms 5 --max-delay 50 --t-shift 10 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --drop-bin 0.02
-s2_d5_lif512_1	--tag s2_d5_lif512 --seed 1 --epochs 150 --no-test --screen-policies --neuron lif --hidden 512,512 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
-s2_d1_adv03_2	--tag s2_d1_adv03 --seed 2 --epochs 150 --no-test --screen-policies --adv 0.3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
-s2_d3_binary_1	--tag s2_d3_binary --seed 1 --epochs 150 --no-test --screen-policies --binary --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
-s2_d7_reg_2	--tag s2_d7_reg --seed 2 --epochs 150 --no-test --screen-policies --dropout 0.5 --wd 1e-3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
-s2_d9_base_newema_1	--tag s2_d9_base_newema --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

@@ -1,0 +1,21 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{"f1": 57, "f2": 57, "groups": 1, "neuron": "lif", "neurons": 49875, "params": 81852, "batch": 128, "s_per_step": 7.7822, "s_per_sample": 0.060798, "peak_gb": 14.3, "s_per_shd_epoch": 495.9}
+{"f1": 57, "f2": 57, "groups": 1, "neuron": "adlif", "neurons": 49875, "params": 281352, "batch": 64, "s_per_step": 4.0274, "s_per_sample": 0.062928, "peak_gb": 12.37, "s_per_shd_epoch": 513.2}
+{"f1": 571, "f2": 571, "groups": 1, "neuron": "lif", "neurons": 499625, "params": 7863812, "batch": 4, "s_per_step": 5.6279, "s_per_sample": 1.406979, "peak_gb": 17.71, "s_per_shd_epoch": 11475.3}
+{"f1": 571, "f2": 571, "groups": 1, "neuron": "adlif", "neurons": 499625, "params": 9862312, "batch": 8, "s_per_step": 11.7428, "s_per_sample": 1.46785, "peak_gb": 17.26, "s_per_shd_epoch": 11971.8}
+Traceback (most recent call last):
+  File "/opt/run/code/experiments/shd_sota/bench_scale.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/opt/run/code/experiments/shd_sota/bench_scale.py", line 89, in main
+    r = run(f1, f2, g, neuron, dev)
+  File "/opt/run/code/experiments/shd_sota/bench_scale.py", line 47, in run
+    m = LadderNet(f1, f2, groups, neuron).to(dev)
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/run/code/experiments/shd_sota/bench_scale.py", line 31, in __init__
+    s2 = PlaceDelay(s1.P, f2, 12, 4, D, in_filters=f1, groups=groups)
+  File "/opt/run/code/experiments/shd_sota/model.py", line 123, in __init__
+    assert in_filters % groups == 0 and n_filters % groups == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

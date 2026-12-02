@@ -143,3 +143,91 @@ validation or test look. Every other setting is the f_r1 recipe, seeds
 The gain is claimed only if the test mean over 6 seeds exceeds f_r1 by more
 than the paired seed SD. The arms are reported side by side whatever the
 outcome.
+
+## 6. Generality and scale (owner directive 2026-12-02): direction and costed ladder plan
+
+### 6.1 Candidate mechanism: sensor-group-tied delay synapses
+
+This generalises section 5. If the sensor physics says that a nuisance
+variation acts on the input as a group, tie each synapse (weight and
+delay) along that group. The layer is then equivariant by construction,
+and its synapse memory does not grow with the number of neurons.
+
+| Sensor | Nuisance | Group action on the input | Tying |
+|---|---|---|---|
+| Cochlea (SHD, SSC, GSC through a cochlea front end) | Vocal-tract length | Translation along place (section 5 derivation) | Place |
+| Cochlea | Speaking rate t -> g t | Translation in log t | Geometrically spaced delay taps tied across scale |
+| Event camera (DVS-Gesture, CIFAR10-DVS) | Position | Translation in x, y | Place; this is convolution, and is published |
+| Event camera | Motion speed | Time scaling, a translation in log t | Same log-delay tying as speaking rate |
+
+What would be new is the log-time (scale) tying of learnable spiking
+delays and its derivation from the sensor. Closest prior art: SITHCon
+(Jacques et al. 2022, log-compressed time with scale-invariant
+convolution, non-spiking) and scale-equivariant CNNs (Sosnovik et al.
+2020). Spatial tying alone is published (convolutional SNNs with delays).
+
+Weighed against the audit's suggestion (weight-shared ensembles that differ
+only in leak or input shift):
+
+- A weight-shared ensemble over input shifts is test-time augmentation over
+  the same group. We already use it as TTA (warpshift5, +0.27 on
+  validation), and it is published.
+- A place-tied layer contains that ensemble inside one forward pass.
+- An ensemble over leaks is a discrete sample of the time-scale group.
+  Log-time tying makes that sample continuous and learnable.
+- The audit idea is therefore a special case of 6.1 and is kept as its
+  cheap baseline arm.
+
+### 6.2 Ladder pilot (MEASURED, run 20261202-115705, g6.xlarge L4 24 GB, on-demand 0.8048 USD/h)
+
+Network: layer 1 is PlaceDelay with F1 filters, K = 12, stride 1, over 700
+channels. Layer 2 is PlaceDelay with F2 filters, stride 4. The readout is a
+place mean followed by delayed synapses. Input is synthetic spikes with
+T = 100; the measurement is forward plus backward with Adam at the largest
+batch that fits. Artifact: `results/shd_sota/ladder_pilot_20261202-115705/bench.log`.
+
+| Neurons | Neuron | Params | Batch | Seconds per sample | Peak GB | SHD epoch on 1 L4 |
+|---|---|---|---|---|---|---|
+| 49,875 | LIF | 81,852 | 128 | 0.061 | 14.3 | 496 s |
+| 49,875 | adLIF | 281,352 | 64 | 0.063 | 12.4 | 513 s |
+| 499,625 | LIF | 7.9 M | 4 | 1.41 | 17.7 | 3.2 h |
+| 499,625 | adLIF | 9.9 M | 8 | 1.47 | 17.3 | 3.3 h |
+| 4,998,000 | both | 1.1 M (grouped layer 2) | not measured | about 14 (MODEL, linear in neurons) | about 45 at batch 1 (MODEL) | about 32 h (MODEL) |
+
+The 5M rung did not run, for two reasons:
+
+- The first attempt failed on a grouping assertion (fixed in de0a384).
+- The g6e.xlarge (L40S 48 GB) relaunch was refused for capacity on
+  on-demand as well.
+
+The per-step Python time loop of `SpikingLayer` is memory-bound at this
+width. The dense 690k-parameter f_r1 model runs at about 14 s per epoch.
+
+### 6.3 Costed plan for the full ladder (MODEL estimates from 6.2; not launched)
+
+Arms per dataset and scale:
+
+- LIF, adLIF, SE-adLIF, PLIF, learnable delays without tying;
+- ours with tying, and ours with tying over a shuffled channel axis (the
+  ablation that removes the physics while keeping the architecture);
+- the shift/leak ensemble baseline.
+
+That is 8 arms x 3 seeds x 100 epochs. All arms share the tied or grouped
+architecture, because dense layers are impossible above about 1e5 neurons:
+weights grow with neurons squared.
+
+| Rung | SHD, current kernel, L4 on-demand | SHD with a fused LIF scan kernel (assumed 20x, to be measured) | SSC with fused kernel (about 9x SHD data) | DVS-Gesture with fused kernel (MODEL, 128x128 pooled to 32x32) |
+|---|---|---|---|---|
+| 50k | 24 runs x 13.8 h = 331 GPU-h, about 266 USD | about 13 USD | about 120 USD | about 30 USD |
+| 500k | 24 x 320 h = 7,700 GPU-h, about 6,200 USD | about 310 USD | about 2,800 USD | about 700 USD |
+| 5M | needs 48-80 GB GPUs; about 77,000 GPU-h at L4 speed | about 3,900 USD on L40S-class (g6e on-demand 1.861 USD/h) if capacity exists | about 35,000 USD | about 9,000 USD |
+
+Spot prices would be about 0.3-0.5x of these, but G-family spot capacity
+was refused all day.
+
+Conclusion: the ladder as specified is far above the USD 100 allotment.
+The first step must be engineering: a fused CUDA or Triton LIF/adLIF scan
+kernel, plus truncated or chunked backpropagation through time. That step
+costs about USD 5 to build and pilot, and its speed-up must be measured
+before the ladder is re-costed. After that, the affordable next batch is
+the 50k rung on SHD and DVS-Gesture with all arms, at about USD 45-60.

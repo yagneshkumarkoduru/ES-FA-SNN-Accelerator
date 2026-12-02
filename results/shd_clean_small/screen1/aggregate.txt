@@ -1,0 +1,5 @@
+s1_A_1x128                         n=2 params=   37396 val 83.94+-0.18 test None+-None int None
+s1_B_1x112_delay                   n=2 params=   46612 val 79.25+-0.52 test None+-None int None
+s1_C_2x96                          n=2 params=   43796 val 84.63+-0.7 test None+-None int None
+s1_D_2x72_delay                    n=2 params=   42932 val 78.31+-1.16 test None+-None int None
+s1_E_1x150                         n=2 params=   47120 val 84.93+-0.76 test None+-None int None

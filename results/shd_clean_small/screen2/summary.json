@@ -1,0 +1,310 @@
+{
+ "stage": "screen2",
+ "commit": "d59dfae8b8593e8bffe314de9c7701f65b6d8465",
+ "runs": {
+  "s2_A_1x128_R1_do2/seed_101.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.7,
+   "selected": {
+    "epoch": 97,
+    "val_acc": 0.8505,
+    "val_acc_recheck": 0.8505,
+    "val_loss": 0.6173,
+    "val_rate": 0.3995,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8364831552999178
+  },
+  "s2_A_1x128_R1_do2/seed_102.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.6,
+   "selected": {
+    "epoch": 95,
+    "val_acc": 0.8414,
+    "val_acc_recheck": 0.8414,
+    "val_loss": 0.6804,
+    "val_rate": 0.4031,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8356614626129828
+  },
+  "s2_A_1x128_R2_augS/seed_101.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.7,
+   "selected": {
+    "epoch": 117,
+    "val_acc": 0.8554,
+    "val_acc_recheck": 0.8554,
+    "val_loss": 0.5009,
+    "val_rate": 0.4034,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8299096138044372
+  },
+  "s2_A_1x128_R2_augS/seed_102.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.5,
+   "selected": {
+    "epoch": 140,
+    "val_acc": 0.8702,
+    "val_acc_recheck": 0.8702,
+    "val_loss": 0.5845,
+    "val_rate": 0.4257,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8175842235004108
+  },
+  "s2_A_1x128_R3_augS_do2/seed_101.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.6,
+   "selected": {
+    "epoch": 105,
+    "val_acc": 0.8513,
+    "val_acc_recheck": 0.8513,
+    "val_loss": 0.548,
+    "val_rate": 0.3897,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7880032867707477
+  },
+  "s2_A_1x128_R3_augS_do2/seed_102.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.5,
+   "selected": {
+    "epoch": 125,
+    "val_acc": 0.8694,
+    "val_acc_recheck": 0.8694,
+    "val_loss": 0.6205,
+    "val_rate": 0.4088,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7576006573541495
+  },
+  "s2_A_1x128_R4_augS_do2_ls/seed_101.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.6,
+   "selected": {
+    "epoch": 29,
+    "val_acc": 0.8233,
+    "val_acc_recheck": 0.8233,
+    "val_loss": 0.5931,
+    "val_rate": 0.38,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7929334428923582
+  },
+  "s2_A_1x128_R4_augS_do2_ls/seed_102.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 1.2,
+   "selected": {
+    "epoch": 49,
+    "val_acc": 0.8332,
+    "val_acc_recheck": 0.8332,
+    "val_loss": 0.603,
+    "val_rate": 0.3943,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.772391125718981
+  },
+  "s2_B_1x112_delay_R1_do2/seed_101.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.2,
+   "selected": {
+    "epoch": 183,
+    "val_acc": 0.7938,
+    "val_acc_recheck": 0.7938,
+    "val_loss": 1.0465,
+    "val_rate": 0.3595,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7247329498767461
+  },
+  "s2_B_1x112_delay_R1_do2/seed_102.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 222,
+    "val_acc": 0.7987,
+    "val_acc_recheck": 0.7987,
+    "val_loss": 1.206,
+    "val_rate": 0.3652,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.741988496302383
+  },
+  "s2_B_1x112_delay_R2_augS/seed_101.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 214,
+    "val_acc": 0.8168,
+    "val_acc_recheck": 0.8168,
+    "val_loss": 0.9023,
+    "val_rate": 0.3788,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7764995891536566
+  },
+  "s2_B_1x112_delay_R2_augS/seed_102.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 189,
+    "val_acc": 0.8316,
+    "val_acc_recheck": 0.8316,
+    "val_loss": 0.7717,
+    "val_rate": 0.3931,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7888249794576828
+  },
+  "s2_B_1x112_delay_R3_augS_do2/seed_101.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.2,
+   "selected": {
+    "epoch": 193,
+    "val_acc": 0.8307,
+    "val_acc_recheck": 0.8307,
+    "val_loss": 0.7476,
+    "val_rate": 0.3712,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.799506984387839
+  },
+  "s2_B_1x112_delay_R3_augS_do2/seed_102.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 187,
+    "val_acc": 0.8389,
+    "val_acc_recheck": 0.8389,
+    "val_loss": 0.6943,
+    "val_rate": 0.3717,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7764995891536566
+  },
+  "s2_B_1x112_delay_R4_augS_do2_ls/seed_101.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 223,
+    "val_acc": 0.8159,
+    "val_acc_recheck": 0.8159,
+    "val_loss": 0.6412,
+    "val_rate": 0.3484,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7970419063270336
+  },
+  "s2_B_1x112_delay_R4_augS_do2_ls/seed_102.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 297,
+    "val_acc": 0.8414,
+    "val_acc_recheck": 0.8414,
+    "val_loss": 0.615,
+    "val_rate": 0.3564,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8184059161873459
+  }
+ }
+}

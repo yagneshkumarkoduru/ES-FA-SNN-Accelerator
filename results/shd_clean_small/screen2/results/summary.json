@@ -1,0 +1,203 @@
+{
+ "generated": "2026-12-02T06:52:58+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "d59dfae8b8593e8bffe314de9c7701f65b6d8465",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rows": [
+  {
+   "n_seeds": 2,
+   "params_inference": 37396,
+   "tag": "s2_A_1x128_R1_do2",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 85.05,
+    "mean": 84.59,
+    "min": 84.14,
+    "n": 2,
+    "std": 0.64
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 37396,
+   "tag": "s2_A_1x128_R2_augS",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 87.02,
+    "mean": 86.28,
+    "min": 85.54,
+    "n": 2,
+    "std": 1.05
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 37396,
+   "tag": "s2_A_1x128_R3_augS_do2",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 86.94,
+    "mean": 86.03,
+    "min": 85.13,
+    "n": 2,
+    "std": 1.28
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 37396,
+   "tag": "s2_A_1x128_R4_augS_do2_ls",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 83.32,
+    "mean": 82.83,
+    "min": 82.33,
+    "n": 2,
+    "std": 0.7
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 46612,
+   "tag": "s2_B_1x112_delay_R1_do2",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 79.87,
+    "mean": 79.62,
+    "min": 79.38,
+    "n": 2,
+    "std": 0.35
+   },
+   "weight_memory_kib": 39.64
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 46612,
+   "tag": "s2_B_1x112_delay_R2_augS",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 83.16,
+    "mean": 82.42,
+    "min": 81.68,
+    "n": 2,
+    "std": 1.05
+   },
+   "weight_memory_kib": 39.64
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 46612,
+   "tag": "s2_B_1x112_delay_R3_augS_do2",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 83.89,
+    "mean": 83.48,
+    "min": 83.07,
+    "n": 2,
+    "std": 0.58
+   },
+   "weight_memory_kib": 39.64
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 46612,
+   "tag": "s2_B_1x112_delay_R4_augS_do2_ls",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 84.14,
+    "mean": 82.86,
+    "min": 81.59,
+    "n": 2,
+    "std": 1.8
+   },
+   "weight_memory_kib": 39.64
+  }
+ ]
+}

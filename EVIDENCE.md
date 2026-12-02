@@ -1007,3 +1007,29 @@ iCE40 design. Hidden rate about 0.40 (no rate penalty in this config).
 Spend: g6.xlarge on-demand 0.8048/h (spot refused), 10:58:01-11:26 UTC,
 about USD 0.38. Instance confirmed terminated. Batch 2 total: screen 3 2.15 +
 final 2 0.38 = about USD 2.53. Task total including batch 1: about USD 4.99.
+
+## Small model: contribution, prior art and what is borrowed (2026-12-02)
+
+Owner novelty rules (cloud-runner AGENT_BRIEF.md) applied to the small-model
+line. Prior-art check, 2026-12-02: web and arXiv searches for adaptive LIF
+with power-of-two (bit-shift) leaks, learnable integer leak shifts with QAT,
+bit-exact integer SNN training, and the SE-adLIF readout. Closest work found:
+
+| Component in this pipeline | Status | Closest prior art | Difference |
+|---|---|---|---|
+| Adaptive two-state neuron (v, w) with coupling A and spike increment B | BORROWED (cited) | adLIF: Bittar and Garner 2022 (Front. Neurosci.); SE-adLIF: Baronig, Ferrand, Sabathiel, Legenstein, Nat. Commun. 2025 (arXiv 2408.07517), symplectic-Euler update (w uses the updated v) | ShiftAdapt uses the same update order; not claimed as new |
+| Power-of-two leaks v - (v >>> k) with per-neuron learnable k (continuous relaxation in float, STE rounding in integer mode), integer A and B | ENGINEERING, novelty not established | HyVox (arXiv 2611.03735): bit-shift QAT with per-neuron learned shifts; ADC-less IMC SNN (arXiv 2211.02167): power-of-two leak in QAT; ShiftLIF (arXiv 2605.01866) | combination with adLIF and our 16-bit RTL PE is ours, but learnable shift leaks under QAT are published; not claimed as a new method |
+| Integer-exact training path, bit-identical to a numpy reference of the RTL PE (`intsim.py`) | ENGINEERING | bit-equivalent forward passes for Loihi training (cited in arXiv 2504.06748); Xylo/Rockpool integer neurons (arXiv 2406.15112) | a verification property of this codebase, not a method |
+| Softmax-sum readout loss (CE on the time-averaged per-step softmax) | BORROWED (cited) | Bittar and Garner 2022; used by SE-adLIF (Baronig et al. 2025) | training loss only; deployed prediction is argmax of the integer membrane sum |
+| Spread-annealed Gaussian delays | BORROWED (cited) | DCLS, Hammouamri, Khalfaoui-Hassani, Masquelier, ICLR 2024 | same idea; measured as a negative here (-3 to -6 points) |
+| Heterogeneous shift initialisation (fast/medium/slow bands) | ENGINEERING | heterogeneous time constants: Perez-Nieves et al., Nat. Commun. 2021 | integer-band variant only |
+| Speaker-fold CV selection with a fixed-epoch EMA rule | METHODOLOGY | standard grouped cross-validation | evaluation protocol, not a model contribution |
+
+Conclusion: the small-model results (90.26 and 91.34 above) are labelled
+**re-tuned baseline / engineering** (an integer, shift-leak realisation of
+adLIF with a borrowed readout loss), not a new method. No in-house mechanism
+has yet been shown by ablation to cause a gain. Planned ablations under the
+speaker-fold CV protocol (validation only): adaptation on/off (`--neuron
+shift`) and heterogeneous init on/off (`--no-hsi`) for the batch-3 chosen
+configuration; screen 3 already gives the readout-loss ablation for 1x128 QAT
+(78.01 with the borrowed loss vs 75.31 without, +2.7, a borrowed gain).

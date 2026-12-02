@@ -11,7 +11,12 @@ For each committee size N:
 * subsets_mean : mean +/- SD of test accuracy over every N-subset of the pool
                  (the expected value of an unselected committee; no subset is
                  singled out).
-The committee output is the mean of the members' class probabilities.
+The committee output is the mean of the members' class probabilities, either
+as stored ("prob") or after per-member temperature scaling fitted on the
+validation NLL ("tscale"; members of different families differ strongly in
+calibration: time-averaged-softmax DA-SNN outputs are nearly flat, SSA outputs
+are sharp). For each size the reported headline uses the rule with the higher
+validation accuracy of its greedy committee.
 Folders from full-train runs have no validation scores: only first_n and
 subsets_mean are produced for them.
 """
@@ -61,10 +66,54 @@ def _committee_test(members: List[Dict[str, object]]) -> float:
     return _acc(np.mean([m["tp"] for m in members], 0), members[0]["ty"])
 
 
-def build(dirs, sizes: Sequence[int] = (1, 3, 5, 7), max_subsets: int = 20000) -> Dict[str, object]:
+def _temper(p: np.ndarray, temp: float) -> np.ndarray:
+    lg = np.log(np.clip(p, 1e-12, None)) / temp
+    lg -= lg.max(1, keepdims=True)
+    e = np.exp(lg)
+    return e / e.sum(1, keepdims=True)
+
+
+def _fit_temperature(vp: np.ndarray, vy: np.ndarray) -> float:
+    grid = np.exp(np.linspace(np.log(0.005), np.log(10.0), 200))
+    return float(min(grid, key=lambda tt: _nll(_temper(vp, tt), vy)))
+
+
+def calibrate(pool: List[Dict[str, object]]) -> List[Dict[str, object]]:
+    """Copy of the pool with probabilities temperature-scaled per member (fit on validation only)."""
+    out = []
+    for m in pool:
+        tt = _fit_temperature(m["vp"], m["vy"])
+        out.append({**m, "temperature": tt, "vp": _temper(m["vp"], tt), "tp": _temper(m["tp"], tt)})
+    return out
+
+
+def build(dirs, sizes: Sequence[int] = (1, 3, 5, 7), max_subsets: int = 20000, combine: str = "both") -> Dict[str, object]:
+    """combine: 'prob', 'tscale', or 'both' (headline per size chosen on validation)."""
     if isinstance(dirs, (str, Path)):
         dirs = [dirs]
     pool = _load(dirs)
+    has_val = all(m["vp"] is not None for m in pool) and len(pool) > 0
+    if combine == "both" and has_val:
+        rp = _build_pool(pool, sizes, max_subsets)
+        rt = _build_pool(calibrate(pool), sizes, max_subsets)
+        rt["temperatures"] = {m["name"]: round(m["temperature"], 4) for m in calibrate(pool)}
+        head = {}
+        for k in rp["committees"]:
+            vp_ = rp["committees"][k].get("val_greedy", {}).get("val_acc", -1)
+            vt_ = rt["committees"][k].get("val_greedy", {}).get("val_acc", -1)
+            pick = "tscale" if vt_ > vp_ else "prob"
+            src = rt if pick == "tscale" else rp
+            head[k] = {"rule": pick, "rule_chosen_by": "validation accuracy of the greedy committee",
+                       "val_greedy": src["committees"][k]["val_greedy"], "first_n": src["committees"][k]["first_n"],
+                       "subsets_mean": src["committees"][k].get("subsets_mean")}
+        return {**rp, "prob": rp["committees"], "tscale": rt["committees"], "temperatures": rt["temperatures"],
+                "headline": head}
+    if combine == "tscale" and has_val:
+        pool = calibrate(pool)
+    return _build_pool(pool, sizes, max_subsets)
+
+
+def _build_pool(pool: List[Dict[str, object]], sizes: Sequence[int], max_subsets: int) -> Dict[str, object]:
     n = len(pool)
     tests = np.array([m["test_acc"] for m in pool])
     has_val = all(m["vp"] is not None for m in pool) and n > 0
@@ -117,10 +166,11 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("dirs", nargs="+", type=Path)
     p.add_argument("--sizes", default="1,3,5,7")
+    p.add_argument("--combine", default="both", choices=["both", "prob", "tscale"])
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)
     from common import now_iso, write_json
-    res = build(a.dirs, tuple(int(s) for s in a.sizes.split(",")))
+    res = build(a.dirs, tuple(int(s) for s in a.sizes.split(",")), combine=a.combine)
     res["inputs"] = [d.name for d in a.dirs]
     res["date"] = now_iso()
     write_json(a.out, res)

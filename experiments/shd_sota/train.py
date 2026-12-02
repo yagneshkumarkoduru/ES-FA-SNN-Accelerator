@@ -111,6 +111,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--teacher", nargs="*", default=[], help="teacher checkpoint files (.pt)")
     p.add_argument("--kd-weight", type=float, default=0.5)
     p.add_argument("--kd-temp", type=float, default=2.0)
+    p.add_argument("--teacher-temp", nargs="*", type=float, default=[],
+                   help="per-teacher calibration temperature fitted on validation (committee.py); 1 = none")
     # speaker-adversarial training (gradient reversal on training-speaker identity)
     p.add_argument("--adv", type=float, default=0.0, help="max gradient-reversal strength (0 = off)")
     p.add_argument("--adv-weight", type=float, default=1.0)
@@ -284,6 +286,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         table[c, : len(v)] = v
 
     teachers = [load_model(Path(p), dev) for p in args.teacher]
+    t_temps = list(args.teacher_temp) if args.teacher_temp else [1.0] * len(teachers)
+    assert len(t_temps) == len(teachers), "one --teacher-temp per teacher"
 
     tag_dir = Path(args.out) / args.tag
     out_json = tag_dir / f"seed_{args.seed}.json"
@@ -301,7 +305,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "t_max_ms": args.t_max_ms, "pool": args.pool, "binary": args.binary},
         "split": split["info"], "mode": "full-train" if args.full_train else "split",
         "seed": args.seed, "model_cfg": cfg_dict, "params": count_params(model), "aug": aug.to_dict(),
-        "teachers": [Path(p).name for p in args.teacher],
+        "teachers": [f"{Path(p).parent.name}/{Path(p).name}" for p in args.teacher],
         "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()
                  if k not in ("data_dir", "cache_dir", "ckpt_dir", "out", "teacher")},
         "history": [],
@@ -364,7 +368,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             if teachers:
                 with torch.no_grad():
                     # averaged teacher class probabilities, tempered: p^(1/T) renormalised
-                    tp = torch.stack([to_probs(t(xb), t) for t in teachers]).mean(0)
+                    tp = torch.stack([F.softmax(torch.log(to_probs(t(xb), t).clamp_min(1e-12)) / tt, dim=1)
+                                      for t, tt in zip(teachers, t_temps)]).mean(0)
                     pt = F.softmax(torch.log(tp.clamp_min(1e-8)) / args.kd_temp, dim=1)
                 kd = F.kl_div(F.log_softmax(logits / args.kd_temp, dim=1), pt, reduction="batchmean") * args.kd_temp ** 2
                 loss = (1 - args.kd_weight) * loss + args.kd_weight * kd

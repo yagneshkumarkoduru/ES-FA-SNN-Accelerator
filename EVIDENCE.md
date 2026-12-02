@@ -920,6 +920,44 @@ only completed seeds for the selected-validation column. Lesson: size
 `--hours` from measured s/epoch x epochs x jobs per GPU with margin; wide
 models ran 2-5x slower than the per-job estimate.
 
+### Novelty statement (owner novelty rules; prior-art check 2026-12-02)
+
+Verdict: the 95.5-96.0% results contain no new ES-FA contribution. They are
+a re-tuned baseline plus engineering. Component by component:
+
+| Component | Status | Closest published source |
+|---|---|---|
+| Learnable per-synapse delays (Gaussian taps, sigma annealed) | published, re-implemented | Hammouamri, Khalfaoui-Hassani, Masquelier 2023 (DCLS delays) |
+| LIF and symplectic-Euler adLIF neurons | published | Bittar and Garner 2022; Baronig et al. 2024 (SE-adLIF) |
+| Width 512x2, 150 epochs, EMA | engineering | none needed |
+| Channel shift, same-class blend, final-epoch full-train protocol | published, re-tuned | Nowotny et al. 2025 (EventProp loss shaping) |
+| Linear channel warp | published idea moved to spike channels | Jaitly and Hinton 2013 (VTLP); see the derivation in `docs/SOTA_PUSH.md` section 5, which shows it is mis-specified for this cochlea |
+| Mixup, time stretch/shift, masks, TTA | published / engineering | Zhang et al. 2018; standard |
+| Speaker-adversarial head (no gain) | published | Ganin and Lempitsky 2015 |
+| Committees: greedy selection, temperature scaling | published | Caruana et al. 2004; Guo et al. 2017 |
+| Distillation from committees | published | Hinton et al. 2015 |
+| SSA backbone | our SG-FA project, not an ES-FA contribution | SG-FA, branch research/sgfa-sota |
+
+Measured on validation only, the gain over the no-augmentation model is
+about 5 points (79.2 to 84.4). It comes from the published augmentations
+above and is not attributed to anything of ours.
+
+Contribution now under test: place-tied delay synapses (`PlaceDelay`). The
+derivation, prior art and pre-stated comparisons are in `docs/SOTA_PUSH.md`
+section 5.
+
+- Closest prior work: Mertins and Rademacher 2006 (VTL warp as an
+  approximate translation; translation-invariant features); Umesh et al.
+  1999 (scale transform); Anden and Mallat 2014 (scattering along
+  log-frequency); Khalfaoui-Hassani et al. 2023 (2D DCLS); arXiv 2604.15997
+  (conv recurrent SNN with delays on SHD).
+- The searches found no work that derives the VTL translation from the SHD
+  cochlea model, and none that ties learnable spiking delays across
+  cochlear place.
+- The invariance principle itself is published, so the novelty claim is
+  limited to the derivation for this front end, the layer and its hardware
+  memory reduction, and only if the ablation holds.
+
 ### Spend (USD)
 
 Prices: spot from `aws ec2 describe-spot-price-history` at launch (launcher

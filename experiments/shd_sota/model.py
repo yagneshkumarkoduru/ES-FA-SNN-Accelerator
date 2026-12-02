@@ -52,6 +52,9 @@ class NetConfig:
     tau_out: float = 1.005         # readout leak in steps (DCLS uses the LIF tau)
     sum_start: int = 0
     weight_gain: float = 1.0
+    place_filters: int = 0         # > 0: first layer is a place-tied delay layer (see PlaceDelay)
+    place_kernel: int = 12         # cochlear-place extent of each filter (input channels)
+    place_stride: int = 4          # place stride; layer-1 width = place_filters * ceil(n_in / stride)
 
     def to_dict(self) -> Dict[str, object]:
         return asdict(self)
@@ -100,12 +103,43 @@ class DelayLinear(nn.Module):
         return F.conv1d(F.pad(x, (self.D - 1, 0)), k)
 
 
+class PlaceDelay(DelayLinear):
+    """Place-tied delay synapses: weights and delays depend only on cochlear-place offset.
+
+    Derivation (docs/SOTA_PUSH.md, section 5): in the SHD cochlea model the basilar
+    membrane stiffness is S(x) = C0 exp(-alpha x) - a with constant mass m, so the
+    resonance place is x(w) = -(1/alpha) ln((m w^2 + a) / C0). For w >> sqrt(a/m)
+    (4 Hz or 133 Hz depending on the unit of a) a vocal-tract-length change w -> lambda w is the exact translation
+    x -> x - (2/alpha) ln(lambda), the same for every frequency. A layer whose
+    synapse (weight, delay) depends only on the place offset k between input
+    channel and filter centre commutes with that translation (up to the stride and
+    the array ends), so the first hidden layer is speaker-VTL equivariant by
+    construction instead of by augmentation. Shapes: weight/pos are (F, K); the
+    output has F * P units, P = ceil(C / stride), unit index f * P + place.
+    """
+
+    def __init__(self, n_ch: int, n_filters: int, kernel: int, stride: int, max_delay: int, gain: float = 1.0):
+        super().__init__(kernel, n_filters, max_delay, gain)
+        self.n_ch, self.K, self.stride, self.F = n_ch, kernel, stride, n_filters
+        self.P = (n_ch - 1) // stride + 1
+        self.n_units = n_filters * self.P
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """x: (B, C, T) -> (B, F * P, T); y[f, p, t] = sum_{k, d} w[f, k, d] x[p * s + k - K//2, t - d]."""
+        k = self.kernel().flip(-1) if self.pos is not None else self.weight.unsqueeze(-1)
+        xp = F.pad(x, (self.D - 1, 0, self.K // 2, (self.K - 1) // 2))
+        y = F.conv2d(xp.unsqueeze(1), k.unsqueeze(1), stride=(self.stride, 1))  # (B, F, P, T)
+        return y.reshape(y.shape[0], self.F * self.P, y.shape[-1])
+
+
 class SpikingLayer(nn.Module):
-    def __init__(self, n_in: int, n_out: int, cfg: NetConfig, recurrent: bool):
+    def __init__(self, n_in: int, n_out: int, cfg: NetConfig, recurrent: bool, syn: Optional[nn.Module] = None):
         super().__init__()
         self.cfg = cfg
-        self.syn = DelayLinear(n_in, n_out, cfg.max_delay, cfg.weight_gain)
-        self.bn = nn.BatchNorm1d(n_out) if cfg.batchnorm else None
+        self.syn = syn if syn is not None else DelayLinear(n_in, n_out, cfg.max_delay, cfg.weight_gain)
+        # place-tied layers normalise per filter (shared over place) so the layer stays translation equivariant
+        self.bn_groups = self.syn.F if isinstance(self.syn, PlaceDelay) else 0
+        self.bn = (nn.BatchNorm1d(self.bn_groups or n_out) if cfg.batchnorm else None)
         self.rec = None
         if recurrent:
             self.rec = nn.Linear(n_out, n_out, bias=False)
@@ -131,9 +165,12 @@ class SpikingLayer(nn.Module):
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """x: (B, C_in, T) spikes -> (B, C_out, T) spikes, spike count."""
         cur = self.syn(x)
-        if self.bn is not None:
-            cur = self.bn(cur)
         bsz, n, t_len = cur.shape
+        if self.bn is not None:
+            if self.bn_groups:
+                cur = self.bn(cur.reshape(bsz, self.bn_groups, -1)).reshape(bsz, n, t_len)
+            else:
+                cur = self.bn(cur)
         alpha_s = self.cfg.surrogate_alpha
         u = torch.zeros(bsz, n, device=cur.device, dtype=cur.dtype)
         s = torch.zeros_like(u)
@@ -175,8 +212,14 @@ class DASNN(nn.Module):
         rec = list(cfg.recurrent) + [False] * (len(cfg.hidden) - len(cfg.recurrent))
         layers = []
         n_prev = cfg.n_in
-        for h, r in zip(cfg.hidden, rec):
-            layers.append(SpikingLayer(n_prev, h, cfg, r))
+        for i, (h, r) in enumerate(zip(cfg.hidden, rec)):
+            if i == 0 and cfg.place_filters > 0:
+                syn = PlaceDelay(cfg.n_in, cfg.place_filters, cfg.place_kernel, cfg.place_stride, cfg.max_delay,
+                                 cfg.weight_gain)
+                assert h == syn.n_units, f"hidden[0] must equal place_filters * P = {syn.n_units}"
+                layers.append(SpikingLayer(n_prev, h, cfg, r, syn=syn))
+            else:
+                layers.append(SpikingLayer(n_prev, h, cfg, r))
             n_prev = h
         self.layers = nn.ModuleList(layers)
         self.readout = DelayLinear(n_prev, N_CLASSES, cfg.max_delay if cfg.readout_delay else 1, cfg.weight_gain)

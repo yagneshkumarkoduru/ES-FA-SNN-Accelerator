@@ -62,6 +62,10 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--neuron", default="adlif", choices=["lif", "adlif"])
     p.add_argument("--rec", default="0,0", help="comma list of 0/1 per hidden layer")
     p.add_argument("--max-delay", type=int, default=25)
+    p.add_argument("--place-filters", type=int, default=0,
+                   help="> 0: first hidden layer is place-tied (PlaceDelay); its width is set to filters * ceil(C/stride)")
+    p.add_argument("--place-kernel", type=int, default=12)
+    p.add_argument("--place-stride", type=int, default=4)
     p.add_argument("--no-readout-delay", dest="readout_delay", action="store_false")
     p.add_argument("--dropout", type=float, default=0.4)
     p.add_argument("--no-bn", dest="bn", action="store_false")
@@ -139,7 +143,10 @@ def floats(s: str) -> tuple:
 def build_cfg(args: argparse.Namespace, n_in: int) -> NetConfig:
     hidden = [int(v) for v in str(args.hidden).split(",")]
     rec = [bool(int(v)) for v in str(args.rec).split(",")]
+    if args.place_filters > 0:
+        hidden[0] = args.place_filters * ((n_in - 1) // args.place_stride + 1)
     return NetConfig(n_in=n_in, hidden=hidden, neuron=args.neuron, recurrent=rec, max_delay=args.max_delay,
+                     place_filters=args.place_filters, place_kernel=args.place_kernel, place_stride=args.place_stride,
                      readout_delay=args.readout_delay, dropout=args.dropout, batchnorm=args.bn,
                      surrogate_alpha=args.surrogate, tau_u=floats(args.tau_u), tau_w=floats(args.tau_w),
                      lif_tau=args.lif_tau, tau_out=args.tau_out)

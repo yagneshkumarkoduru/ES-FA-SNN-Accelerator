@@ -64,6 +64,25 @@ def test_delay_is_a_shift() -> None:
     assert int(y[0, 0].argmax()) == 5
 
 
+def test_place_delay_is_translation_equivariant() -> None:
+    from model import DASNN, NetConfig, PlaceDelay
+    torch.manual_seed(0)
+    for stride in (1, 2):
+        pd = PlaceDelay(n_ch=24, n_filters=3, kernel=5, stride=stride, max_delay=4)
+        x = (torch.rand(2, 24, 10) < 0.3).float()
+        x[:, :6] = 0
+        x[:, -6:] = 0  # keep activity away from the array ends
+        y = pd(x).view(2, 3, pd.P, 10)
+        ys = pd(torch.roll(x, stride, dims=1)).view(2, 3, pd.P, 10)
+        assert torch.allclose(ys[:, :, 1:], y[:, :, :-1], atol=1e-6)
+    m = DASNN(NetConfig(n_in=24, hidden=[3 * 12, 16], neuron="lif", place_filters=3, place_kernel=5,
+                        place_stride=2, max_delay=4))
+    out = m((torch.rand(2, 10, 24) < 0.2).float())
+    assert out.shape == (2, 20)
+    out.sum().backward()
+    assert m.layers[0].syn.pos.grad is not None
+
+
 def test_augment_preserves_shape() -> None:
     import augment as A
     g = torch.Generator().manual_seed(0)
@@ -101,6 +120,8 @@ def test_trainer_end_to_end(tmp_path: Path) -> None:
     rec = json.loads((out / "kd" / "seed_4.json").read_text())
     assert rec["test"]["evaluated_once"] is False and "val_policy_screen" in rec
     assert train.main(common + ["--seed", "5", "--tag", "full", "--full-train", "--loss", "logprob"]) == 0
+    assert train.main(common + ["--seed", "8", "--tag", "place", "--no-test", "--place-filters", "2",
+                                "--place-kernel", "5", "--place-stride", "4"]) == 0
     rec = json.loads((out / "full" / "seed_5.json").read_text())
     assert rec["mode"] == "full-train" and rec["selected"]["epoch"] == 3
     ssa = ["--arch", "ssa", "--ssa-d", "16", "--ssa-heads", "2", "--ssa-win", "4", "--dropout", "0.2",

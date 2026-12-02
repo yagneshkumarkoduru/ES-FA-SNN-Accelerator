@@ -62,3 +62,84 @@ Observations that shape the design:
 * Screening runs use `--no-test`. Each final run reads the test file once.
 * Committees use only stored validation probabilities for every choice; the
   members' stored test probabilities come from their single test read.
+
+## 4. Novelty status of the first push (owner novelty rules, 2026-12-02)
+
+Nothing in the 95.5-96.0% results is a new ES-FA contribution. Every gain
+comes from published methods, re-tuned, or from engineering (width, epochs,
+TTA, committees). The itemised statement with citations is in `EVIDENCE.md`,
+section "Novelty statement".
+
+## 5. Contribution under test: place-tied delay synapses from the cochlea model
+
+**Derivation.** SHD was generated with a hydrodynamic basilar-membrane model
+(Cramer et al. 2020, appendix A.1, following Sieroka et al. 2006). The model
+uses stiffness S(x) = C0 exp(-alpha x) - a and a constant effective mass m,
+with C0 = 1e9 g s^-2 cm^-2, a = 35, alpha = 3.0 cm^-1 and m = 0.05 g cm^-2.
+
+1. The local resonance m w^2 = S(x) gives the resonance place
+   x(w) = -(1/alpha) ln((m w^2 + a) / C0).
+2. A vocal-tract-length change scales formants, w -> lambda w. This gives
+   x(lambda w) - x(w) = -(2/alpha) ln(lambda) + eps,
+   with |eps| <= (1/alpha) a / (m w^2).
+3. The paper's table lists a = 35 with unit kg s^-2 cm^-2, next to C0 in
+   g s^-2 cm^-2. Read literally (a = 3.5e4 in g units), sqrt(a/m) is
+   837 rad/s (133 Hz), and eps is about 0.024 cm at 500 Hz and 0.006 cm at
+   1 kHz. That is about 1 raw channel if the 700 channels span about 3.5 cm;
+   the length is not in the text extracted so far. Read as 35 in g units,
+   sqrt(a/m) is 26 rad/s (4.2 Hz) and eps is below 6e-4 cm above 100 Hz.
+   In both readings a speaker's vocal-tract length acts on this front end as
+   a translation of the spike raster along the channel axis, the same at
+   every frequency above a few hundred Hz. It is not a stretch. Toward the
+   low-frequency (apical) end the map deviates, which the first reading
+   makes visible.
+
+Two consequences follow:
+
+- **(i) Linear warp is mis-specified.** The linear channel warp used in A2
+  (`--ch-warp`, a stretch around a random anchor) does not correspond to
+  any vocal-tract change on this front end.
+- **(ii) A place-tied layer is equivariant by construction.** Take a first
+  layer whose synapse weight and delay depend only on the place offset
+  between input channel and unit (`PlaceDelay`: F filters of K channels by
+  D delay taps, applied at every place with stride s). This layer commutes
+  with the translation, up to the stride and the array ends. Batch norm is
+  shared per filter to keep this property. The first hidden layer is then
+  VTL-equivariant by construction rather than by augmentation.
+
+The hardware benefit for ES-FA: layer-1 synapse memory falls from
+C x H weight+delay pairs (140 x 512 = 71,680) to F x K (16 x 12 = 192).
+
+**Closest prior art.**
+
+| Work | What it does | How this differs |
+|---|---|---|
+| Mertins and Rademacher, ICASSP 2006 | Wavelet front end turns VTL warping into an approximate translation, then translation-invariant features | Here the translation is exact for this cochlea model, and the invariance sits in learnable spiking delay synapses rather than in fixed features |
+| Umesh et al. 1999 | Scale transform | Same distinction |
+| Anden and Mallat 2014 | Scattering along log-frequency | Same distinction |
+| Khalfaoui-Hassani et al. 2023 (2D DCLS); Hammouamri et al. 2023 (1D delays on SHD) | Learnable spacings and delays | They do not tie delays across cochlear place |
+| Conv recurrent SNN with delays on SHD (arXiv 2604.15997) | Convolutional SNN with delays | Recurrent delays, no derivation from the cochlea model |
+
+The principle (VTL change as a log-frequency translation, exploited by a
+translation-invariant model) is published. What is new here, if the
+ablation holds:
+
+- the exactness result for the SHD cochlea;
+- the place-tied learnable-delay spiking layer;
+- the measured memory reduction.
+
+Novelty risk: medium.
+
+**Fixed before any run:** K = 12, s = 4, F = 16, chosen by hand with no
+validation or test look. Every other setting is the f_r1 recipe, seeds
+11-16, split protocol, TTA warpshift5. Comparisons, stated before launch:
+
+| Comparison | Measures |
+|---|---|
+| abl_place vs f_r1 | The contribution: dense layer 1 replaced, everything else equal |
+| abl_place_nowarp vs abl_place | Consequence (i) on the place-tied model |
+| abl_dense_nowarp vs f_r1 | Consequence (i) on the dense model |
+
+The gain is claimed only if the test mean over 6 seeds exceeds f_r1 by more
+than the paired seed SD. The arms are reported side by side whatever the
+outcome.

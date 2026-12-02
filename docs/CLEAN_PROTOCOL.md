@@ -48,3 +48,26 @@ reproduce that shift, so we hold out whole training speakers
   from the same single selected checkpoint.
 * At least three seeds per reported configuration; mean, std and every seed
   are in `aggregate.json`.
+
+## 4. Speaker-fold cross-validation (from 2026-12-02, small-model batch 2)
+
+The first small-model final (90.26 +/- 1.35 test, `EVIDENCE.md`) showed that a
+single two-speaker validation split ranks checkpoints coarsely: per-seed
+validation accuracy barely tracked test. From batch 2 on, and fixed before
+any test read of batch 2:
+
+* Folds (`data.speaker_folds`, train file only): the 10 training speakers are
+  sorted by sample count and paired largest with smallest, giving 5 folds of
+  two speakers each: [2, 6], [3, 11], [0, 7], [1, 10], [8, 9] (1445-1720
+  samples per fold). `--split fold --val-fold k` holds out fold k.
+* Configuration choice: every screened configuration is trained once per fold
+  (screening seeds 300 + k, `--no-test`). `cv_select.py` averages the per-epoch
+  EMA validation accuracy over the 5 folds (so every training sample is a
+  validation sample exactly once), restricts it to deployable epochs, smooths
+  it with a 5-epoch moving average, scores the configuration by the maximum
+  and records the argmax epoch E*.
+* Checkpoint rule: the final runs deploy the EMA weights of epoch E*
+  (`--select-epoch E* --select-weights ema`); there is no per-run selection on
+  the two held-out speakers.
+* Final runs: seeds 1-5, seed s holds out fold s - 1 (same training-set size as
+  in the cross-validation), test evaluated once per seed.

@@ -44,7 +44,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--dt-ms", type=float, default=10.0)
     p.add_argument("--t-max-ms", type=float, default=1000.0)
     p.add_argument("--pool", type=int, default=5)
-    p.add_argument("--split", default="speaker", choices=["speaker", "random"])
+    p.add_argument("--split", default="speaker", choices=["speaker", "fold", "random"])
+    p.add_argument("--val-fold", type=int, default=0, help="--split fold: which speaker fold is validation")
+    p.add_argument("--n-folds", type=int, default=5)
     p.add_argument("--val-fraction", type=float, default=0.15)
     p.add_argument("--split-seed", type=int, default=20261201)
     # model
@@ -76,6 +78,14 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--qat-start", type=float, default=0.7, help="fraction of epochs at which integer mode starts")
     p.add_argument("--rate-target", type=float, default=0.0, help="hinge on hidden rate above this (0 = off)")
     p.add_argument("--rate-lambda", type=float, default=0.0)
+    p.add_argument("--readout-loss", default="sum", choices=["sum", "softmax_sum"],
+                   help="training loss on the readout: CE on the time-summed membrane (default) or on the "
+                        "time-averaged softmax of the membrane (SE-adLIF style); the deployed integer "
+                        "prediction is argmax of the time-summed membrane in both cases")
+    p.add_argument("--select-epoch", type=int, default=0,
+                   help="0: deploy the best-validation epoch (raw or EMA). E > 0: deploy the weights of epoch E "
+                        "(rule fixed beforehand by cross-validation; --select-weights picks raw or EMA)")
+    p.add_argument("--select-weights", default="ema", choices=["raw", "ema"])
     p.add_argument("--ema", type=float, default=0.0,
                    help="EMA decay of the weights (0 = off). With EMA, raw and EMA weights are both "
                         "scored on validation every eligible epoch and the higher one is deployed")
@@ -102,7 +112,7 @@ def build_cfg(args: argparse.Namespace, n_in: int) -> NetConfig:
         n_in=n_in, hidden=[int(h) for h in args.hidden.split(",")], neuron=args.neuron,
         recurrent=args.recurrent, delays=args.delays, max_delay=args.max_delay, hsi=args.hsi,
         reset=args.reset, w_bits=args.w_bits, readout_shift=args.readout_shift,
-        sum_start=args.sum_start, dropout=args.dropout,
+        sum_start=args.sum_start, dropout=args.dropout, readout_loss=args.readout_loss,
     )
 
 
@@ -177,7 +187,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     t0 = time.time()
     train = load_split(args.data_dir, "train", args.dt_ms, args.t_max_ms, args.pool, args.cache_dir)
     test_meta = load_split(args.data_dir, "test", args.dt_ms, args.t_max_ms, args.pool, args.cache_dir)
-    split = make_split(train, test_meta, args.split, args.val_fraction, args.split_seed)
+    split = make_split(train, test_meta, args.split, args.val_fraction, args.split_seed, args.val_fold, args.n_folds)
     tr_idx = torch.from_numpy(split["train_idx"])
     va_idx = torch.from_numpy(split["val_idx"])
     x_tr = train.x[tr_idx].to(dev)
@@ -242,8 +252,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         "model_config": cfg.to_dict(),
         "params_inference": n_par,
         "weight_memory_kib": round(model.weight_memory_bits() / 8 / 1024, 2),
-        "selection": {"metric": "val_acc (tie: lower val_loss)" + ("; raw and EMA weights both scored, higher deployed"
-                                                                   if args.ema > 0 else ""),
+        "selection": {"metric": (f"fixed rule: {args.select_weights} weights at epoch {args.select_epoch}"
+                                 if args.select_epoch > 0 else
+                                 "val_acc (tie: lower val_loss)" + ("; raw and EMA weights both scored, higher deployed"
+                                                                    if args.ema > 0 else "")),
                       "eligible_from_epoch": select_from + 1},
         "history": [],
     }
@@ -333,6 +345,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         eligible = ep >= select_from
         for kind, e, mdl in (("raw", ev, model), ("ema", ev_e, ema_model)):
             if not eligible or e is None:
+                continue
+            if args.select_epoch > 0:
+                if ep + 1 == args.select_epoch and kind == args.select_weights:
+                    best = {"acc": e["acc"], "loss": e["loss"], "epoch": ep + 1, "weights": kind,
+                            "state": {k: v.detach().clone() for k, v in mdl.state_dict().items()}}
                 continue
             if e["acc"] > best["acc"] or (e["acc"] == best["acc"] and e["loss"] < best["loss"]):
                 best = {"acc": e["acc"], "loss": e["loss"], "epoch": ep + 1, "weights": kind,

@@ -119,16 +119,41 @@ def choose_val_speakers(train_speakers: np.ndarray, test_speakers: np.ndarray,
     return list(best[2])
 
 
+def speaker_folds(train_speakers: np.ndarray, n_folds: int = 5) -> List[List[int]]:
+    """Deterministic speaker folds for cross-validation, fixed before any run.
+
+    Speakers are sorted by training-sample count (descending, ties by id); the
+    i-th largest is paired with the i-th smallest, and so on, which balances
+    the fold sizes. With the 10 SHD training speakers and n_folds = 5 every
+    fold holds out exactly two speakers. Only the train file is used.
+    """
+    ids, counts = np.unique(train_speakers, return_counts=True)
+    order = sorted(range(len(ids)), key=lambda i: (-counts[i], ids[i]))
+    folds: List[List[int]] = [[] for _ in range(n_folds)]
+    lo, hi, f = 0, len(order) - 1, 0
+    while lo <= hi:
+        folds[f % n_folds].append(int(ids[order[lo]]))
+        if hi != lo:
+            folds[f % n_folds].append(int(ids[order[hi]]))
+        lo, hi, f = lo + 1, hi - 1, f + 1
+    return [sorted(x) for x in folds]
+
+
 def make_split(train: ShdArrays, test: ShdArrays, mode: str, val_fraction: float,
-               split_seed: int) -> Dict[str, object]:
+               split_seed: int, val_fold: int = 0, n_folds: int = 5) -> Dict[str, object]:
     """Return train/val indices and a description of the split.
 
     mode = 'speaker': hold out whole speakers (default, see module doc).
+    mode = 'fold'   : speaker-fold cross-validation; fold `val_fold` of
+                      `n_folds` (see speaker_folds) is held out.
     mode = 'random' : stratified random sample hold-out (for comparison only).
     """
     spk_tr = train.speaker.numpy()
     spk_te = test.speaker.numpy()
-    if mode == "speaker":
+    if mode == "fold":
+        val_spk = speaker_folds(spk_tr, n_folds)[val_fold]
+        is_val = np.isin(spk_tr, val_spk)
+    elif mode == "speaker":
         val_spk = choose_val_speakers(spk_tr, spk_te, target_fraction=val_fraction)
         is_val = np.isin(spk_tr, val_spk)
     elif mode == "random":
@@ -162,6 +187,8 @@ def make_split(train: ShdArrays, test: ShdArrays, mode: str, val_fraction: float
         "test_fraction_from_unseen_speakers": round(unseen_frac, 4),
         "val_index_sha1_16": digest,
         "split_seed": split_seed if mode == "random" else None,
+        "val_fold": val_fold if mode == "fold" else None,
+        "n_folds": n_folds if mode == "fold" else None,
     }
     return {"train_idx": tr_idx, "val_idx": va_idx, "info": info}
 

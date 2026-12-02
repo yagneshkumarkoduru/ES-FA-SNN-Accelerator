@@ -55,3 +55,22 @@ def test_train_end_to_end(tmp_path: Path) -> None:
     assert any(h["ema_val_acc"] is not None for h in d["history"])
     assert d["int_exact_val"]["agreement_with_torch_int_mode_first256"] == 1.0
     assert (tmp_path / "ckpt" / "smoke" / "seed_1.pt").exists()
+
+
+def test_train_fold_fixed_epoch_softmax_readout(tmp_path: Path) -> None:
+    import train
+
+    _fake_shd(tmp_path / "shd_train.h5", 100, [0, 1, 2, 3, 6, 7, 8, 9, 10, 11], 3)
+    _fake_shd(tmp_path / "shd_test.h5", 30, [4, 5, 0], 4)
+    rc = train.main(["--data-dir", str(tmp_path), "--hidden", "12", "--no-delays", "--epochs", "4",
+                     "--batch-size", "25", "--t-max-ms", "300", "--split", "fold", "--val-fold", "2",
+                     "--qat", "--qat-start", "0.5", "--ema", "0.9", "--warmup", "1",
+                     "--readout-loss", "softmax_sum", "--rate-target", "0.05", "--rate-lambda", "1.0",
+                     "--select-epoch", "3", "--select-weights", "ema", "--no-test",
+                     "--device", "cpu", "--tag", "fold", "--out", str(tmp_path / "out")])
+    assert rc == 0
+    d = json.loads((tmp_path / "out" / "fold" / "seed_1.json").read_text())
+    assert d["split"]["val_fold"] == 2 and len(d["split"]["val_speakers"]) == 2
+    assert d["selected"]["epoch"] == 3 and d["selected"]["weights"] == "ema"
+    assert d["test"]["evaluated_once"] is False
+    assert d["int_exact_val"]["agreement_with_torch_int_mode_first256"] == 1.0

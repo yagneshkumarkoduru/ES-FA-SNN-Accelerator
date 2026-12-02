@@ -127,6 +127,7 @@ class NetConfig:
     learn_readout_shift: bool = True
     sum_start: int = 0
     dropout: float = 0.0
+    readout_loss: str = "sum"      # 'sum' or 'softmax_sum' (training loss only, see ShdNet.forward)
     kv_range: Tuple[float, float] = (1.0, 7.0)
     kw_range: Tuple[float, float] = (1.0, 9.0)
 
@@ -406,12 +407,23 @@ class ShdNet(nn.Module):
         inv_ko = 2.0 ** (-ko)
         o = torch.zeros(x.shape[0], N_CLASSES, device=x.device, dtype=ro.dtype)
         score = torch.zeros_like(o)
+        soft = self.cfg.readout_loss == "softmax_sum"
+        if soft:
+            sm = torch.zeros(x.shape[0], N_CLASSES, device=x.device, dtype=torch.float32)
+            o_scale = (inv_ko / THR).float() * self.log_temp.exp()
         for t in range(ro.shape[1]):
             leak = floor_ste(o * inv_ko) if im else o * inv_ko
             o = o - leak + ro[:, t]
             if t >= self.cfg.sum_start:
                 score = score + o
+                if soft:
+                    sm = sm + F.softmax(o.float() * o_scale, dim=1)
         n_steps = ro.shape[1] - self.cfg.sum_start
+        if soft:
+            # SE-adLIF style: CE on the time-averaged per-step class probabilities;
+            # the prediction stays argmax of the integer score
+            logits = torch.log(sm / n_steps + 1e-8)
+            return logits, {"score": score, "spike_counts": torch.stack(counts, 1)}
         # normalise by the integrator DC gain 2^ko so the logit scale does not
         # depend on the readout time constant (argmax is unaffected)
         logits = (score * inv_ko / (n_steps * THR)).float() * self.log_temp.exp()

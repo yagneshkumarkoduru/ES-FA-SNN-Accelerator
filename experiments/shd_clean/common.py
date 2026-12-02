@@ -20,8 +20,14 @@ def git_state() -> Dict[str, object]:
             return subprocess.check_output(["git", *args], cwd=REPO_ROOT, stderr=subprocess.DEVNULL).decode().strip()
         except Exception:
             return ""
+    commit = _run(["rev-parse", "HEAD"])
+    if not commit and os.environ.get("ESFA_GIT_COMMIT"):
+        # cloud runs ship `git archive HEAD` (no .git); the entry script reads the
+        # commit id from the archive's pax header and exports it
+        return {"commit": os.environ["ESFA_GIT_COMMIT"], "branch": os.environ.get("ESFA_GIT_BRANCH", ""),
+                "tracked_files_dirty": False, "source": "git archive pax header"}
     status = _run(["status", "--porcelain", "--untracked-files=no"])
-    return {"commit": _run(["rev-parse", "HEAD"]), "branch": _run(["rev-parse", "--abbrev-ref", "HEAD"]),
+    return {"commit": commit, "branch": _run(["rev-parse", "--abbrev-ref", "HEAD"]),
             "tracked_files_dirty": bool(status)}
 
 

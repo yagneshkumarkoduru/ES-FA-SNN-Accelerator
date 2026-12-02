@@ -17,6 +17,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import copy
 import math
 import random
 import sys
@@ -75,6 +76,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--qat-start", type=float, default=0.7, help="fraction of epochs at which integer mode starts")
     p.add_argument("--rate-target", type=float, default=0.0, help="hinge on hidden rate above this (0 = off)")
     p.add_argument("--rate-lambda", type=float, default=0.0)
+    p.add_argument("--ema", type=float, default=0.0,
+                   help="EMA decay of the weights (0 = off). With EMA, raw and EMA weights are both "
+                        "scored on validation every eligible epoch and the higher one is deployed")
     # augmentation
     p.add_argument("--aug-ch-shift", type=int, default=0)
     p.add_argument("--aug-time-stretch", type=float, default=0.0)
@@ -202,6 +206,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         groups.append({"params": ab_params, "lr": args.lr_ab, "base": args.lr_ab, "weight_decay": 0.0})
     opt = torch.optim.AdamW(groups, capturable=bool(args.cuda_graph and dev.type == "cuda"))
     gen = torch.Generator(device=dev).manual_seed(args.seed + 1000)
+    params_list = [p_ for p_ in model.parameters()]
+    ema_params: Optional[List[torch.Tensor]] = None  # started after the warm-up epochs
 
     n_par = model.n_params_inference()
     deploy_int = bool(args.qat)
@@ -236,13 +242,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         "model_config": cfg.to_dict(),
         "params_inference": n_par,
         "weight_memory_kib": round(model.weight_memory_bits() / 8 / 1024, 2),
-        "selection": {"metric": "val_acc (tie: lower val_loss)", "eligible_from_epoch": select_from + 1},
+        "selection": {"metric": "val_acc (tie: lower val_loss)" + ("; raw and EMA weights both scored, higher deployed"
+                                                                   if args.ema > 0 else ""),
+                      "eligible_from_epoch": select_from + 1},
         "history": [],
     }
     for k in ("data_dir", "cache_dir", "ckpt_dir"):
         record["args"][k] = f"<{k.upper()}>"
 
-    best = {"acc": -1.0, "loss": 1e9, "epoch": -1, "state": None}
+    best = {"acc": -1.0, "loss": 1e9, "epoch": -1, "state": None, "weights": "raw"}
     n_tr = len(y_tr)
     for ep in range(args.epochs):
         f = lr_factor(ep, args.epochs, args.warmup)
@@ -292,26 +300,46 @@ def main(argv: Optional[List[str]] = None) -> int:
                 else:
                     acc_t += train_step(model, opt, xb, yb, args, cfg, zero=True)
             nb += 1
+            if args.ema > 0 and ep >= args.warmup:
+                with torch.no_grad():
+                    if ema_params is None:
+                        ema_params = [q.detach().clone() for q in params_list]
+                    else:
+                        torch._foreach_lerp_(ema_params, [q.detach() for q in params_list], 1.0 - args.ema)
             if args.max_train_batches and nb >= args.max_train_batches:
                 break
         del graph
         seen = min(n_tr, nb * args.batch_size)
         tl, tc, sp = (float(v) for v in acc_t.tolist())
         ev = evaluate(model, x_va, y_va)
+        ev_e = None
+        ema_model = None
+        if ema_params is not None:
+            ema_model = copy.deepcopy(model)
+            with torch.no_grad():
+                for q, e in zip(ema_model.parameters(), ema_params):
+                    q.copy_(e)
+            ev_e = evaluate(ema_model, x_va, y_va)
         dt = time.time() - t_ep
         h = {"epoch": ep + 1, "train_loss": round(tl / seen, 4), "train_acc": round(tc / seen, 4),
              "train_rate": round(sp / (seen * x_tr.shape[1] * sum(cfg.hidden)), 4),
              "val_acc": round(ev["acc"], 4), "val_loss": round(ev["loss"], 4), "val_rate": round(ev["rate"], 4),
+             "ema_val_acc": round(ev_e["acc"], 4) if ev_e else None,
+             "ema_val_loss": round(ev_e["loss"], 4) if ev_e else None,
              "lr": round(args.lr * f, 6), "int_mode": model.int_mode,
              "sigma": round(float(model.delay_modules()[0].sigma), 3) if cfg.delays else None,
              "seconds": round(dt, 1)}
         record["history"].append(h)
         eligible = ep >= select_from
-        if eligible and (ev["acc"] > best["acc"] or (ev["acc"] == best["acc"] and ev["loss"] < best["loss"])):
-            best = {"acc": ev["acc"], "loss": ev["loss"], "epoch": ep + 1,
-                    "state": {k: v.detach().clone() for k, v in model.state_dict().items()}}
+        for kind, e, mdl in (("raw", ev, model), ("ema", ev_e, ema_model)):
+            if not eligible or e is None:
+                continue
+            if e["acc"] > best["acc"] or (e["acc"] == best["acc"] and e["loss"] < best["loss"]):
+                best = {"acc": e["acc"], "loss": e["loss"], "epoch": ep + 1, "weights": kind,
+                        "state": {k: v.detach().clone() for k, v in mdl.state_dict().items()}}
+        del ema_model
         print(f"ep {ep+1:3d} | loss {h['train_loss']:.3f} tr {h['train_acc']*100:5.1f} | val {ev['acc']*100:5.2f} "
-              f"({ev['loss']:.3f}) | rate {ev['rate']:.4f} | int {int(model.int_mode)} | "
+              f"({ev['loss']:.3f}) ema {(ev_e['acc']*100 if ev_e else 0):5.2f} | rate {ev['rate']:.4f} | int {int(model.int_mode)} | "
               f"best {best['acc']*100:5.2f}@{best['epoch']} | {dt:.1f}s", flush=True)
         if (ep + 1) % 10 == 0:
             write_json(out_json, record)
@@ -321,7 +349,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     model.load_state_dict(best["state"])
     if deploy_int:
         model.set_int_mode(True)
-    record["selected"] = {"epoch": best["epoch"], "val_acc": round(best["acc"], 4), "val_loss": round(best["loss"], 4)}
+    record["selected"] = {"epoch": best["epoch"], "val_acc": round(best["acc"], 4), "val_loss": round(best["loss"], 4),
+                          "weights": best["weights"]}
     final_val = evaluate(model, x_va, y_va)
     record["selected"]["val_acc_recheck"] = round(final_val["acc"], 4)
     record["selected"]["val_rate"] = round(final_val["rate"], 4)

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Distilled students: teachers = 3-member validation-greedy committee of the final pool.
+set -euo pipefail
+export POOL_FROM="__POOL_RUNS__" POOL_TAGS="f_r1 f_r2 f_r3" KD_K=3 KD_JOBS=cloud/jobs/final_kd.tsv CONC=3
+bash /opt/run/code/cloud/entry_sota_final.sh

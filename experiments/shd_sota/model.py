@@ -109,7 +109,7 @@ class PlaceDelay(DelayLinear):
     Derivation (docs/SOTA_PUSH.md, section 5): in the SHD cochlea model the basilar
     membrane stiffness is S(x) = C0 exp(-alpha x) - a with constant mass m, so the
     resonance place is x(w) = -(1/alpha) ln((m w^2 + a) / C0). For w >> sqrt(a/m)
-    (4 Hz or 133 Hz depending on the unit of a) a vocal-tract-length change w -> lambda w is the exact translation
+    (4 Hz or 133 Hz depending on the unit of a) a vocal-tract-length change w -> lambda w is, above a few hundred Hz, the translation
     x -> x - (2/alpha) ln(lambda), the same for every frequency. A layer whose
     synapse (weight, delay) depends only on the place offset k between input
     channel and filter centre commutes with that translation (up to the stride and

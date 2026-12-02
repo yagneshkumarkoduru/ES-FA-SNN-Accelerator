@@ -1,0 +1,39 @@
+{
+ "generated": "2026-12-02T11:25:47+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "97329202e242fa7589e5f244e3f9048a228e419c",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rows": [
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "final2_F5_1x128_qat_smreadout",
+   "test_acc": {
+    "max": 92.45,
+    "mean": 91.34,
+    "min": 88.16,
+    "n": 5,
+    "std": 1.8
+   },
+   "test_int_exact_acc": {
+    "max": 92.45,
+    "mean": 91.34,
+    "min": 88.16,
+    "n": 5,
+    "std": 1.8
+   },
+   "test_mode": "int",
+   "val_acc_selected": {
+    "max": 88.18,
+    "mean": 78.29,
+    "min": 68.14,
+    "n": 5,
+    "std": 7.18
+   },
+   "weight_memory_kib": 36.37
+  }
+ ]
+}

@@ -971,3 +971,39 @@ help a little under QAT (+1.4, +2.1 over F1).
 Spend: g6.xlarge on-demand 0.8048/h (spot refused; on-demand first refused by
 the vCPU quota, retried after 5 minutes), 07:49:34-10:29 UTC, about USD 2.15.
 Instance confirmed terminated.
+
+### Final 2: 5 seeds of the CV-chosen model (test read once per seed)
+
+Class: MEASURED (cloud training on real SHD, g6.xlarge L4, run
+20261202-105750-esfa-small, commit 9732920; code identical to 4b0cdb1; entry
+`cloud/entry_small_final2.sh`). Config F5: 1 layer x 128 recurrent ShiftAdapt
+neurons, no delays, **37,396 parameters**, QAT (integer-exact deployment),
+softmax-sum readout loss, strong augmentation, EMA 0.995, 300 epochs.
+Checkpoint fixed by CV: EMA weights of epoch 293. Seed s holds out speaker fold
+s - 1. The deployed model is the integer model: the torch int-mode forward and
+the numpy integer path (`intsim.py`) agree on every test sample (int-exact test
+accuracy equals the int-mode accuracy; validation agreement 1.0).
+Artifacts: `results/shd_clean_small/final2/results/final2_F5_1x128_qat_smreadout/`.
+
+| Seed | Held-out fold (speakers) | Val at epoch 293 (EMA) | Test acc (integer-exact) | Hidden rate | SOPs per sample |
+|---:|---|---:|---:|---:|---:|
+| 1 | [2, 6] | 80.21 | 92.45 | 0.400 | 1.82 M |
+| 2 | [3, 11] | 68.14 | 88.16 | 0.381 | 1.79 M |
+| 3 | [0, 7] | 77.96 | 91.87 | 0.398 | 1.82 M |
+| 4 | [1, 10] | 88.18 | 91.83 | 0.403 | 1.83 M |
+| 5 | [8, 9] | 76.98 | 92.40 | 0.400 | 1.82 M |
+| **Mean +/- std** | | 78.29 +/- 7.18 | **91.34 +/- 1.80** | | |
+
+Comparison: +1.08 points over the first final (90.26 +/- 1.35, float), and
+now as a bit-exact integer model. Still 1.84 points below the best published
+clean result at this size (93.18%, SE-adLIF 1 layer, 37.5k parameters); the
+>= 93.2 target is NOT met. Four of five seeds land at 91.8-92.5; the seed that
+holds out speakers 3 and 11 (the hardest CV fold) reaches 88.16, so training
+-speaker coverage matters as much as the seed. The 16-bit state wraps 75k-186k
+times over the 2,264 test samples (counted by `intsim.py`); wrap-around is
+part of the trained arithmetic (QAT trains through it), so it is not an
+error, but a wider accumulator or a range penalty is a candidate for the
+iCE40 design. Hidden rate about 0.40 (no rate penalty in this config).
+Spend: g6.xlarge on-demand 0.8048/h (spot refused), 10:58:01-11:26 UTC,
+about USD 0.38. Instance confirmed terminated. Batch 2 total: screen 3 2.15 +
+final 2 0.38 = about USD 2.53. Task total including batch 1: about USD 4.99.

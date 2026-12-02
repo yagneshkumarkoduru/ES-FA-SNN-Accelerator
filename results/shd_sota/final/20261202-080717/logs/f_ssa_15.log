@@ -1,0 +1,125 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[data] train 6939 val 1217 val speakers [6, 7] shape (100, 140) (0.3s)
+[model] params {'total': 155028, 'delays': 0, 'weights_and_other': 155028} cfg {'arch': 'ssa', 'n_in': 140, 'd': 128, 'heads': 4, 'win': 16, 'depth': 1, 'core': 'ssa', 'n_cls': 20, 'drop': 0.2}
+ep   1 | loss 2.984 tr   6.7 | sig 0.00 | rate 0.000 | 12.48s
+ep   2 | loss 2.820 tr  23.1 | sig 0.00 | rate 0.000 | 9.95s
+ep   3 | loss 2.531 tr  35.6 | sig 0.00 | rate 0.000 | 12.22s
+ep   4 | loss 2.203 tr  50.5 | sig 0.00 | rate 0.000 | 13.17s
+ep   5 | loss 1.874 tr  63.5 | sig 0.00 | rate 0.000 | val 62.12 ema  0.00 | best raw -100.00@0 ema -100.00@0 | 10.11s
+ep   6 | loss 1.592 tr  71.6 | sig 0.00 | rate 0.000 | 7.4s
+ep   7 | loss 1.371 tr  77.8 | sig 0.00 | rate 0.000 | 12.61s
+ep   8 | loss 1.203 tr  82.2 | sig 0.00 | rate 0.000 | 13.24s
+ep   9 | loss 1.084 tr  85.1 | sig 0.00 | rate 0.000 | 13.05s
+ep  10 | loss 1.004 tr  87.4 | sig 0.00 | rate 0.000 | val 73.71 ema  0.00 | best raw -100.00@0 ema -100.00@0 | 9.71s
+ep  11 | loss 0.957 tr  89.1 | sig 0.00 | rate 0.000 | 8.62s
+ep  12 | loss 0.916 tr  89.8 | sig 0.00 | rate 0.000 | 9.03s
+ep  13 | loss 0.888 tr  91.1 | sig 0.00 | rate 0.000 | 8.8s
+ep  14 | loss 0.873 tr  91.0 | sig 0.00 | rate 0.000 | 8.86s
+ep  15 | loss 0.838 tr  92.7 | sig 0.00 | rate 0.000 | val 76.83 ema 72.56 | best raw -100.00@0 ema -100.00@0 | 8.58s
+ep  16 | loss 0.819 tr  93.2 | sig 0.00 | rate 0.000 | 8.02s
+ep  17 | loss 0.806 tr  93.5 | sig 0.00 | rate 0.000 | 8.77s
+ep  18 | loss 0.788 tr  94.2 | sig 0.00 | rate 0.000 | 8.78s
+ep  19 | loss 0.780 tr  94.4 | sig 0.00 | rate 0.000 | 8.7s
+ep  20 | loss 0.771 tr  94.2 | sig 0.00 | rate 0.000 | val 78.31 ema 75.27 | best raw -100.00@0 ema -100.00@0 | 8.72s
+ep  21 | loss 0.757 tr  95.1 | sig 0.00 | rate 0.000 | 8.67s
+ep  22 | loss 0.752 tr  95.3 | sig 0.00 | rate 0.000 | 8.28s
+ep  23 | loss 0.746 tr  95.4 | sig 0.00 | rate 0.000 | 7.74s
+ep  24 | loss 0.743 tr  95.0 | sig 0.00 | rate 0.000 | 8.15s
+ep  25 | loss 0.745 tr  95.2 | sig 0.00 | rate 0.000 | val 82.25 ema 77.73 | best raw -100.00@0 ema -100.00@0 | 8.73s
+ep  26 | loss 0.729 tr  96.0 | sig 0.00 | rate 0.000 | 7.56s
+ep  27 | loss 0.722 tr  96.3 | sig 0.00 | rate 0.000 | 7.96s
+ep  28 | loss 0.723 tr  96.2 | sig 0.00 | rate 0.000 | 13.23s
+ep  29 | loss 0.720 tr  96.3 | sig 0.00 | rate 0.000 | 11.09s
+ep  30 | loss 0.709 tr  96.6 | sig 0.00 | rate 0.000 | val 80.77 ema 78.47 | best raw -100.00@0 ema -100.00@0 | 8.74s
+ep  31 | loss 0.707 tr  96.7 | sig 0.00 | rate 0.000 | 8.71s
+ep  32 | loss 0.695 tr  97.1 | sig 0.00 | rate 0.000 | 7.97s
+ep  33 | loss 0.703 tr  96.8 | sig 0.00 | rate 0.000 | 8.52s
+ep  34 | loss 0.701 tr  96.8 | sig 0.00 | rate 0.000 | 11.75s
+ep  35 | loss 0.700 tr  96.7 | sig 0.00 | rate 0.000 | val 81.02 ema 79.87 | best raw -100.00@0 ema -100.00@0 | 13.32s
+ep  36 | loss 0.693 tr  97.0 | sig 0.00 | rate 0.000 | 8.22s
+ep  37 | loss 0.691 tr  97.1 | sig 0.00 | rate 0.000 | 7.77s
+ep  38 | loss 0.691 tr  97.0 | sig 0.00 | rate 0.000 | 8.75s
+ep  39 | loss 0.684 tr  97.4 | sig 0.00 | rate 0.000 | 8.81s
+ep  40 | loss 0.681 tr  97.4 | sig 0.00 | rate 0.000 | val 80.61 ema 81.59 | best raw -100.00@0 ema -100.00@0 | 9.14s
+ep  41 | loss 0.678 tr  97.6 | sig 0.00 | rate 0.000 | 7.79s
+ep  42 | loss 0.670 tr  97.9 | sig 0.00 | rate 0.000 | 8.07s
+ep  43 | loss 0.680 tr  97.5 | sig 0.00 | rate 0.000 | 8.32s
+ep  44 | loss 0.681 tr  97.4 | sig 0.00 | rate 0.000 | 7.81s
+ep  45 | loss 0.681 tr  97.3 | sig 0.00 | rate 0.000 | val 80.69 ema 82.58 | best raw -100.00@0 ema -100.00@0 | 11.0s
+ep  46 | loss 0.681 tr  97.4 | sig 0.00 | rate 0.000 | 10.7s
+ep  47 | loss 0.679 tr  97.4 | sig 0.00 | rate 0.000 | 13.38s
+ep  48 | loss 0.667 tr  97.9 | sig 0.00 | rate 0.000 | 13.26s
+ep  49 | loss 0.666 tr  97.8 | sig 0.00 | rate 0.000 | 10.7s
+ep  50 | loss 0.671 tr  97.7 | sig 0.00 | rate 0.000 | val 81.27 ema 82.74 | best raw -100.00@0 ema -100.00@0 | 7.8s
+ep  51 | loss 0.664 tr  98.2 | sig 0.00 | rate 0.000 | 9.14s
+ep  52 | loss 0.658 tr  98.4 | sig 0.00 | rate 0.000 | 8.74s
+ep  53 | loss 0.658 tr  98.2 | sig 0.00 | rate 0.000 | 9.01s
+ep  54 | loss 0.667 tr  98.0 | sig 0.00 | rate 0.000 | 7.8s
+ep  55 | loss 0.662 tr  98.1 | sig 0.00 | rate 0.000 | val 82.58 ema 83.48 | best raw -100.00@0 ema -100.00@0 | 7.65s
+ep  56 | loss 0.656 tr  98.3 | sig 0.00 | rate 0.000 | 11.43s
+ep  57 | loss 0.654 tr  98.4 | sig 0.00 | rate 0.000 | 10.72s
+ep  58 | loss 0.656 tr  98.3 | sig 0.00 | rate 0.000 | 8.5s
+ep  59 | loss 0.656 tr  98.2 | sig 0.00 | rate 0.000 | 7.93s
+ep  60 | loss 0.645 tr  98.7 | sig 0.00 | rate 0.000 | val 83.40 ema 83.98 | best raw 83.40@60 ema 83.98@60 | 9.63s
+ep  61 | loss 0.652 tr  98.5 | sig 0.00 | rate 0.000 | val 81.02 ema 83.48 | best raw 83.40@60 ema 83.98@60 | 8.77s
+ep  62 | loss 0.650 tr  98.5 | sig 0.00 | rate 0.000 | val 83.24 ema 84.22 | best raw 83.40@60 ema 84.22@62 | 9.21s
+ep  63 | loss 0.652 tr  98.5 | sig 0.00 | rate 0.000 | val 83.07 ema 83.98 | best raw 83.40@60 ema 84.22@62 | 7.85s
+ep  64 | loss 0.655 tr  98.3 | sig 0.00 | rate 0.000 | val 82.17 ema 84.63 | best raw 83.40@60 ema 84.63@64 | 7.47s
+ep  65 | loss 0.651 tr  98.5 | sig 0.00 | rate 0.000 | val 81.68 ema 84.31 | best raw 83.40@60 ema 84.63@64 | 11.0s
+ep  66 | loss 0.646 tr  98.5 | sig 0.00 | rate 0.000 | val 87.18 ema 83.89 | best raw 87.18@66 ema 84.63@64 | 12.94s
+ep  67 | loss 0.647 tr  98.4 | sig 0.00 | rate 0.000 | val 81.68 ema 84.55 | best raw 87.18@66 ema 84.63@64 | 13.24s
+ep  68 | loss 0.650 tr  98.4 | sig 0.00 | rate 0.000 | val 83.48 ema 84.31 | best raw 87.18@66 ema 84.63@64 | 9.82s
+ep  69 | loss 0.640 tr  99.0 | sig 0.00 | rate 0.000 | val 85.21 ema 84.55 | best raw 87.18@66 ema 84.63@64 | 9.19s
+ep  70 | loss 0.644 tr  98.5 | sig 0.00 | rate 0.000 | val 86.20 ema 84.14 | best raw 87.18@66 ema 84.63@64 | 12.34s
+ep  71 | loss 0.642 tr  98.7 | sig 0.00 | rate 0.000 | val 82.25 ema 83.98 | best raw 87.18@66 ema 84.63@64 | 13.27s
+ep  72 | loss 0.638 tr  99.0 | sig 0.00 | rate 0.000 | val 84.55 ema 83.89 | best raw 87.18@66 ema 84.63@64 | 10.45s
+ep  73 | loss 0.642 tr  98.6 | sig 0.00 | rate 0.000 | val 82.66 ema 84.14 | best raw 87.18@66 ema 84.63@64 | 9.62s
+ep  74 | loss 0.644 tr  98.6 | sig 0.00 | rate 0.000 | val 83.98 ema 84.22 | best raw 87.18@66 ema 84.63@64 | 8.35s
+ep  75 | loss 0.644 tr  98.5 | sig 0.00 | rate 0.000 | val 84.14 ema 84.39 | best raw 87.18@66 ema 84.63@64 | 7.7s
+ep  76 | loss 0.635 tr  98.9 | sig 0.00 | rate 0.000 | val 82.83 ema 84.22 | best raw 87.18@66 ema 84.63@64 | 8.36s
+ep  77 | loss 0.635 tr  98.9 | sig 0.00 | rate 0.000 | val 83.07 ema 84.14 | best raw 87.18@66 ema 84.63@64 | 8.88s
+ep  78 | loss 0.638 tr  98.7 | sig 0.00 | rate 0.000 | val 85.95 ema 84.39 | best raw 87.18@66 ema 84.63@64 | 9.81s
+ep  79 | loss 0.635 tr  98.9 | sig 0.00 | rate 0.000 | val 83.73 ema 84.63 | best raw 87.18@66 ema 84.63@79 | 10.71s
+ep  80 | loss 0.637 tr  98.9 | sig 0.00 | rate 0.000 | val 85.13 ema 84.14 | best raw 87.18@66 ema 84.63@79 | 7.97s
+ep  81 | loss 0.631 tr  99.1 | sig 0.00 | rate 0.000 | val 85.87 ema 84.72 | best raw 87.18@66 ema 84.72@81 | 7.64s
+ep  82 | loss 0.631 tr  99.2 | sig 0.00 | rate 0.000 | val 84.80 ema 83.81 | best raw 87.18@66 ema 84.72@81 | 7.5s
+ep  83 | loss 0.629 tr  99.1 | sig 0.00 | rate 0.000 | val 86.69 ema 84.22 | best raw 87.18@66 ema 84.72@81 | 10.48s
+ep  84 | loss 0.630 tr  99.0 | sig 0.00 | rate 0.000 | val 87.18 ema 84.55 | best raw 87.18@84 ema 84.72@81 | 7.67s
+ep  85 | loss 0.628 tr  99.2 | sig 0.00 | rate 0.000 | val 82.83 ema 84.55 | best raw 87.18@84 ema 84.72@81 | 8.03s
+ep  86 | loss 0.625 tr  99.4 | sig 0.00 | rate 0.000 | val 84.55 ema 84.55 | best raw 87.18@84 ema 84.72@81 | 8.98s
+ep  87 | loss 0.628 tr  99.1 | sig 0.00 | rate 0.000 | val 86.20 ema 84.47 | best raw 87.18@84 ema 84.72@81 | 11.43s
+ep  88 | loss 0.627 tr  99.2 | sig 0.00 | rate 0.000 | val 85.78 ema 84.47 | best raw 87.18@84 ema 84.72@81 | 7.72s
+ep  89 | loss 0.625 tr  99.4 | sig 0.00 | rate 0.000 | val 83.07 ema 84.80 | best raw 87.18@84 ema 84.80@89 | 10.29s
+ep  90 | loss 0.626 tr  99.2 | sig 0.00 | rate 0.000 | val 85.78 ema 84.63 | best raw 87.18@84 ema 84.80@89 | 7.49s
+ep  91 | loss 0.624 tr  99.4 | sig 0.00 | rate 0.000 | val 83.73 ema 84.22 | best raw 87.18@84 ema 84.80@89 | 9.24s
+ep  92 | loss 0.626 tr  99.2 | sig 0.00 | rate 0.000 | val 83.98 ema 84.22 | best raw 87.18@84 ema 84.80@89 | 11.7s
+ep  93 | loss 0.629 tr  99.1 | sig 0.00 | rate 0.000 | val 85.62 ema 83.98 | best raw 87.18@84 ema 84.80@89 | 8.7s
+ep  94 | loss 0.629 tr  99.0 | sig 0.00 | rate 0.000 | val 84.72 ema 84.22 | best raw 87.18@84 ema 84.80@89 | 8.42s
+ep  95 | loss 0.623 tr  99.4 | sig 0.00 | rate 0.000 | val 82.83 ema 84.96 | best raw 87.18@84 ema 84.96@95 | 7.64s
+ep  96 | loss 0.625 tr  99.2 | sig 0.00 | rate 0.000 | val 84.72 ema 84.72 | best raw 87.18@84 ema 84.96@95 | 9.71s
+ep  97 | loss 0.624 tr  99.2 | sig 0.00 | rate 0.000 | val 85.87 ema 84.47 | best raw 87.18@84 ema 84.96@95 | 8.86s
+ep  98 | loss 0.622 tr  99.4 | sig 0.00 | rate 0.000 | val 84.72 ema 85.13 | best raw 87.18@84 ema 85.13@98 | 9.39s
+ep  99 | loss 0.623 tr  99.4 | sig 0.00 | rate 0.000 | val 83.98 ema 84.96 | best raw 87.18@84 ema 85.13@98 | 7.86s
+ep 100 | loss 0.620 tr  99.5 | sig 0.00 | rate 0.000 | val 83.81 ema 85.29 | best raw 87.18@84 ema 85.29@100 | 8.96s
+ep 101 | loss 0.620 tr  99.5 | sig 0.00 | rate 0.000 | val 84.31 ema 85.29 | best raw 87.18@84 ema 85.29@100 | 8.95s
+ep 102 | loss 0.622 tr  99.4 | sig 0.00 | rate 0.000 | val 84.72 ema 85.05 | best raw 87.18@84 ema 85.29@100 | 8.76s
+ep 103 | loss 0.620 tr  99.5 | sig 0.00 | rate 0.000 | val 84.47 ema 84.88 | best raw 87.18@84 ema 85.29@100 | 8.72s
+ep 104 | loss 0.624 tr  99.3 | sig 0.00 | rate 0.000 | val 84.72 ema 85.21 | best raw 87.18@84 ema 85.29@100 | 9.78s
+ep 105 | loss 0.620 tr  99.5 | sig 0.00 | rate 0.000 | val 84.96 ema 84.72 | best raw 87.18@84 ema 85.29@100 | 9.82s
+ep 106 | loss 0.621 tr  99.4 | sig 0.00 | rate 0.000 | val 86.52 ema 85.46 | best raw 87.18@84 ema 85.46@106 | 8.1s
+ep 107 | loss 0.620 tr  99.4 | sig 0.00 | rate 0.000 | val 86.36 ema 84.80 | best raw 87.18@84 ema 85.46@106 | 8.69s
+ep 108 | loss 0.617 tr  99.5 | sig 0.00 | rate 0.000 | val 84.55 ema 84.80 | best raw 87.18@84 ema 85.46@106 | 8.11s
+ep 109 | loss 0.621 tr  99.5 | sig 0.00 | rate 0.000 | val 85.29 ema 85.13 | best raw 87.18@84 ema 85.46@106 | 11.9s
+ep 110 | loss 0.617 tr  99.6 | sig 0.00 | rate 0.000 | val 85.21 ema 85.05 | best raw 87.18@84 ema 85.46@106 | 13.29s
+ep 111 | loss 0.619 tr  99.4 | sig 0.00 | rate 0.000 | val 84.39 ema 85.05 | best raw 87.18@84 ema 85.46@106 | 11.02s
+ep 112 | loss 0.618 tr  99.6 | sig 0.00 | rate 0.000 | val 85.37 ema 85.21 | best raw 87.18@84 ema 85.46@106 | 8.8s
+ep 113 | loss 0.616 tr  99.6 | sig 0.00 | rate 0.000 | val 85.46 ema 85.05 | best raw 87.18@84 ema 85.46@106 | 9.54s
+ep 114 | loss 0.621 tr  99.3 | sig 0.00 | rate 0.000 | val 86.03 ema 85.37 | best raw 87.18@84 ema 85.46@106 | 7.76s
+ep 115 | loss 0.620 tr  99.4 | sig 0.00 | rate 0.000 | val 86.03 ema 84.96 | best raw 87.18@84 ema 85.46@106 | 8.28s
+ep 116 | loss 0.618 tr  99.4 | sig 0.00 | rate 0.000 | val 84.72 ema 85.21 | best raw 87.18@84 ema 85.46@106 | 7.88s
+ep 117 | loss 0.620 tr  99.4 | sig 0.00 | rate 0.000 | val 85.70 ema 85.46 | best raw 87.18@84 ema 85.46@106 | 8.46s
+ep 118 | loss 0.617 tr  99.5 | sig 0.00 | rate 0.000 | val 83.73 ema 84.96 | best raw 87.18@84 ema 85.46@106 | 12.31s
+ep 119 | loss 0.617 tr  99.6 | sig 0.00 | rate 0.000 | val 84.96 ema 85.13 | best raw 87.18@84 ema 85.46@106 | 7.7s
+ep 120 | loss 0.619 tr  99.4 | sig 0.00 | rate 0.000 | val 84.63 ema 85.13 | best raw 87.18@84 ema 85.46@106 | 7.64s
+[test] raw@120 tta=none acc 93.24

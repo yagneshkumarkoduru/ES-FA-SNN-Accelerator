@@ -1,0 +1,118 @@
+{
+ "committees": {
+  "1": {
+   "first_n": {
+    "members": [
+     "f_full/seed_31"
+    ],
+    "test_acc": 0.9522968197879859
+   },
+   "subsets_mean": {
+    "mean": 0.9555779909136799,
+    "n_subsets": 7,
+    "sd": 0.0024967507568701354
+   }
+  },
+  "3": {
+   "first_n": {
+    "members": [
+     "f_full/seed_31",
+     "f_full/seed_32",
+     "f_full/seed_33"
+    ],
+    "test_acc": 0.9593639575971732
+   },
+   "subsets_mean": {
+    "mean": 0.9582660272589603,
+    "n_subsets": 35,
+    "sd": 0.0019442051022117732
+   }
+  },
+  "5": {
+   "first_n": {
+    "members": [
+     "f_full/seed_31",
+     "f_full/seed_32",
+     "f_full/seed_33",
+     "f_full/seed_34",
+     "f_full/seed_35"
+    ],
+    "test_acc": 0.958922261484099
+   },
+   "subsets_mean": {
+    "mean": 0.9587960625946492,
+    "n_subsets": 21,
+    "sd": 0.0010277658011402576
+   }
+  },
+  "7": {
+   "first_n": {
+    "members": [
+     "f_full/seed_31",
+     "f_full/seed_32",
+     "f_full/seed_33",
+     "f_full/seed_34",
+     "f_full/seed_35",
+     "f_full/seed_36",
+     "f_full/seed_37"
+    ],
+    "test_acc": 0.958922261484099
+   },
+   "subsets_mean": {
+    "mean": 0.958922261484099,
+    "n_subsets": 1,
+    "sd": 0.0
+   }
+  }
+ },
+ "date": "2026-12-02T16:32:21+05:30",
+ "inputs": [
+  "f_full",
+  "f_full"
+ ],
+ "label": "MEASURED (committee of measured runs; members and weights chosen on validation only)",
+ "pool": [
+  {
+   "name": "f_full/seed_31",
+   "test_acc": 0.9523,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_32",
+   "test_acc": 0.958,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_33",
+   "test_acc": 0.9558,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_34",
+   "test_acc": 0.9594,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_35",
+   "test_acc": 0.9554,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_36",
+   "test_acc": 0.9549,
+   "val_acc": null
+  },
+  {
+   "name": "f_full/seed_37",
+   "test_acc": 0.9532,
+   "val_acc": null
+  }
+ ],
+ "single": {
+  "max_best_seed": 0.9594,
+  "mean": 0.9555714285714286,
+  "min": 0.9523,
+  "n_seeds": 7,
+  "sd": 0.002497141222621224
+ }
+}

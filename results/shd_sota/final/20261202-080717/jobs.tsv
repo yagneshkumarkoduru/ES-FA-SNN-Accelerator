@@ -1,0 +1,6 @@
+f_ssa_11	--tag f_ssa --seed 11 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none
+f_ssa_12	--tag f_ssa --seed 12 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none
+f_ssa_13	--tag f_ssa --seed 13 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none
+f_ssa_14	--tag f_ssa --seed 14 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none
+f_ssa_15	--tag f_ssa --seed 15 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none
+f_ssa_16	--tag f_ssa --seed 16 --arch ssa --dropout 0.2 --label-smoothing 0.1 --wd 0.05 --lr 2e-3 --batch-size 128 --epochs 120 --warmup 12 --ch-shift 4 --t-stretch 0.2 --drop-ch 0.1 --select-final --tta none

@@ -1,0 +1,1 @@
+final_A_1x128_augS                 n=5 params=   37396 val 86.98+-1.56 test 90.26+-1.35 int 86.86

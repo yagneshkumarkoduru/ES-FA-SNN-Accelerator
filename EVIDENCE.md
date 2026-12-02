@@ -894,3 +894,41 @@ on every attempt): screen 1 run 20261202-052222, 05:22:32-06:24 UTC, about
 USD 0.84; screen 2 run 20261202-052759, 05:28:10-06:53 UTC, about USD 1.15;
 failed launch 20261202-052641 about USD 0.03. Both instances confirmed
 terminated. Running total including the pilot: about USD 2.13.
+
+### Final 5-seed run (test read once per seed)
+
+Class: MEASURED (cloud training on real SHD, g6.xlarge L4, run
+20261202-070901-esfa-small, commit db65d32, entry `cloud/entry_small_final.sh`).
+Config chosen on validation only (screen 2, highest mean val_acc_selected):
+1 layer x 128 recurrent ShiftAdapt neurons, no delays, 140 pooled inputs,
+**37,396 parameters**, strong augmentation, EMA 0.995, 300 epochs, float
+deployment. Checkpoint per seed = best speaker-disjoint validation accuracy
+(raw or EMA); test evaluated once per seed at the end.
+Artifacts: `results/shd_clean_small/final/results/final_A_1x128_augS/`
+(`seed_1.json` ... `seed_5.json`, `aggregate.json`).
+
+| Seed | Selected epoch (weights) | Val acc | Test acc (float) | Test int-exact | Hidden rate |
+|---:|---|---:|---:|---:|---:|
+| 1 | 54 (EMA) | 84.88 | 91.30 | 89.49 | 0.433 |
+| 2 | 235 (raw) | 87.18 | 88.16 | 86.57 | 0.409 |
+| 3 | 252 (EMA) | 88.82 | 91.43 | 82.69 | 0.428 |
+| 4 | 113 (raw) | 86.03 | 89.75 | 87.10 | 0.390 |
+| 5 | 107 (EMA) | 88.00 | 90.64 | 88.47 | 0.396 |
+| **Mean +/- std** | | 86.98 +/- 1.56 | **90.26 +/- 1.35** | 86.86 +/- 2.60 | |
+
+Comparison: best published clean result at this size is 93.18% (SE-adLIF,
+1 layer, 37.5k parameters). This model is 2.9 points below it at the same
+parameter count; the >= 93.2 target is NOT met. The integer-exact path of the
+float-trained weights loses a further 3.4 points on average, so the iCE40
+design needs QAT before it uses these weights. Event-driven cost is about
+1.84 M synaptic operations per sample (hidden rate about 0.41, far denser
+than the published adaptive models).
+Selection note: per-seed validation accuracy barely tracks test accuracy
+(seed 1 has the lowest val and the second-highest test), so a 2-speaker
+validation set ranks checkpoints coarsely.
+
+Spend: g6.xlarge on-demand 0.8048/h (spot refused, on-demand first refused by
+the vCPU quota and retried after 5 minutes), 07:09:11-07:33 UTC, about USD
+0.33. Instance confirmed terminated. Total for this task: pilot 0.11 +
+screen 1 0.84 + screen 2 1.15 + failed launch 0.03 + final 0.33 = about
+USD 2.46 (estimated from launch and end times; plan estimate was USD 3-4).

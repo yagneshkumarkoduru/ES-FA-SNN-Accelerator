@@ -784,6 +784,81 @@ Findings:
   (evaluator change), cutting the sweep from an estimated 40 GPU-hours to
   about 1.5 hours.
 
+## SHD 96.5 push, clean protocol (2026-12-02, branch research/esfa-sota)
+
+Class: MEASURED (PyTorch training on the real SHD files on AWS GPUs; every
+test number is a single read of the official test file by a final model).
+Method, survey and protocol: `docs/SOTA_PUSH.md`. Code: `experiments/shd_sota/`.
+
+Protocol: validation = training speakers 6 and 7 (1,217 samples, fixed rule in
+`experiments/shd_clean/data.py`); all screening runs use `--no-test`; TTA
+policy (warpshift5) and delay form (soft) were fixed on validation before any
+test read; each final run reads test once; committees use stored validation
+probabilities only.
+
+### Pilot and throughput (MEASURED)
+
+| Item | Value | Artifact |
+|---|---|---|
+| T4 (g4dn.xlarge), adLIF 256x2 | 6.8 s/epoch alone; 3 concurrent jobs 18-19 s/epoch each (+8% throughput) | `results/shd_sota/pilot_t4_20261202-051848/` |
+| L4 (g6.xlarge), adLIF 256x2 | 4.6 s/epoch alone; 3 concurrent 8-12 s/epoch each (+50% throughput) | `results/shd_sota/pilot_l4_20261202-051910/` |
+| Cost per 1000 epochs (256x2, 3 jobs) | T4 spot 0.36, T4 on-demand 0.92, L4 spot 0.55, L4 on-demand 0.68 USD | derived from the two pilots |
+| 60-epoch learning check (validation) | LIF + aug 84.2%, adLIF + aug 82.4%, adLIF no aug 79.7% | `pilot_t4_*/results/ln_*` |
+
+### Screening (validation only, 150 epochs unless noted, MEASURED)
+
+Full table: `results/shd_sota/screen/screen_table.json`. Selected validation
+accuracy, mean over seeds (seed noise is about +/- 1 point):
+
+| Config | Val acc |
+|---|---|
+| LIF 1024x2, aug (2.4M params) | 85.4 (1 complete seed) |
+| LIF 512x2, aug (0.69M) | 85.0 |
+| adLIF 256x2, stronger aug (shift 12, warp 0.15, stretch 0.15) | 84.8 |
+| LIF 256x2, aug | 84.4 |
+| adLIF 256x2, 5 ms bins, delays to 250 ms | 84.3 |
+| adLIF 256x2, speaker-adversarial 0.3 | 84.2 |
+| adLIF 256x2, 300 epochs | 84.2 |
+| adLIF 256x2 recurrent / 3 layers / mixup / masks / aug | 83.7-84.1 |
+| adLIF 512x2 (and recurrent) | 83.2-83.5 |
+| 350 input channels (pool 2) | 83.0 |
+| binary input | 81.6 |
+| adLIF 256x2, no augmentation | 79.2 |
+
+TTA screen over 13 configs: warpshift5 +0.27 points on average, integer
+(hard) delays -0.91 points; both decisions fixed from this.
+
+Validation errors are speaker-specific: German "neun" is recognised in 4 of
+50 validation samples (read as "nine", "eins", "drei"), and speaker 7's
+"three" is read as "fuenf" in 35 of 72 cases.
+
+### Final runs (test read once per run, MEASURED)
+
+| Pool | Recipe | Seeds | Test acc | Artifact |
+|---|---|---|---|---|
+| f_ssa | spiking self-attention (SG-FA backbone), final epoch | 11-13 | 92.89, 92.31, 92.76 | S3 run 20261202-080717 |
+| f_r1, f_r2, f_r3, f_full | see `cloud/jobs/final_*.tsv` | | PENDING (see below) | S3 runs 20261202-074755, -073630, -073655, -074658, -075300 |
+
+### Spend (USD)
+
+Prices: spot from `aws ec2 describe-spot-price-history` at launch (launcher
+ledger), on-demand from the AWS Pricing API (g6.xlarge 0.8048/h, us-east-1).
+
+| Runs | Type | Hours | USD |
+|---|---|---|---|
+| 2 pilots | g4dn spot 0.2031, g6 spot 0.6585 | 0.46 + 0.11 | 0.16 |
+| 3 screen launches reclaimed by spot after 3 min | g4dn spot | 0.26 | 0.06 |
+| 5 screen instances + 1 overflow | g6 on-demand | 10.8 | 8.72 |
+| 1 overflow on L40S spot (reclaimed after 5 min) | g6e spot 1.6356 | 0.1 | 0.16 |
+| final pool (3), SSA pool, full-train (2), 1 duplicate stopped after 10 min | g6 on-demand | about 11.7 estimated, at most 19.1 by hard stops | about 9.4, at most 15.4 |
+| **Total** | | | **about 18.6 estimated, at most 24.5** |
+
+Negative or neutral results kept: speaker-adversarial training (no gain),
+350-channel input (-2 points vs LIF 512), binary input (-1.6), adLIF
+recurrence (no gain), interrupted spot capacity (g4dn, g6, g5 spot refused or
+reclaimed on 2026-12-02; the on-demand G-family vCPU quota of 64 is shared
+across agents and limited parallelism).
+
 ## Known issues
 
 1. **SHD accuracy (updated 2026-11-14, mixed-width committee campaign):**

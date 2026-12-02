@@ -1,0 +1,6 @@
+f_r2_11	--tag f_r2 --seed 11 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+f_r2_12	--tag f_r2 --seed 12 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+f_r2_13	--tag f_r2 --seed 13 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+f_r3_11	--tag f_r3 --seed 11 --tta warpshift5 --neuron adlif --hidden 256,256 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+f_r3_12	--tag f_r3 --seed 12 --tta warpshift5 --neuron adlif --hidden 256,256 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+f_r3_13	--tag f_r3 --seed 13 --tta warpshift5 --neuron adlif --hidden 256,256 --epochs 300 --mixup 0.5 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

@@ -13,9 +13,11 @@ python3 - <<'PY'
 import sys, os
 sys.path.insert(0, "experiments/shd_clean")
 from data import load_split
-for s in ("train", "test"):
-    a = load_split(os.environ["RUN_DATA"], s, 10.0, 1000.0, 5, "/opt/run/cache")
-    print(s, tuple(a.x.shape))
+for spec in os.environ.get("CACHES", "10:5").split():
+    dt, pool = spec.split(":")
+    for s in ("train", "test"):
+        a = load_split(os.environ["RUN_DATA"], s, float(dt), 1000.0, int(pool), "/opt/run/cache")
+        print(s, dt, pool, tuple(a.x.shape))
 PY
 TRAIN="python3 experiments/shd_sota/train.py --data-dir $RUN_DATA --cache-dir $CACHE --out $RES --ckpt-dir $CK"
 # run_jobs FILE N : run each line of FILE (tag<TAB>args) with N concurrent jobs

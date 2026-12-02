@@ -97,7 +97,7 @@ def test_trainer_end_to_end(tmp_path: Path) -> None:
     z = np.load(out / "t" / "seed_1_probs.npz")
     assert z["test_probs"].shape == (30, 20) and z["val_probs"].shape[1] == 20
     assert train.main(common + ["--seed", "4", "--tag", "kd", "--teacher", str(ck / "t" / "seed_1.pt"),
-                                str(ck / "t" / "seed_2.pt"), "--no-test", "--screen-policies"]) == 0
+                                str(ck / "t" / "seed_2.pt"), "--no-test", "--screen-policies", "--adv", "0.5"]) == 0
     rec = json.loads((out / "kd" / "seed_4.json").read_text())
     assert rec["test"]["evaluated_once"] is False and "val_policy_screen" in rec
     assert train.main(common + ["--seed", "5", "--tag", "full", "--full-train", "--loss", "logprob"]) == 0

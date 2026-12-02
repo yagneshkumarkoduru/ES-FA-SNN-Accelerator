@@ -209,6 +209,7 @@ class DASNN(nn.Module):
             h, c = l(h)
             total = total + c
             units += float(h.shape[0] * h.shape[1] * h.shape[2])
+        self.last_hidden_rate = h.mean(2)  # (B, H) time-averaged spikes of the last hidden layer
         cur = self.readout(h)  # (B, 20, T)
         u = torch.zeros(cur.shape[0], cur.shape[1], device=cur.device, dtype=cur.dtype)
         acc = torch.zeros_like(u)
@@ -245,3 +246,29 @@ def count_params(model: nn.Module) -> Dict[str, int]:
     tot = sum(p.numel() for p in model.parameters())
     pos = sum(p.numel() for n, p in model.named_parameters() if n.endswith(".pos"))
     return {"total": int(tot), "delays": int(pos), "weights_and_other": int(tot - pos)}
+
+
+class _GradReverse(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, lam):
+        ctx.lam = lam
+        return x.view_as(x)
+
+    @staticmethod
+    def backward(ctx, g):
+        return -ctx.lam * g, None
+
+
+class SpeakerHead(nn.Module):
+    """Speaker classifier behind a gradient-reversal layer (domain-adversarial training).
+
+    Pushes the last hidden layer's rate code to carry no training-speaker identity,
+    which targets the unseen-speaker shift of the SHD test file.
+    """
+
+    def __init__(self, n_in: int, n_speakers: int, width: int = 128):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(n_in, width), nn.ReLU(), nn.Linear(width, n_speakers))
+
+    def forward(self, h: torch.Tensor, lam: float) -> torch.Tensor:
+        return self.net(_GradReverse.apply(h, lam))

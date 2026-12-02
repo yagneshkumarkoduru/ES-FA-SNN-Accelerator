@@ -42,7 +42,7 @@ sys.path.insert(0, str(HERE.parent / "shd_clean"))
 from common import environment, git_state, now_iso, sanitized_command, write_json  # noqa: E402
 from data import file_md5, load_split, make_split  # noqa: E402
 import augment as A  # noqa: E402
-from model import DASNN, NetConfig, count_params, param_groups  # noqa: E402
+from model import DASNN, NetConfig, SpeakerHead, count_params, param_groups  # noqa: E402
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
@@ -101,6 +101,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--teacher", nargs="*", default=[], help="teacher checkpoint files (.pt)")
     p.add_argument("--kd-weight", type=float, default=0.5)
     p.add_argument("--kd-temp", type=float, default=2.0)
+    # speaker-adversarial training (gradient reversal on training-speaker identity)
+    p.add_argument("--adv", type=float, default=0.0, help="max gradient-reversal strength (0 = off)")
+    p.add_argument("--adv-weight", type=float, default=1.0)
     # evaluation
     p.add_argument("--tta", default="none", choices=["none", "warp3", "warp5", "shift3", "warpshift5"])
     p.add_argument("--eval-hard", action="store_true", help="evaluate with integer (rounded) delays")
@@ -198,7 +201,16 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     cfg = build_cfg(args, x_tr.shape[2])
     model = DASNN(cfg).to(dev)
-    opt = torch.optim.AdamW(param_groups(model, args.lr, args.lr_pos, args.lr_neuron, args.wd))
+    groups = param_groups(model, args.lr, args.lr_pos, args.lr_neuron, args.wd)
+    spk_head = None
+    if args.adv > 0:
+        spk_ids = torch.unique(train.speaker[torch.from_numpy(tr_idx)])
+        lut = torch.full((int(train.speaker.max()) + 1,), -1, dtype=torch.long)
+        lut[spk_ids] = torch.arange(len(spk_ids))
+        s_tr = lut[train.speaker[torch.from_numpy(tr_idx)]].to(dev)
+        spk_head = SpeakerHead(cfg.hidden[-1], len(spk_ids)).to(dev)
+        groups.append({"params": list(spk_head.parameters()), "lr": args.lr, "weight_decay": 0.0, "name": "adv"})
+    opt = torch.optim.AdamW(groups)
     base_lr = [g["lr"] for g in opt.param_groups]
     ema_model = copy.deepcopy(model)
     ema_on = False
@@ -287,6 +299,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             loss = F.cross_entropy(logits, yb, label_smoothing=args.label_smoothing)
             if y2 is not None:
                 loss = lam * loss + (1 - lam) * F.cross_entropy(logits, y2, label_smoothing=args.label_smoothing)
+            if spk_head is not None and y2 is None:
+                prog = step / max(1, total_steps)
+                lam_adv = args.adv * (2.0 / (1.0 + math.exp(-10.0 * prog)) - 1.0)
+                sp_logits = spk_head(model.last_hidden_rate, lam_adv)
+                loss = loss + args.adv_weight * F.cross_entropy(sp_logits, s_tr[idx])
             if teachers:
                 with torch.no_grad():
                     t_logits = torch.stack([t(xb) for t in teachers]).mean(0)
@@ -314,7 +331,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                         for pe, pm in zip(ema_model.parameters(), model.parameters()):
                             pe.lerp_(pm, 1 - args.ema)
                         for be, bm in zip(ema_model.buffers(), model.buffers()):
-                            be.copy_(bm)
+                            if be.dtype.is_floating_point:
+                                be.lerp_(bm, 1 - args.ema)  # BN statistics follow the averaged weights
+                            else:
+                                be.copy_(bm)
             tl += float(loss.detach()) * len(yb)
             tc += float((out.argmax(1) == yb).sum())
         ema_model.set_sigma(model.layers[0].syn.sigma)

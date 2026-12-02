@@ -932,3 +932,42 @@ the vCPU quota and retried after 5 minutes), 07:09:11-07:33 UTC, about USD
 0.33. Instance confirmed terminated. Total for this task: pilot 0.11 +
 screen 1 0.84 + screen 2 1.15 + failed launch 0.03 + final 0.33 = about
 USD 2.46 (estimated from launch and end times; plan estimate was USD 3-4).
+
+## Small clean-protocol SHD model, batch 2 (2026-12-02): speaker-fold CV
+
+The 90.26 +/- 1.35 entry above stands as recorded. Batch 2 changes the
+selection protocol (docs/CLEAN_PROTOCOL.md section 4, committed in 159fd2f
+before any batch-2 test read): 5 speaker folds of 2 training speakers each,
+configuration chosen on the 5-fold mean EMA validation curve
+(`experiments/shd_clean/cv_select.py`), checkpoint = EMA weights at the
+CV-chosen epoch E*, no per-run selection.
+
+### Screen 3 (validation only, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; run 20261202-074927-esfa-small,
+g6.xlarge, commit 159fd2f). Strong augmentation, EMA 0.995, 300 epochs, one
+run per fold (seeds 300-304). Artifacts: `results/shd_clean_small/screen3/`
+(`cv_selection.json`, per-fold JSONs).
+
+| Config | Params | CV score (5-fold mean EMA val, smoothed max) | E* | Per-fold EMA val at E* (folds 0-4) | Hidden rate |
+|---|---:|---:|---:|---|---:|
+| F0 1x128 float | 37,396 | 77.56 | 169 | 79.0 / 69.3 / 78.6 / 83.2 / 77.7 | 0.404 |
+| F1 1x128 QAT | 37,396 | 75.31 | 293 | 78.1 / 66.7 / 78.6 / 77.1 / 76.8 | 0.411 |
+| F2 1x150 QAT | 47,120 | 76.67 | 283 | 80.9 / 64.0 / 77.2 / 85.2 / 74.8 | 0.401 |
+| F3 2x96 QAT | 43,796 | 77.42 | 292 | 78.3 / 66.5 / 78.4 / 85.2 / 78.0 | 0.348 |
+| F4 1x128 QAT + rate penalty | 37,396 | 75.97 | 262 | 80.7 / 66.9 / 74.2 / 83.2 / 75.3 | 0.152 |
+| **F5 1x128 QAT + softmax-sum readout loss** | 37,396 | **78.01** (chosen) | 293 | 79.9 / 68.9 / 76.6 / 88.0 / 76.9 | 0.407 |
+
+Findings (validation only): accuracy on held-out training speakers varies
+from 64% to 88% across folds (fold 1, speakers 3 and 11, is hardest), which
+is why the single 2-speaker split (speakers 6 and 7) ranked checkpoints
+poorly. QAT (integer-exact deployment) costs about 2.3 points against the
+float model (F1 vs F0); the SE-adLIF-style softmax-sum readout loss recovers
+it (+2.7 over F1) at no parameter or inference cost (the deployed prediction
+is still the argmax of the integer membrane sum). A rate penalty cuts the
+hidden rate from 0.41 to 0.15 (about 2.7x fewer synaptic events) with a
+slightly higher CV score than plain QAT (+0.7). Width (1x150) and depth (2x96)
+help a little under QAT (+1.4, +2.1 over F1).
+Spend: g6.xlarge on-demand 0.8048/h (spot refused; on-demand first refused by
+the vCPU quota, retried after 5 minutes), 07:49:34-10:29 UTC, about USD 2.15.
+Instance confirmed terminated.

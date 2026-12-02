@@ -118,17 +118,23 @@ class PlaceDelay(DelayLinear):
     output has F * P units, P = ceil(C / stride), unit index f * P + place.
     """
 
-    def __init__(self, n_ch: int, n_filters: int, kernel: int, stride: int, max_delay: int, gain: float = 1.0):
-        super().__init__(kernel, n_filters, max_delay, gain)
+    def __init__(self, n_ch: int, n_filters: int, kernel: int, stride: int, max_delay: int, gain: float = 1.0,
+                 in_filters: int = 1, groups: int = 1):
+        assert in_filters % groups == 0 and n_filters % groups == 0
+        super().__init__((in_filters // groups) * kernel, n_filters, max_delay, gain)
         self.n_ch, self.K, self.stride, self.F = n_ch, kernel, stride, n_filters
+        self.F_in, self.groups = in_filters, groups
         self.P = (n_ch - 1) // stride + 1
         self.n_units = n_filters * self.P
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (B, C, T) -> (B, F * P, T); y[f, p, t] = sum_{k, d} w[f, k, d] x[p * s + k - K//2, t - d]."""
+        """x: (B, F_in * C, T) -> (B, F * P, T);
+        y[f, p, t] = sum_{g, k, d} w[f, g, k, d] x[g, p * s + k - K//2, t - d] (g over the filter's group)."""
         k = self.kernel().flip(-1) if self.pos is not None else self.weight.unsqueeze(-1)
-        xp = F.pad(x, (self.D - 1, 0, self.K // 2, (self.K - 1) // 2))
-        y = F.conv2d(xp.unsqueeze(1), k.unsqueeze(1), stride=(self.stride, 1))  # (B, F, P, T)
+        k = k.reshape(self.F, self.F_in // self.groups, self.K, -1)
+        xp = F.pad(x.reshape(x.shape[0], self.F_in, self.n_ch, x.shape[-1]),
+                   (self.D - 1, 0, self.K // 2, (self.K - 1) // 2))
+        y = F.conv2d(xp, k, stride=(self.stride, 1), groups=self.groups)  # (B, F, P, T)
         return y.reshape(y.shape[0], self.F * self.P, y.shape[-1])
 
 

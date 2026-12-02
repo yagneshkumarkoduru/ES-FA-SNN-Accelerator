@@ -35,6 +35,7 @@ class AugConfig:
     drop_bin: float = 0.0      # per-bin dropout probability
     ch_mask: int = 0           # width of one random channel mask (0 = off)
     t_mask: int = 0            # width of one random time mask (0 = off)
+    drop_ch: float = 0.0       # probability a channel is silenced for the whole sample
     p_apply: float = 1.0       # probability a sample receives the geometric augmentations
 
     def to_dict(self) -> Dict[str, object]:
@@ -108,6 +109,8 @@ def apply(x: torch.Tensor, cfg: AugConfig, gen: torch.Generator,
         x = resample_channels(x, f, anchor, s)
     if cfg.drop_bin > 0:
         x = x * (torch.rand(x.shape, device=dev, generator=gen) >= cfg.drop_bin).to(x.dtype)
+    if cfg.drop_ch > 0:
+        x = x * (torch.rand(b, 1, c, device=dev, generator=gen) >= cfg.drop_ch).to(x.dtype)
     if cfg.ch_mask > 0:
         w = torch.randint(0, cfg.ch_mask + 1, (b, 1), device=dev, generator=gen)
         st = (_rand(b, gen, dev).unsqueeze(1) * (c - w)).long()

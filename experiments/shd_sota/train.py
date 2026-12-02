@@ -42,7 +42,8 @@ sys.path.insert(0, str(HERE.parent / "shd_clean"))
 from common import environment, git_state, now_iso, sanitized_command, write_json  # noqa: E402
 from data import file_md5, load_split, make_split  # noqa: E402
 import augment as A  # noqa: E402
-from model import DASNN, NetConfig, SpeakerHead, count_params, param_groups  # noqa: E402
+from model import DASNN, NetConfig, SpeakerHead, count_params, param_groups
+import torch.nn as nn  # noqa: E402
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
@@ -69,6 +70,14 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--lif-tau", type=float, default=1.005)
     p.add_argument("--tau-out", type=float, default=1.005)
     p.add_argument("--surrogate", type=float, default=5.0)
+    p.add_argument("--arch", default="dasnn", choices=["dasnn", "ssa"],
+                   help="ssa = spiking self-attention backbone copied from the SG-FA project (ssa_model.py)")
+    p.add_argument("--ssa-d", type=int, default=128)
+    p.add_argument("--ssa-heads", type=int, default=4)
+    p.add_argument("--ssa-win", type=int, default=16)
+    p.add_argument("--ssa-depth", type=int, default=1)
+    p.add_argument("--select-final", action="store_true",
+                   help="deploy the final-epoch raw weights (rule fixed beforehand) instead of validation selection")
     # optimisation
     p.add_argument("--epochs", type=int, default=150)
     p.add_argument("--batch-size", type=int, default=256)
@@ -96,6 +105,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--drop-bin", type=float, default=0.0)
     p.add_argument("--ch-mask", type=int, default=0)
     p.add_argument("--t-mask", type=int, default=0)
+    p.add_argument("--drop-ch", type=float, default=0.0)
     p.add_argument("--aug-p", type=float, default=1.0)
     # distillation
     p.add_argument("--teacher", nargs="*", default=[], help="teacher checkpoint files (.pt)")
@@ -133,10 +143,53 @@ def build_cfg(args: argparse.Namespace, n_in: int) -> NetConfig:
                      lif_tau=args.lif_tau, tau_out=args.tau_out)
 
 
-def load_model(path: Path, dev: torch.device) -> DASNN:
+class SSAWrap(nn.Module):
+    """DASNN-compatible wrapper around the SG-FA spiking self-attention network (returns logits)."""
+    returns_logits = True
+
+    def __init__(self, cfg: Dict[str, object]):
+        super().__init__()
+        from ssa_model import SpikingAttnNet
+        self.cfg_dict = dict(cfg)
+        self.net = SpikingAttnNet(**{k: v for k, v in cfg.items() if k != "arch"})
+        self.last_rate = torch.zeros(())
+        self.sigma = 0.0
+
+    def to_dict(self) -> Dict[str, object]:
+        return self.cfg_dict
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.net(x)
+
+    def set_sigma(self, s: float) -> None:
+        pass
+
+    def set_hard(self, h: bool) -> None:
+        pass
+
+    def clamp_(self) -> None:
+        pass
+
+
+def build_model(cfg_dict: Dict[str, object]) -> nn.Module:
+    if cfg_dict.get("arch") == "ssa":
+        return SSAWrap(cfg_dict)
+    cfg = NetConfig(**{k: (tuple(v) if k in ("tau_u", "tau_w", "a_range", "b_range") else v)
+                       for k, v in cfg_dict.items() if k != "arch"})
+    return DASNN(cfg)
+
+
+def model_sigma(m: nn.Module) -> float:
+    return float(m.layers[0].syn.sigma) if isinstance(m, DASNN) else 0.0
+
+
+def to_probs(o: torch.Tensor, m: nn.Module) -> torch.Tensor:
+    return F.softmax(o, dim=1) if getattr(m, "returns_logits", False) else o / o.sum(1, keepdim=True)
+
+
+def load_model(path: Path, dev: torch.device) -> nn.Module:
     ck = torch.load(path, map_location=dev)
-    cfg = NetConfig(**{k: (tuple(v) if k in ("tau_u", "tau_w", "a_range", "b_range") else v) for k, v in ck["cfg"].items()})
-    m = DASNN(cfg).to(dev)
+    m = build_model(ck["cfg"]).to(dev)
     m.load_state_dict(ck["state"])
     m.set_sigma(ck["sigma"])
     m.set_hard(ck.get("hard", False))
@@ -155,7 +208,7 @@ def predict(model: DASNN, x: torch.Tensor, policy: str, bs: int = 512) -> torch.
         acc = 0
         for v in views:
             o = model(v)
-            acc = acc + o / o.sum(1, keepdim=True)
+            acc = acc + to_probs(o, model)
         outs.append(acc / len(views))
     return torch.cat(outs)
 
@@ -199,8 +252,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"[data] train {n_tr} val {len(va_idx)} val speakers {split['info']['val_speakers']} "
           f"shape {tuple(x_tr.shape[1:])} ({time.time()-t0:.1f}s)", flush=True)
 
-    cfg = build_cfg(args, x_tr.shape[2])
-    model = DASNN(cfg).to(dev)
+    if args.arch == "ssa":
+        cfg_dict = {"arch": "ssa", "n_in": int(x_tr.shape[2]), "d": args.ssa_d, "heads": args.ssa_heads,
+                    "win": args.ssa_win, "depth": args.ssa_depth, "core": "ssa", "n_cls": 20, "drop": args.dropout}
+    else:
+        cfg_dict = {"arch": "dasnn", **build_cfg(args, x_tr.shape[2]).to_dict()}
+    model = build_model(cfg_dict).to(dev)
     groups = param_groups(model, args.lr, args.lr_pos, args.lr_neuron, args.wd)
     spk_head = None
     if args.adv > 0:
@@ -208,7 +265,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         lut = torch.full((int(train.speaker.max()) + 1,), -1, dtype=torch.long)
         lut[spk_ids] = torch.arange(len(spk_ids))
         s_tr = lut[train.speaker[torch.from_numpy(tr_idx)]].to(dev)
-        spk_head = SpeakerHead(cfg.hidden[-1], len(spk_ids)).to(dev)
+        spk_head = SpeakerHead(int(cfg_dict["hidden"][-1]), len(spk_ids)).to(dev)
         groups.append({"params": list(spk_head.parameters()), "lr": args.lr, "weight_decay": 0.0, "name": "adv"})
     opt = torch.optim.AdamW(groups)
     base_lr = [g["lr"] for g in opt.param_groups]
@@ -217,7 +274,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     aug = A.AugConfig(ch_shift=args.ch_shift, ch_warp=args.ch_warp, t_stretch=args.t_stretch, t_shift=args.t_shift,
                       blend_p=args.blend, mixup_p=args.mixup, mixup_alpha=args.mixup_alpha, drop_bin=args.drop_bin,
-                      ch_mask=args.ch_mask, t_mask=args.t_mask, p_apply=args.aug_p)
+                      ch_mask=args.ch_mask, t_mask=args.t_mask, drop_ch=args.drop_ch, p_apply=args.aug_p)
     gen = torch.Generator(device=dev).manual_seed(10_000 + args.seed)
     # same-class partner table for blend
     by_class = [torch.nonzero(y_tr == c).flatten() for c in range(20)]
@@ -243,13 +300,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "test_md5": file_md5(Path(args.data_dir) / "shd_test.h5"), "dt_ms": args.dt_ms,
                     "t_max_ms": args.t_max_ms, "pool": args.pool, "binary": args.binary},
         "split": split["info"], "mode": "full-train" if args.full_train else "split",
-        "seed": args.seed, "model_cfg": cfg.to_dict(), "params": count_params(model), "aug": aug.to_dict(),
+        "seed": args.seed, "model_cfg": cfg_dict, "params": count_params(model), "aug": aug.to_dict(),
         "teachers": [Path(p).name for p in args.teacher],
         "args": {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()
                  if k not in ("data_dir", "cache_dir", "ckpt_dir", "out", "teacher")},
         "history": [],
     }
-    print(f"[model] params {record['params']} cfg {cfg.to_dict()}", flush=True)
+    print(f"[model] params {record['params']} cfg {cfg_dict}", flush=True)
 
     steps_per_epoch = math.ceil(n_tr / args.batch_size)
     total_steps = args.epochs * steps_per_epoch
@@ -292,7 +349,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             if aug.mixup_p > 0 and float(torch.rand(1, device=dev, generator=gen)) < aug.mixup_p:
                 xb, yb, y2, lam = A.mixup(xb, yb, aug, gen)
             out = model(xb)
-            if args.loss == "sumsoftmax":
+            if args.loss == "sumsoftmax" or getattr(model, "returns_logits", False):
                 logits = out
             else:
                 logits = torch.log((out / out.sum(1, keepdim=True)).clamp_min(1e-8))
@@ -306,10 +363,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                 loss = loss + args.adv_weight * F.cross_entropy(sp_logits, s_tr[idx])
             if teachers:
                 with torch.no_grad():
-                    t_logits = torch.stack([t(xb) for t in teachers]).mean(0)
-                    if args.loss != "sumsoftmax":
-                        t_logits = torch.log((t_logits / t_logits.sum(1, keepdim=True)).clamp_min(1e-8))
-                    pt = F.softmax(t_logits / args.kd_temp, dim=1)
+                    # averaged teacher class probabilities, tempered: p^(1/T) renormalised
+                    tp = torch.stack([to_probs(t(xb), t) for t in teachers]).mean(0)
+                    pt = F.softmax(torch.log(tp.clamp_min(1e-8)) / args.kd_temp, dim=1)
                 kd = F.kl_div(F.log_softmax(logits / args.kd_temp, dim=1), pt, reduction="batchmean") * args.kd_temp ** 2
                 loss = (1 - args.kd_weight) * loss + args.kd_weight * kd
             opt.zero_grad(set_to_none=True)
@@ -337,9 +393,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                                 be.copy_(bm)
             tl += float(loss.detach()) * len(yb)
             tc += float((out.argmax(1) == yb).sum())
-        ema_model.set_sigma(model.layers[0].syn.sigma)
+        ema_model.set_sigma(model_sigma(model))
         h = {"epoch": ep + 1, "train_loss": round(tl / n_tr, 4), "train_acc": round(tc / n_tr, 4),
-             "sigma": round(model.layers[0].syn.sigma, 3), "rate": round(float(model.last_rate), 4),
+             "sigma": round(model_sigma(model), 3), "rate": round(float(model.last_rate), 4),
              "seconds": round(time.time() - t_ep, 2)}
         do_eval = x_va is not None and (ep + 1 >= select_from or (ep + 1) % 5 == 0)
         if do_eval:
@@ -365,8 +421,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         if (ep + 1) % 10 == 0:
             write_json(out_json, record)
 
-    final_sigma = model.layers[0].syn.sigma
-    if args.full_train:
+    final_sigma = model_sigma(model)
+    if args.select_final and not args.full_train:
+        choice = "raw"
+        state = copy.deepcopy(model.state_dict())
+        record["selected"] = {"weights": "raw", "epoch": args.epochs, "rule": "final epoch (fixed beforehand)"}
+    elif args.full_train:
         choice = args.final_weights if ema_on else "raw"
         state = copy.deepcopy((ema_model if choice == "ema" else model).state_dict())
         record["selected"] = {"weights": choice, "epoch": args.epochs, "rule": "final epoch (fixed beforehand)"}
@@ -377,14 +437,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                               "raw_best": {"val_acc": round(best["raw"][0], 4), "epoch": best["raw"][2]},
                               "ema_best": {"val_acc": round(best["ema"][0], 4), "epoch": best["ema"][2]},
                               "rule": f"best validation accuracy over epochs >= {select_from}, raw or EMA"}
-    final = DASNN(cfg).to(dev)
+    final = build_model(cfg_dict).to(dev)
     final.load_state_dict(state)
     final.set_sigma(final_sigma)
     final.set_hard(args.eval_hard)
     if args.ckpt_dir is not None:
         d = Path(args.ckpt_dir) / args.tag
         d.mkdir(parents=True, exist_ok=True)
-        torch.save({"state": state, "cfg": cfg.to_dict(), "sigma": final_sigma, "hard": args.eval_hard,
+        torch.save({"state": state, "cfg": cfg_dict, "sigma": final_sigma, "hard": args.eval_hard,
                     "choice": choice}, d / f"seed_{args.seed}.pt")
     tag_dir.mkdir(parents=True, exist_ok=True)
     arrays: Dict[str, np.ndarray] = {}

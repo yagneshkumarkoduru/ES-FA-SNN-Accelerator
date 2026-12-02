@@ -103,6 +103,15 @@ def test_trainer_end_to_end(tmp_path: Path) -> None:
     assert train.main(common + ["--seed", "5", "--tag", "full", "--full-train", "--loss", "logprob"]) == 0
     rec = json.loads((out / "full" / "seed_5.json").read_text())
     assert rec["mode"] == "full-train" and rec["selected"]["epoch"] == 3
+    ssa = ["--arch", "ssa", "--ssa-d", "16", "--ssa-heads", "2", "--ssa-win", "4", "--dropout", "0.2",
+           "--label-smoothing", "0.1", "--drop-ch", "0.1", "--select-final", "--tag", "ssa"]
+    assert train.main(common + ssa + ["--seed", "6", "--tta", "warpshift5"]) == 0
+    rec = json.loads((out / "ssa" / "seed_6.json").read_text())
+    assert rec["selected"]["epoch"] == 3 and rec["test"]["evaluated_once"] is True
+    assert train.main(common + ["--seed", "7", "--tag", "kd2", "--no-test", "--teacher", str(ck / "t" / "seed_1.pt"),
+                                str(ck / "ssa" / "seed_6.pt")]) == 0
+    mixed = committee.build([out / "t", out / "ssa"], sizes=(2,))
+    assert mixed["single"]["n_seeds"] == 4
     res = committee.build(out / "t", sizes=(1, 3))
     assert res["single"]["n_seeds"] == 3
     assert "3" in res["committees"]

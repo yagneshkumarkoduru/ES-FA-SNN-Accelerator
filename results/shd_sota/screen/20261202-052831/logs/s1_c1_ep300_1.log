@@ -1,0 +1,22 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[data] train 6939 val 1217 val speakers [6, 7] shape (100, 140) (0.5s)
+[model] params {'total': 216064, 'delays': 106496, 'weights_and_other': 109568} cfg {'n_in': 140, 'hidden': [256, 256], 'neuron': 'adlif', 'recurrent': [False, False], 'max_delay': 25, 'readout_delay': True, 'dropout': 0.4, 'batchnorm': True, 'surrogate_alpha': 5.0, 'tau_u': (1.0, 2.5), 'tau_w': (6.0, 30.0), 'a_range': (-0.5, 2.0), 'b_range': (0.0, 2.0), 'lif_tau': 1.005, 'tau_out': 1.005, 'sum_start': 0, 'weight_gain': 1.0}
+ep   1 | loss 2.932 tr  10.4 | sig 12.24 | rate 0.041 | 22.63s
+ep   2 | loss 2.521 tr  26.3 | sig 11.98 | rate 0.049 | 12.92s
+ep   3 | loss 1.828 tr  48.8 | sig 11.73 | rate 0.059 | 12.44s
+ep   4 | loss 1.204 tr  64.4 | sig 11.48 | rate 0.063 | 12.91s
+ep   5 | loss 0.876 tr  72.8 | sig 11.24 | rate 0.067 | val 63.93 ema  0.00 | best raw -100.00@0 ema -100.00@0 | 12.84s
+ep   6 | loss 0.707 tr  78.1 | sig 11.00 | rate 0.068 | 13.01s
+ep   7 | loss 0.572 tr  81.6 | sig 10.77 | rate 0.071 | 12.88s
+ep   8 | loss 0.490 tr  83.8 | sig 10.54 | rate 0.074 | 12.95s
+ep   9 | loss 0.432 tr  85.5 | sig 10.31 | rate 0.075 | 12.95s
+ep  10 | loss 0.374 tr  88.2 | sig 10.09 | rate 0.077 | val 77.07 ema 46.01 | best raw -100.00@0 ema -100.00@0 | 12.95s
+ep  11 | loss 0.356 tr  88.5 | sig 9.88 | rate 0.075 | 13.27s
+ep  12 | loss 0.342 tr  88.9 | sig 9.67 | rate 0.079 | 12.97s
+ep  13 | loss 0.317 tr  89.6 | sig 9.46 | rate 0.077 | 12.91s
+ep  14 | loss 0.297 tr  90.3 | sig 9.26 | rate 0.079 | 13.07s
+ep  15 | loss 0.282 tr  90.8 | sig 9.07 | rate 0.081 | val 75.18 ema 41.25 | best raw -100.00@0 ema -100.00@0 | 12.94s
+ep  16 | loss 0.266 tr  91.4 | sig 8.87 | rate 0.080 | 12.92s
+ep  17 | loss 0.245 tr  91.8 | sig 8.69 | rate 0.078 | 13.04s
+ep  18 | loss 0.250 tr  92.1 | sig 8.50 | rate 0.079 | 12.94s

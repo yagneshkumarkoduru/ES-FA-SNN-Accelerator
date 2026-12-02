@@ -1,0 +1,311 @@
+{
+ "pilot": "shd sota da-snn",
+ "commit": "2b01ca2a189fd950cb68411b1aae678ebab3657f",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "cc3/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    18.18,
+    10.93,
+    8.31
+   ],
+   "sec_median_after_first": 9.620000000000001,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.585
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.585,
+    "val_nll": 2.4901,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.15,
+    "rate": 0.0571,
+    "raw_val_acc": 0.585,
+    "raw_val_nll": 2.4901,
+    "seconds": 8.31,
+    "sigma": 0.5,
+    "train_acc": 0.4469,
+    "train_loss": 1.9759
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "cc3/seed_2.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    18.04,
+    11.87,
+    8.12
+   ],
+   "sec_median_after_first": 9.995,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.4445
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4445,
+    "val_nll": 2.5087,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.14,
+    "rate": 0.0564,
+    "raw_val_acc": 0.4445,
+    "raw_val_nll": 2.5087,
+    "seconds": 8.12,
+    "sigma": 0.5,
+    "train_acc": 0.4323,
+    "train_loss": 1.9801
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "cc3/seed_3.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    15.75,
+    6.13,
+    10.26
+   ],
+   "sec_median_after_first": 8.195,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5546
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5546,
+    "val_nll": 2.5351,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.18,
+    "rate": 0.0572,
+    "raw_val_acc": 0.5546,
+    "raw_val_nll": 2.5351,
+    "seconds": 10.26,
+    "sigma": 0.5,
+    "train_acc": 0.4374,
+    "train_loss": 2.0076
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad256/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    9.42,
+    4.59,
+    4.59
+   ],
+   "sec_median_after_first": 4.59,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5366
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5366,
+    "val_nll": 2.4749,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.14,
+    "rate": 0.0612,
+    "raw_val_acc": 0.5366,
+    "raw_val_nll": 2.4749,
+    "seconds": 4.59,
+    "sigma": 0.5,
+    "train_acc": 0.5838,
+    "train_loss": 1.6285
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad256aug/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    9.63,
+    4.6,
+    4.56
+   ],
+   "sec_median_after_first": 4.58,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5875
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5875,
+    "val_nll": 2.4901,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.14,
+    "rate": 0.0574,
+    "raw_val_acc": 0.5875,
+    "raw_val_nll": 2.4901,
+    "seconds": 4.56,
+    "sigma": 0.5,
+    "train_acc": 0.4465,
+    "train_loss": 1.9771
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad256x3/seed_1.json": {
+   "status": "done",
+   "params": 348672,
+   "sec_per_epoch": [
+    11.65,
+    6.71,
+    6.65
+   ],
+   "sec_median_after_first": 6.68,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.4873
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4873,
+    "val_nll": 2.459,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.2,
+    "rate": 0.0561,
+    "raw_val_acc": 0.4873,
+    "raw_val_nll": 2.459,
+    "seconds": 6.65,
+    "sigma": 0.5,
+    "train_acc": 0.5521,
+    "train_loss": 1.5557
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad512r/seed_1.json": {
+   "status": "done",
+   "params": 956416,
+   "sec_per_epoch": [
+    14.23,
+    8.55,
+    8.47
+   ],
+   "sec_median_after_first": 8.510000000000002,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.4873
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4873,
+    "val_nll": 2.3466,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.18,
+    "rate": 0.0858,
+    "raw_val_acc": 0.4873,
+    "raw_val_nll": 2.3466,
+    "seconds": 8.47,
+    "sigma": 0.5,
+    "train_acc": 0.8034,
+    "train_loss": 0.6446
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_lif256/seed_1.json": {
+   "status": "done",
+   "params": 214016,
+   "sec_per_epoch": [
+    16.19,
+    3.48,
+    3.46
+   ],
+   "sec_median_after_first": 3.4699999999999998,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5661
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5661,
+    "val_nll": 2.3915,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.09,
+    "rate": 0.0893,
+    "raw_val_acc": 0.5661,
+    "raw_val_nll": 2.3915,
+    "seconds": 3.46,
+    "sigma": 0.5,
+    "train_acc": 0.7013,
+    "train_loss": 1.2392
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  }
+ }
+}

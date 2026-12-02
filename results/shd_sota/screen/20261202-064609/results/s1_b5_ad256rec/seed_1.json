@@ -1,0 +1,553 @@
+{
+ "args": {
+  "adv": 0.0,
+  "adv_weight": 1.0,
+  "aug_p": 1.0,
+  "batch_size": 256,
+  "binary": false,
+  "blend": 0.5,
+  "bn": true,
+  "ch_mask": 0,
+  "ch_shift": 8,
+  "ch_warp": 0.1,
+  "device": "cuda",
+  "drop_bin": 0.02,
+  "dropout": 0.4,
+  "dt_ms": 10.0,
+  "ema": 0.999,
+  "epochs": 150,
+  "eval_hard": false,
+  "final_weights": "ema",
+  "full_train": false,
+  "grad_clip": 1.0,
+  "hidden": "256,256",
+  "kd_temp": 2.0,
+  "kd_weight": 0.5,
+  "label_smoothing": 0.0,
+  "lif_tau": 1.005,
+  "loss": "sumsoftmax",
+  "lr": 0.002,
+  "lr_min_frac": 0.01,
+  "lr_neuron": 0.01,
+  "lr_pos": 0.05,
+  "max_delay": 25,
+  "max_train": 0,
+  "mixup": 0.0,
+  "mixup_alpha": 0.5,
+  "neuron": "adlif",
+  "no_test": true,
+  "pool": 5,
+  "readout_delay": true,
+  "rec": "1,1",
+  "screen_policies": true,
+  "seed": 1,
+  "select_from": 0.5,
+  "sigma_end": 0.5,
+  "sigma_min": 0.5,
+  "surrogate": 5.0,
+  "t_mask": 0,
+  "t_max_ms": 1000.0,
+  "t_shift": 5,
+  "t_stretch": 0.1,
+  "tag": "s1_b5_ad256rec",
+  "tau_out": 1.005,
+  "tau_u": "1.0,2.5",
+  "tau_w": "6,30",
+  "tta": "none",
+  "val_fraction": 0.15,
+  "warmup": 5.0,
+  "wd": 1e-05
+ },
+ "aug": {
+  "blend_p": 0.5,
+  "ch_mask": 0,
+  "ch_shift": 8,
+  "ch_warp": 0.1,
+  "drop_bin": 0.02,
+  "mixup_alpha": 0.5,
+  "mixup_p": 0.0,
+  "p_apply": 1.0,
+  "t_mask": 0,
+  "t_shift": 5,
+  "t_stretch": 0.1
+ },
+ "command": "python experiments/shd_sota/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <OUT> --ckpt-dir <CKPT_DIR> --tag s1_b5_ad256rec --seed 1 --epochs 150 --no-test --screen-policies --rec 1,1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02",
+ "dataset": {
+  "binary": false,
+  "dt_ms": 10.0,
+  "name": "SHD (Cramer et al. 2022)",
+  "pool": 5,
+  "t_max_ms": 1000.0,
+  "test_md5": "207ad1295a0ab611e22d1734989c254e",
+  "train_md5": "8e9877c85f29a28dd353ea6a54402667"
+ },
+ "date_started": "2026-12-02T06:47:34+00:00",
+ "environment": {
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "device": "NVIDIA L40S",
+  "h5py": "3.16.0",
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "torch": "2.12.1+cu130"
+ },
+ "git": {
+  "branch": "research/esfa-sota",
+  "commit": "7019dcef5111bbe6b91b015e96cb032bc1975a2f",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "rate": 0.0422,
+   "seconds": 16.51,
+   "sigma": 11.993,
+   "train_acc": 0.1066,
+   "train_loss": 2.9132
+  },
+  {
+   "epoch": 2,
+   "rate": 0.0584,
+   "seconds": 8.0,
+   "sigma": 11.489,
+   "train_acc": 0.2691,
+   "train_loss": 2.4459
+  },
+  {
+   "epoch": 3,
+   "rate": 0.0809,
+   "seconds": 7.61,
+   "sigma": 11.007,
+   "train_acc": 0.4957,
+   "train_loss": 1.6576
+  },
+  {
+   "epoch": 4,
+   "rate": 0.0922,
+   "seconds": 7.45,
+   "sigma": 10.544,
+   "train_acc": 0.6729,
+   "train_loss": 1.0168
+  },
+  {
+   "epoch": 5,
+   "eval_seconds": 4.38,
+   "rate": 0.1269,
+   "raw_val_acc": 0.4955,
+   "raw_val_nll": 2.3641,
+   "seconds": 8.61,
+   "sigma": 10.101,
+   "train_acc": 0.7673,
+   "train_loss": 0.7217
+  },
+  {
+   "epoch": 6,
+   "rate": 0.1101,
+   "seconds": 6.7,
+   "sigma": 9.677,
+   "train_acc": 0.7319,
+   "train_loss": 0.8148
+  },
+  {
+   "epoch": 7,
+   "rate": 0.1037,
+   "seconds": 9.9,
+   "sigma": 9.27,
+   "train_acc": 0.8144,
+   "train_loss": 0.5602
+  },
+  {
+   "epoch": 8,
+   "rate": 0.1047,
+   "seconds": 7.9,
+   "sigma": 8.881,
+   "train_acc": 0.8314,
+   "train_loss": 0.4913
+  },
+  {
+   "epoch": 9,
+   "rate": 0.1084,
+   "seconds": 6.56,
+   "sigma": 8.508,
+   "train_acc": 0.8374,
+   "train_loss": 0.4826
+  },
+  {
+   "ema_val_acc": 0.4906,
+   "ema_val_nll": 2.3535,
+   "epoch": 10,
+   "eval_seconds": 0.49,
+   "rate": 0.1036,
+   "raw_val_acc": 0.6853,
+   "raw_val_nll": 2.1418,
+   "seconds": 8.47,
+   "sigma": 8.15,
+   "train_acc": 0.8666,
+   "train_loss": 0.4049
+  },
+  {
+   "epoch": 11,
+   "rate": 0.0996,
+   "seconds": 7.55,
+   "sigma": 7.808,
+   "train_acc": 0.8732,
+   "train_loss": 0.3819
+  },
+  {
+   "epoch": 12,
+   "rate": 0.103,
+   "seconds": 7.9,
+   "sigma": 7.48,
+   "train_acc": 0.8993,
+   "train_loss": 0.3087
+  },
+  {
+   "epoch": 13,
+   "rate": 0.1015,
+   "seconds": 10.84,
+   "sigma": 7.166,
+   "train_acc": 0.8931,
+   "train_loss": 0.322
+  },
+  {
+   "epoch": 14,
+   "rate": 0.1013,
+   "seconds": 10.81,
+   "sigma": 6.865,
+   "train_acc": 0.8902,
+   "train_loss": 0.3341
+  },
+  {
+   "ema_val_acc": 0.5168,
+   "ema_val_nll": 2.3267,
+   "epoch": 15,
+   "eval_seconds": 0.47,
+   "rate": 0.097,
+   "raw_val_acc": 0.8168,
+   "raw_val_nll": 2.0056,
+   "seconds": 7.86,
+   "sigma": 6.576,
+   "train_acc": 0.902,
+   "train_loss": 0.2934
+  },
+  {
+   "epoch": 16,
+   "rate": 0.1036,
+   "seconds": 7.45,
+   "sigma": 6.3,
+   "train_acc": 0.92,
+   "train_loss": 0.2488
+  },
+  {
+   "epoch": 17,
+   "rate": 0.0947,
+   "seconds": 7.81,
+   "sigma": 6.035,
+   "train_acc": 0.9091,
+   "train_loss": 0.2648
+  },
+  {
+   "epoch": 18,
+   "rate": 0.0885,
+   "seconds": 6.46,
+   "sigma": 5.782,
+   "train_acc": 0.9109,
+   "train_loss": 0.2672
+  },
+  {
+   "epoch": 19,
+   "rate": 0.0967,
+   "seconds": 6.47,
+   "sigma": 5.539,
+   "train_acc": 0.9228,
+   "train_loss": 0.2306
+  },
+  {
+   "ema_val_acc": 0.5719,
+   "ema_val_nll": 2.283,
+   "epoch": 20,
+   "eval_seconds": 0.71,
+   "rate": 0.0934,
+   "raw_val_acc": 0.7707,
+   "raw_val_nll": 1.9915,
+   "seconds": 8.24,
+   "sigma": 5.306,
+   "train_acc": 0.9155,
+   "train_loss": 0.2511
+  },
+  {
+   "epoch": 21,
+   "rate": 0.0972,
+   "seconds": 10.83,
+   "sigma": 5.083,
+   "train_acc": 0.9245,
+   "train_loss": 0.2376
+  },
+  {
+   "epoch": 22,
+   "rate": 0.0912,
+   "seconds": 10.59,
+   "sigma": 4.87,
+   "train_acc": 0.9281,
+   "train_loss": 0.2231
+  },
+  {
+   "epoch": 23,
+   "rate": 0.0908,
+   "seconds": 7.13,
+   "sigma": 4.665,
+   "train_acc": 0.923,
+   "train_loss": 0.2261
+  },
+  {
+   "epoch": 24,
+   "rate": 0.0893,
+   "seconds": 7.45,
+   "sigma": 4.469,
+   "train_acc": 0.9226,
+   "train_loss": 0.2281
+  },
+  {
+   "ema_val_acc": 0.627,
+   "ema_val_nll": 2.2308,
+   "epoch": 25,
+   "eval_seconds": 0.41,
+   "rate": 0.0855,
+   "raw_val_acc": 0.7592,
+   "raw_val_nll": 1.9676,
+   "seconds": 6.62,
+   "sigma": 4.281,
+   "train_acc": 0.9317,
+   "train_loss": 0.2027
+  },
+  {
+   "epoch": 26,
+   "rate": 0.0885,
+   "seconds": 6.45,
+   "sigma": 4.102,
+   "train_acc": 0.9373,
+   "train_loss": 0.1917
+  },
+  {
+   "epoch": 27,
+   "rate": 0.0897,
+   "seconds": 6.47,
+   "sigma": 3.929,
+   "train_acc": 0.9419,
+   "train_loss": 0.1751
+  },
+  {
+   "epoch": 28,
+   "rate": 0.0848,
+   "seconds": 7.84,
+   "sigma": 3.764,
+   "train_acc": 0.9373,
+   "train_loss": 0.1825
+  },
+  {
+   "epoch": 29,
+   "rate": 0.0838,
+   "seconds": 10.71,
+   "sigma": 3.606,
+   "train_acc": 0.9444,
+   "train_loss": 0.1666
+  },
+  {
+   "ema_val_acc": 0.6713,
+   "ema_val_nll": 2.1824,
+   "epoch": 30,
+   "eval_seconds": 0.41,
+   "rate": 0.0855,
+   "raw_val_acc": 0.7642,
+   "raw_val_nll": 1.9511,
+   "seconds": 8.04,
+   "sigma": 3.455,
+   "train_acc": 0.9457,
+   "train_loss": 0.1656
+  },
+  {
+   "epoch": 31,
+   "rate": 0.085,
+   "seconds": 6.77,
+   "sigma": 3.309,
+   "train_acc": 0.9429,
+   "train_loss": 0.1722
+  },
+  {
+   "epoch": 32,
+   "rate": 0.0875,
+   "seconds": 7.45,
+   "sigma": 3.17,
+   "train_acc": 0.9496,
+   "train_loss": 0.1641
+  },
+  {
+   "epoch": 33,
+   "rate": 0.0882,
+   "seconds": 7.54,
+   "sigma": 3.037,
+   "train_acc": 0.9481,
+   "train_loss": 0.1597
+  },
+  {
+   "epoch": 34,
+   "rate": 0.0849,
+   "seconds": 9.68,
+   "sigma": 2.91,
+   "train_acc": 0.9449,
+   "train_loss": 0.1627
+  },
+  {
+   "ema_val_acc": 0.7009,
+   "ema_val_nll": 2.1386,
+   "epoch": 35,
+   "eval_seconds": 0.72,
+   "rate": 0.0847,
+   "raw_val_acc": 0.7946,
+   "raw_val_nll": 1.8745,
+   "seconds": 8.98,
+   "sigma": 2.787,
+   "train_acc": 0.9549,
+   "train_loss": 0.1423
+  },
+  {
+   "epoch": 36,
+   "rate": 0.0873,
+   "seconds": 7.6,
+   "sigma": 2.67,
+   "train_acc": 0.9507,
+   "train_loss": 0.1464
+  },
+  {
+   "epoch": 37,
+   "rate": 0.0854,
+   "seconds": 7.1,
+   "sigma": 2.558,
+   "train_acc": 0.9526,
+   "train_loss": 0.1399
+  },
+  {
+   "epoch": 38,
+   "rate": 0.0823,
+   "seconds": 6.38,
+   "sigma": 2.451,
+   "train_acc": 0.9559,
+   "train_loss": 0.1343
+  },
+  {
+   "epoch": 39,
+   "rate": 0.0869,
+   "seconds": 7.6,
+   "sigma": 2.348,
+   "train_acc": 0.9478,
+   "train_loss": 0.1533
+  },
+  {
+   "ema_val_acc": 0.7379,
+   "ema_val_nll": 2.1001,
+   "epoch": 40,
+   "eval_seconds": 0.41,
+   "rate": 0.0887,
+   "raw_val_acc": 0.8184,
+   "raw_val_nll": 1.8862,
+   "seconds": 6.92,
+   "sigma": 2.249,
+   "train_acc": 0.9563,
+   "train_loss": 0.1351
+  }
+ ],
+ "label": "MEASURED (PyTorch training run on real SHD data; accuracy measured on the official test file)",
+ "mode": "split",
+ "model_cfg": {
+  "a_range": [
+   -0.5,
+   2.0
+  ],
+  "b_range": [
+   0.0,
+   2.0
+  ],
+  "batchnorm": true,
+  "dropout": 0.4,
+  "hidden": [
+   256,
+   256
+  ],
+  "lif_tau": 1.005,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "adlif",
+  "readout_delay": true,
+  "recurrent": [
+   true,
+   true
+  ],
+  "sum_start": 0,
+  "surrogate_alpha": 5.0,
+  "tau_out": 1.005,
+  "tau_u": [
+   1.0,
+   2.5
+  ],
+  "tau_w": [
+   6.0,
+   30.0
+  ],
+  "weight_gain": 1.0
+ },
+ "params": {
+  "delays": 106496,
+  "total": 347136,
+  "weights_and_other": 240640
+ },
+ "schema": "esfa-shd-sota-v1",
+ "seed": 1,
+ "split": {
+  "mode": "speaker",
+  "n_test": 2264,
+  "n_train": 6939,
+  "n_val": 1217,
+  "split_seed": null,
+  "test_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "test_fraction_from_unseen_speakers": 0.8127,
+  "test_speakers_unseen_in_train_file": [
+   4,
+   5
+  ],
+  "train_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "val_fraction_actual": 0.1492,
+  "val_index_sha1_16": "62b589a3771f739f",
+  "val_speakers": [
+   6,
+   7
+  ]
+ },
+ "status": "running",
+ "teachers": []
+}

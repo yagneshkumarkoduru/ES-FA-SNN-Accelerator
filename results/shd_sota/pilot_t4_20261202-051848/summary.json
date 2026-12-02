@@ -1,0 +1,635 @@
+{
+ "pilot": "shd sota da-snn",
+ "commit": "2b01ca2a189fd950cb68411b1aae678ebab3657f",
+ "gpu": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "cc3/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    29.52,
+    18.74,
+    17.61
+   ],
+   "sec_median_after_first": 18.174999999999997,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5924
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5924,
+    "val_nll": 2.4904,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.39,
+    "rate": 0.0568,
+    "raw_val_acc": 0.5924,
+    "raw_val_nll": 2.4904,
+    "seconds": 17.61,
+    "sigma": 0.5,
+    "train_acc": 0.4365,
+    "train_loss": 1.9851
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "cc3/seed_2.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    28.77,
+    18.92,
+    18.0
+   ],
+   "sec_median_after_first": 18.46,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.6097
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.6097,
+    "val_nll": 2.5004,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.36,
+    "rate": 0.057,
+    "raw_val_acc": 0.6097,
+    "raw_val_nll": 2.5004,
+    "seconds": 18.0,
+    "sigma": 0.5,
+    "train_acc": 0.4358,
+    "train_loss": 1.9699
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "cc3/seed_3.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    27.16,
+    18.64,
+    18.3
+   ],
+   "sec_median_after_first": 18.47,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.4495
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4495,
+    "val_nll": 2.5522,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.64,
+    "rate": 0.0556,
+    "raw_val_acc": 0.4495,
+    "raw_val_nll": 2.5522,
+    "seconds": 18.3,
+    "sigma": 0.5,
+    "train_acc": 0.4257,
+    "train_loss": 2.0128
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "ln_aug/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    28.88,
+    18.78,
+    18.98,
+    18.91,
+    19.01,
+    19.21,
+    19.07,
+    19.18,
+    18.93,
+    19.24,
+    18.81,
+    18.93,
+    19.08,
+    19.02,
+    18.86,
+    18.85,
+    18.79,
+    18.9,
+    19.23,
+    19.03,
+    19.19,
+    19.26,
+    19.12,
+    19.25,
+    19.18,
+    19.22,
+    18.76,
+    18.63,
+    18.8,
+    18.83,
+    19.36,
+    18.94,
+    18.93,
+    18.85,
+    19.18,
+    19.16,
+    19.04,
+    18.94,
+    18.98,
+    19.0,
+    19.38,
+    18.91,
+    19.2,
+    18.82,
+    19.01,
+    18.84,
+    18.92,
+    19.06,
+    19.38,
+    19.16,
+    18.79,
+    19.09,
+    15.58,
+    12.64,
+    12.56,
+    12.53,
+    12.52,
+    12.75,
+    12.55,
+    12.61
+   ],
+   "sec_median_after_first": 18.94,
+   "selected": {
+    "ema_best": {
+     "epoch": 59,
+     "val_acc": 0.7477
+    },
+    "epoch": 36,
+    "raw_best": {
+     "epoch": 36,
+     "val_acc": 0.8242
+    },
+    "rule": "best validation accuracy over epochs >= 30, raw or EMA",
+    "val_acc": 0.8242,
+    "val_nll": 1.7857,
+    "weights": "raw"
+   },
+   "last_val": {
+    "ema_val_acc": 0.7436,
+    "ema_val_nll": 2.1611,
+    "epoch": 60,
+    "eval_seconds": 0.89,
+    "rate": 0.0874,
+    "raw_val_acc": 0.8061,
+    "raw_val_nll": 1.7415,
+    "seconds": 12.61,
+    "sigma": 0.5,
+    "train_acc": 0.9679,
+    "train_loss": 0.0964
+   },
+   "val_policy_screen": {
+    "hard_none": 0.8135,
+    "hard_shift3": 0.8176,
+    "hard_warp3": 0.8151,
+    "hard_warp5": 0.8118,
+    "hard_warpshift5": 0.8168,
+    "soft_none": 0.8242,
+    "soft_shift3": 0.8291,
+    "soft_warp3": 0.8291,
+    "soft_warp5": 0.8217,
+    "soft_warpshift5": 0.8283
+   },
+   "test_evaluated": false
+  },
+  "ln_lifaug/seed_1.json": {
+   "status": "done",
+   "params": 214016,
+   "sec_per_epoch": [
+    24.85,
+    15.97,
+    16.15,
+    16.22,
+    16.21,
+    16.24,
+    16.43,
+    16.3,
+    16.21,
+    16.17,
+    16.23,
+    16.12,
+    16.34,
+    16.34,
+    16.13,
+    16.16,
+    16.18,
+    16.5,
+    15.96,
+    16.1,
+    16.32,
+    15.77,
+    16.1,
+    16.24,
+    16.09,
+    16.31,
+    16.27,
+    16.16,
+    16.19,
+    16.16,
+    16.03,
+    16.2,
+    16.2,
+    16.08,
+    16.5,
+    16.17,
+    16.33,
+    16.49,
+    16.55,
+    16.59,
+    16.3,
+    16.3,
+    16.13,
+    16.12,
+    16.32,
+    16.4,
+    16.26,
+    16.33,
+    16.38,
+    16.26,
+    16.23,
+    16.32,
+    16.37,
+    16.46,
+    16.24,
+    16.25,
+    16.05,
+    16.31,
+    16.27,
+    16.33
+   ],
+   "sec_median_after_first": 16.24,
+   "selected": {
+    "ema_best": {
+     "epoch": 59,
+     "val_acc": 0.7864
+    },
+    "epoch": 36,
+    "raw_best": {
+     "epoch": 36,
+     "val_acc": 0.8422
+    },
+    "rule": "best validation accuracy over epochs >= 30, raw or EMA",
+    "val_acc": 0.8422,
+    "val_nll": 1.7847,
+    "weights": "raw"
+   },
+   "last_val": {
+    "ema_val_acc": 0.7781,
+    "ema_val_nll": 2.0644,
+    "epoch": 60,
+    "eval_seconds": 1.13,
+    "rate": 0.0965,
+    "raw_val_acc": 0.825,
+    "raw_val_nll": 1.7502,
+    "seconds": 16.33,
+    "sigma": 0.5,
+    "train_acc": 0.9693,
+    "train_loss": 0.097
+   },
+   "val_policy_screen": {
+    "hard_none": 0.8324,
+    "hard_shift3": 0.8455,
+    "hard_warp3": 0.8414,
+    "hard_warp5": 0.8406,
+    "hard_warpshift5": 0.8447,
+    "soft_none": 0.8422,
+    "soft_shift3": 0.8472,
+    "soft_warp3": 0.8455,
+    "soft_warp5": 0.8455,
+    "soft_warpshift5": 0.8472
+   },
+   "test_evaluated": false
+  },
+  "ln_plain/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    29.64,
+    18.74,
+    18.72,
+    18.72,
+    18.76,
+    18.61,
+    18.49,
+    18.69,
+    18.84,
+    18.71,
+    18.94,
+    18.77,
+    18.75,
+    18.9,
+    18.77,
+    19.03,
+    19.24,
+    19.13,
+    18.98,
+    18.95,
+    18.78,
+    18.45,
+    18.65,
+    18.69,
+    18.56,
+    19.04,
+    18.83,
+    19.29,
+    19.16,
+    18.96,
+    18.72,
+    18.74,
+    18.6,
+    18.75,
+    18.55,
+    18.67,
+    19.11,
+    19.09,
+    18.93,
+    18.77,
+    18.63,
+    18.81,
+    18.48,
+    19.2,
+    18.89,
+    18.89,
+    18.93,
+    18.85,
+    18.82,
+    18.69,
+    18.94,
+    19.11,
+    18.61,
+    12.59,
+    12.54,
+    12.48,
+    12.61,
+    12.5,
+    12.5,
+    12.65
+   ],
+   "sec_median_after_first": 18.76,
+   "selected": {
+    "ema_best": {
+     "epoch": 60,
+     "val_acc": 0.7132
+    },
+    "epoch": 31,
+    "raw_best": {
+     "epoch": 31,
+     "val_acc": 0.797
+    },
+    "rule": "best validation accuracy over epochs >= 30, raw or EMA",
+    "val_acc": 0.797,
+    "val_nll": 1.8557,
+    "weights": "raw"
+   },
+   "last_val": {
+    "ema_val_acc": 0.7132,
+    "ema_val_nll": 2.2476,
+    "epoch": 60,
+    "eval_seconds": 0.85,
+    "rate": 0.0799,
+    "raw_val_acc": 0.7872,
+    "raw_val_nll": 1.7889,
+    "seconds": 12.65,
+    "sigma": 0.5,
+    "train_acc": 1.0,
+    "train_loss": 0.0009
+   },
+   "val_policy_screen": {
+    "hard_none": 0.7831,
+    "hard_shift3": 0.7946,
+    "hard_warp3": 0.7872,
+    "hard_warp5": 0.7831,
+    "hard_warpshift5": 0.7921,
+    "soft_none": 0.797,
+    "soft_shift3": 0.802,
+    "soft_warp3": 0.7921,
+    "soft_warp5": 0.7938,
+    "soft_warpshift5": 0.8003
+   },
+   "test_evaluated": false
+  },
+  "sp_ad256/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    10.78,
+    6.78,
+    6.79
+   ],
+   "sec_median_after_first": 6.785,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5464
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5464,
+    "val_nll": 2.4781,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.23,
+    "rate": 0.0611,
+    "raw_val_acc": 0.5464,
+    "raw_val_nll": 2.4781,
+    "seconds": 6.79,
+    "sigma": 0.5,
+    "train_acc": 0.5854,
+    "train_loss": 1.6289
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad256aug/seed_1.json": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch": [
+    11.05,
+    6.84,
+    6.79
+   ],
+   "sec_median_after_first": 6.8149999999999995,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5768
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5768,
+    "val_nll": 2.4883,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.23,
+    "rate": 0.0569,
+    "raw_val_acc": 0.5768,
+    "raw_val_nll": 2.4883,
+    "seconds": 6.79,
+    "sigma": 0.5,
+    "train_acc": 0.4403,
+    "train_loss": 1.9816
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad256x3/seed_1.json": {
+   "status": "done",
+   "params": 348672,
+   "sec_per_epoch": [
+    14.08,
+    9.91,
+    9.92
+   ],
+   "sec_median_after_first": 9.915,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.4634
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4634,
+    "val_nll": 2.4509,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.33,
+    "rate": 0.0561,
+    "raw_val_acc": 0.4634,
+    "raw_val_nll": 2.4509,
+    "seconds": 9.92,
+    "sigma": 0.5,
+    "train_acc": 0.5586,
+    "train_loss": 1.5588
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_ad512r/seed_1.json": {
+   "status": "done",
+   "params": 956416,
+   "sec_per_epoch": [
+    24.1,
+    12.52,
+    12.49
+   ],
+   "sec_median_after_first": 12.504999999999999,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 2,
+    "raw_best": {
+     "epoch": 2,
+     "val_acc": 0.4864
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.4864,
+    "val_nll": 2.5145,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.44,
+    "rate": 0.0865,
+    "raw_val_acc": 0.4725,
+    "raw_val_nll": 2.3787,
+    "seconds": 12.49,
+    "sigma": 0.5,
+    "train_acc": 0.8065,
+    "train_loss": 0.6432
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  },
+  "sp_lif256/seed_1.json": {
+   "status": "done",
+   "params": 214016,
+   "sec_per_epoch": [
+    11.46,
+    5.5,
+    5.5
+   ],
+   "sec_median_after_first": 5.5,
+   "selected": {
+    "ema_best": {
+     "epoch": 0,
+     "val_acc": -1.0
+    },
+    "epoch": 3,
+    "raw_best": {
+     "epoch": 3,
+     "val_acc": 0.5612
+    },
+    "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+    "val_acc": 0.5612,
+    "val_nll": 2.4056,
+    "weights": "raw"
+   },
+   "last_val": {
+    "epoch": 3,
+    "eval_seconds": 0.19,
+    "rate": 0.0891,
+    "raw_val_acc": 0.5612,
+    "raw_val_nll": 2.4056,
+    "seconds": 5.5,
+    "sigma": 0.5,
+    "train_acc": 0.6979,
+    "train_loss": 1.2344
+   },
+   "val_policy_screen": null,
+   "test_evaluated": false
+  }
+ }
+}

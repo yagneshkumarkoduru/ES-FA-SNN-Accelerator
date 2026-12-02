@@ -1,0 +1,281 @@
+{
+ "args": {
+  "aug_p": 1.0,
+  "batch_size": 256,
+  "binary": false,
+  "blend": 0.5,
+  "bn": true,
+  "ch_mask": 0,
+  "ch_shift": 8,
+  "ch_warp": 0.1,
+  "device": "cuda",
+  "drop_bin": 0.02,
+  "dropout": 0.4,
+  "dt_ms": 10.0,
+  "ema": 0.999,
+  "epochs": 300,
+  "eval_hard": false,
+  "final_weights": "ema",
+  "full_train": false,
+  "grad_clip": 1.0,
+  "hidden": "256,256",
+  "kd_temp": 2.0,
+  "kd_weight": 0.5,
+  "label_smoothing": 0.0,
+  "lif_tau": 1.005,
+  "loss": "sumsoftmax",
+  "lr": 0.002,
+  "lr_min_frac": 0.01,
+  "lr_neuron": 0.01,
+  "lr_pos": 0.05,
+  "max_delay": 25,
+  "max_train": 0,
+  "mixup": 0.0,
+  "mixup_alpha": 0.5,
+  "neuron": "adlif",
+  "no_test": true,
+  "pool": 5,
+  "readout_delay": true,
+  "rec": "0,0",
+  "screen_policies": true,
+  "seed": 2,
+  "select_from": 0.5,
+  "sigma_end": 0.5,
+  "sigma_min": 0.5,
+  "surrogate": 5.0,
+  "t_mask": 0,
+  "t_max_ms": 1000.0,
+  "t_shift": 5,
+  "t_stretch": 0.1,
+  "tag": "s1_c1_ep300",
+  "tau_out": 1.005,
+  "tau_u": "1.0,2.5",
+  "tau_w": "6,30",
+  "tta": "none",
+  "val_fraction": 0.15,
+  "warmup": 5.0,
+  "wd": 1e-05
+ },
+ "aug": {
+  "blend_p": 0.5,
+  "ch_mask": 0,
+  "ch_shift": 8,
+  "ch_warp": 0.1,
+  "drop_bin": 0.02,
+  "mixup_alpha": 0.5,
+  "mixup_p": 0.0,
+  "p_apply": 1.0,
+  "t_mask": 0,
+  "t_shift": 5,
+  "t_stretch": 0.1
+ },
+ "command": "python experiments/shd_sota/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <OUT> --ckpt-dir <CKPT_DIR> --tag s1_c1_ep300 --seed 2 --no-test --screen-policies --epochs 300 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02",
+ "dataset": {
+  "binary": false,
+  "dt_ms": 10.0,
+  "name": "SHD (Cramer et al. 2022)",
+  "pool": 5,
+  "t_max_ms": 1000.0,
+  "test_md5": "207ad1295a0ab611e22d1734989c254e",
+  "train_md5": "8e9877c85f29a28dd353ea6a54402667"
+ },
+ "date_started": "2026-12-02T05:30:21+00:00",
+ "environment": {
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "device": "Tesla T4",
+  "h5py": "3.16.0",
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "torch": "2.12.1+cu130"
+ },
+ "git": {
+  "branch": "research/esfa-sota",
+  "commit": "09e301f38892ca07fd5c575319b5cb4ee8a6b7a2",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "rate": 0.0419,
+   "seconds": 24.64,
+   "sigma": 12.244,
+   "train_acc": 0.1051,
+   "train_loss": 2.9086
+  },
+  {
+   "epoch": 2,
+   "rate": 0.0509,
+   "seconds": 13.1,
+   "sigma": 11.984,
+   "train_acc": 0.2724,
+   "train_loss": 2.4948
+  },
+  {
+   "epoch": 3,
+   "rate": 0.057,
+   "seconds": 12.67,
+   "sigma": 11.73,
+   "train_acc": 0.4904,
+   "train_loss": 1.78
+  },
+  {
+   "epoch": 4,
+   "rate": 0.0618,
+   "seconds": 13.15,
+   "sigma": 11.481,
+   "train_acc": 0.6551,
+   "train_loss": 1.1729
+  },
+  {
+   "epoch": 5,
+   "eval_seconds": 4.14,
+   "rate": 0.0669,
+   "raw_val_acc": 0.6401,
+   "raw_val_nll": 2.2291,
+   "seconds": 13.07,
+   "sigma": 11.237,
+   "train_acc": 0.7446,
+   "train_loss": 0.8377
+  },
+  {
+   "epoch": 6,
+   "rate": 0.0679,
+   "seconds": 13.15,
+   "sigma": 10.998,
+   "train_acc": 0.7812,
+   "train_loss": 0.6917
+  },
+  {
+   "epoch": 7,
+   "rate": 0.0697,
+   "seconds": 13.1,
+   "sigma": 10.765,
+   "train_acc": 0.8004,
+   "train_loss": 0.6048
+  },
+  {
+   "epoch": 8,
+   "rate": 0.0697,
+   "seconds": 13.14,
+   "sigma": 10.536,
+   "train_acc": 0.8421,
+   "train_loss": 0.4912
+  },
+  {
+   "epoch": 9,
+   "rate": 0.0747,
+   "seconds": 13.04,
+   "sigma": 10.313,
+   "train_acc": 0.8507,
+   "train_loss": 0.4439
+  },
+  {
+   "ema_val_acc": 0.5522,
+   "ema_val_nll": 2.4595,
+   "epoch": 10,
+   "eval_seconds": 0.96,
+   "rate": 0.0716,
+   "raw_val_acc": 0.7141,
+   "raw_val_nll": 2.0922,
+   "seconds": 13.05,
+   "sigma": 10.094,
+   "train_acc": 0.8651,
+   "train_loss": 0.418
+  }
+ ],
+ "label": "MEASURED (PyTorch training run on real SHD data; accuracy measured on the official test file)",
+ "mode": "split",
+ "model_cfg": {
+  "a_range": [
+   -0.5,
+   2.0
+  ],
+  "b_range": [
+   0.0,
+   2.0
+  ],
+  "batchnorm": true,
+  "dropout": 0.4,
+  "hidden": [
+   256,
+   256
+  ],
+  "lif_tau": 1.005,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "adlif",
+  "readout_delay": true,
+  "recurrent": [
+   false,
+   false
+  ],
+  "sum_start": 0,
+  "surrogate_alpha": 5.0,
+  "tau_out": 1.005,
+  "tau_u": [
+   1.0,
+   2.5
+  ],
+  "tau_w": [
+   6.0,
+   30.0
+  ],
+  "weight_gain": 1.0
+ },
+ "params": {
+  "delays": 106496,
+  "total": 216064,
+  "weights_and_other": 109568
+ },
+ "schema": "esfa-shd-sota-v1",
+ "seed": 2,
+ "split": {
+  "mode": "speaker",
+  "n_test": 2264,
+  "n_train": 6939,
+  "n_val": 1217,
+  "split_seed": null,
+  "test_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "test_fraction_from_unseen_speakers": 0.8127,
+  "test_speakers_unseen_in_train_file": [
+   4,
+   5
+  ],
+  "train_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "val_fraction_actual": 0.1492,
+  "val_index_sha1_16": "62b589a3771f739f",
+  "val_speakers": [
+   6,
+   7
+  ]
+ },
+ "status": "running",
+ "teachers": []
+}

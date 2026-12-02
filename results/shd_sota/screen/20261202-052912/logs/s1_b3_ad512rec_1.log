@@ -1,0 +1,10 @@
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[data] train 6939 val 1217 val speakers [6, 7] shape (100, 140) (0.6s)
+[model] params {'total': 956416, 'delays': 344064, 'weights_and_other': 612352} cfg {'n_in': 140, 'hidden': [512, 512], 'neuron': 'adlif', 'recurrent': [False, True], 'max_delay': 25, 'readout_delay': True, 'dropout': 0.4, 'batchnorm': True, 'surrogate_alpha': 5.0, 'tau_u': (1.0, 2.5), 'tau_w': (6.0, 30.0), 'a_range': (-0.5, 2.0), 'b_range': (0.0, 2.0), 'lif_tau': 1.005, 'tau_out': 1.005, 'sum_start': 0, 'weight_gain': 1.0}
+ep   1 | loss 2.844 tr  14.0 | sig 11.99 | rate 0.041 | 52.82s
+ep   2 | loss 2.108 tr  38.3 | sig 11.49 | rate 0.057 | 26.54s
+ep   3 | loss 1.225 tr  62.0 | sig 11.01 | rate 0.073 | 26.22s
+ep   4 | loss 0.815 tr  73.2 | sig 10.54 | rate 0.077 | 26.22s
+ep   5 | loss 0.659 tr  78.0 | sig 10.10 | rate 0.074 | val 63.35 ema  0.00 | best raw -100.00@0 ema -100.00@0 | 26.23s
+ep   6 | loss 0.634 tr  79.6 | sig 9.68 | rate 0.073 | 26.3s

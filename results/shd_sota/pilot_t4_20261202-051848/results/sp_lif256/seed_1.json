@@ -1,0 +1,252 @@
+{
+ "args": {
+  "aug_p": 1.0,
+  "batch_size": 256,
+  "binary": false,
+  "blend": 0.0,
+  "bn": true,
+  "ch_mask": 0,
+  "ch_shift": 0,
+  "ch_warp": 0.0,
+  "device": "cuda",
+  "drop_bin": 0.0,
+  "dropout": 0.4,
+  "dt_ms": 10.0,
+  "ema": 0.999,
+  "epochs": 3,
+  "eval_hard": false,
+  "final_weights": "ema",
+  "full_train": false,
+  "grad_clip": 1.0,
+  "hidden": "256,256",
+  "kd_temp": 2.0,
+  "kd_weight": 0.5,
+  "label_smoothing": 0.0,
+  "lif_tau": 1.005,
+  "loss": "sumsoftmax",
+  "lr": 0.002,
+  "lr_min_frac": 0.01,
+  "lr_neuron": 0.01,
+  "lr_pos": 0.05,
+  "max_delay": 25,
+  "max_train": 0,
+  "mixup": 0.0,
+  "mixup_alpha": 0.5,
+  "neuron": "lif",
+  "no_test": true,
+  "pool": 5,
+  "readout_delay": true,
+  "rec": "0,0",
+  "screen_policies": false,
+  "seed": 1,
+  "select_from": 0.5,
+  "sigma_end": 0.5,
+  "sigma_min": 0.5,
+  "surrogate": 5.0,
+  "t_mask": 0,
+  "t_max_ms": 1000.0,
+  "t_shift": 0,
+  "t_stretch": 0.0,
+  "tag": "sp_lif256",
+  "tau_out": 1.005,
+  "tau_u": "1.0,2.5",
+  "tau_w": "6,30",
+  "tta": "none",
+  "val_fraction": 0.15,
+  "warmup": 5.0,
+  "wd": 1e-05
+ },
+ "aug": {
+  "blend_p": 0.0,
+  "ch_mask": 0,
+  "ch_shift": 0,
+  "ch_warp": 0.0,
+  "drop_bin": 0.0,
+  "mixup_alpha": 0.5,
+  "mixup_p": 0.0,
+  "p_apply": 1.0,
+  "t_mask": 0,
+  "t_shift": 0,
+  "t_stretch": 0.0
+ },
+ "command": "python experiments/shd_sota/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <OUT> --ckpt-dir <CKPT_DIR> --tag sp_lif256 --neuron lif --hidden 256,256 --epochs 3 --no-test",
+ "dataset": {
+  "binary": false,
+  "dt_ms": 10.0,
+  "name": "SHD (Cramer et al. 2022)",
+  "pool": 5,
+  "t_max_ms": 1000.0,
+  "test_md5": "207ad1295a0ab611e22d1734989c254e",
+  "train_md5": "8e9877c85f29a28dd353ea6a54402667"
+ },
+ "date_finished": "2026-12-02T05:20:46+00:00",
+ "date_started": "2026-12-02T05:20:20+00:00",
+ "environment": {
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "device": "Tesla T4",
+  "h5py": "3.16.0",
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "torch": "2.12.1+cu130"
+ },
+ "git": {
+  "branch": "research/esfa-sota",
+  "commit": "2b01ca2a189fd950cb68411b1aae678ebab3657f",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "eval_seconds": 1.94,
+   "rate": 0.0817,
+   "raw_val_acc": 0.2613,
+   "raw_val_nll": 2.9679,
+   "seconds": 11.46,
+   "sigma": 1.578,
+   "train_acc": 0.1376,
+   "train_loss": 2.8721
+  },
+  {
+   "epoch": 2,
+   "eval_seconds": 0.19,
+   "rate": 0.0824,
+   "raw_val_acc": 0.3854,
+   "raw_val_nll": 2.7221,
+   "seconds": 5.5,
+   "sigma": 0.5,
+   "train_acc": 0.3789,
+   "train_loss": 2.3321
+  },
+  {
+   "epoch": 3,
+   "eval_seconds": 0.19,
+   "rate": 0.0891,
+   "raw_val_acc": 0.5612,
+   "raw_val_nll": 2.4056,
+   "seconds": 5.5,
+   "sigma": 0.5,
+   "train_acc": 0.6979,
+   "train_loss": 1.2344
+  }
+ ],
+ "label": "MEASURED (PyTorch training run on real SHD data; accuracy measured on the official test file)",
+ "mode": "split",
+ "model_cfg": {
+  "a_range": [
+   -0.5,
+   2.0
+  ],
+  "b_range": [
+   0.0,
+   2.0
+  ],
+  "batchnorm": true,
+  "dropout": 0.4,
+  "hidden": [
+   256,
+   256
+  ],
+  "lif_tau": 1.005,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "lif",
+  "readout_delay": true,
+  "recurrent": [
+   false,
+   false
+  ],
+  "sum_start": 0,
+  "surrogate_alpha": 5.0,
+  "tau_out": 1.005,
+  "tau_u": [
+   1.0,
+   2.5
+  ],
+  "tau_w": [
+   6.0,
+   30.0
+  ],
+  "weight_gain": 1.0
+ },
+ "params": {
+  "delays": 106496,
+  "total": 214016,
+  "weights_and_other": 107520
+ },
+ "schema": "esfa-shd-sota-v1",
+ "seed": 1,
+ "selected": {
+  "ema_best": {
+   "epoch": 0,
+   "val_acc": -1.0
+  },
+  "epoch": 3,
+  "raw_best": {
+   "epoch": 3,
+   "val_acc": 0.5612
+  },
+  "rule": "best validation accuracy over epochs >= 1, raw or EMA",
+  "val_acc": 0.5612,
+  "val_nll": 2.4056,
+  "weights": "raw"
+ },
+ "split": {
+  "mode": "speaker",
+  "n_test": 2264,
+  "n_train": 6939,
+  "n_val": 1217,
+  "split_seed": null,
+  "test_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "test_fraction_from_unseen_speakers": 0.8127,
+  "test_speakers_unseen_in_train_file": [
+   4,
+   5
+  ],
+  "train_file_speakers": [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "val_fraction_actual": 0.1492,
+  "val_index_sha1_16": "62b589a3771f739f",
+  "val_speakers": [
+   6,
+   7
+  ]
+ },
+ "status": "done",
+ "teachers": [],
+ "test": {
+  "evaluated_once": false
+ },
+ "val_final_policy": {
+  "acc": 0.5612,
+  "eval_hard": false,
+  "nll": 2.4056,
+  "tta": "none"
+ },
+ "wall_seconds": 31.0
+}

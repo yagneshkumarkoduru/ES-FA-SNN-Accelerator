@@ -172,23 +172,26 @@ Dataset: Cramer et al., IEEE TNNLS 2022. See [`EVIDENCE.md`](EVIDENCE.md) for fu
 | PLIF | 92.66% | PLIF 128→128→20 | PUBLISHED (Fang et al., ICCV 2021) |
 | SRNN (rec. LIF) | 92.45% ±0.46% | rec-LIF 128→128→20 | PUBLISHED (Yin et al., Nature MI 2021) |
 | SpyTorch LIF | 83.20% | LIF 256→128→20 | PUBLISHED (Zenke & Neftci, 2021) |
-| **ES-FA mixed-width committee (this work)** | **95.27%** (warp-TTA, single draw); **95.16% ±0.07%** (10-draw plain committee); best single 93.95% EMA+TTA8 | **RSFA + HPI + CSMR, 700→1024→1024→20 and 700→512→512→20, 5-member ensemble** | **SIMULATION (2026-11-13/14)** |
+| **ES-FA DA-SNN, clean protocol (reference)** | pool means over 6-7 seeds each: f_r1 95.55 ±0.54, f_full 95.56 ±0.25 (secondary full-train protocol), f_r3 94.80 ±0.72, f_r2 94.31 ±0.36 (validation-chosen pool), SSA 92.75 ±0.31; validation-selected committees 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | delays + LIF 140→512→512→20 (690k params) and others, see `EVIDENCE.md` | MEASURED (2026-12-02; validation = speakers 6, 7; test read once per model) |
+| ES-FA mixed-width committee (test-selected, not a result) | 95.27% (members and subsets chosen on test accuracy) | RSFA + HPI + CSMR, 1024x2 and 512x2, 5-member ensemble | TEST-SELECTED (2026-11-13/14) |
 | **ES-FA v12 (this work)** | 92.73% ±0.14% (mixed-width committee of 7 of 10; 92.98% with TTA4; best single 90.86%) | bounded ALIF 700→160/192→160/192→20 | CLOUD (10 seeds, 2026-09-19) |
 | **ES-FA v5 (this work)** | 80.80% ±0.66% (max 81.27%) | rec-LIF 700→512→20, dual-timescale readout | CLOUD (2 seeds, 2026-09-17) |
 | **ES-FA RPLIF (this work)** | **77.87% ±1.10%** | **RPLIF 700→256→128→20** | **SIMULATION (3 seeds, 2026-09-12)** |
 | **ES-FA PLIF (this work)** | **74.26% ±0.53%** | **PLIF 700→256→128→20** | **SIMULATION (3 seeds, 2026-09-12)** |
 | snntorch Leaky (our baseline) | 70.02% ±2.10% | Leaky 700→256→128→20 | SIMULATION (3 seeds, 2026-09-12) |
 
-**ES-FA mixed-width committee (RSFA + HPI + CSMR backbone, EMA deployment,
-quality-gated output averaging, temporal-warp TTA) reaches 95.27% on a
-single warp-TTA evaluation draw and 95.16% ±0.07pp over ten plain-committee
-draws, using a selected five-member ensemble (three 1024-wide and two
-512-wide members). The conservative no-selection claim over the full
-eleven-member pool is 94.91% ±0.08pp. Best single member is 93.90% EMA /
-93.95% EMA+TTA8 (seed 271, 400 epochs, 1024x2). The selected subset was
-chosen on observed test accuracy and is an ensemble, so single-model parity
-with the 95-96% published frontier is not claimed. int16 deployment costs
-at most 0.5 pp per member.**
+**Reference SHD numbers (clean protocol, 2026-12-02):** validation is
+training speakers 6 and 7, every choice is made on validation and each final
+model reads test once. No single pool was designated as the headline before
+the test reads, so the pool means are reported side by side: 95.55 ±0.54
+(LIF 512x2), 94.80 ±0.72 (adLIF 256x2), 94.31 ±0.36 (validation-chosen
+recipe), 92.75 ±0.31 (spiking self-attention), and 95.56 ±0.25 for the
+secondary full-train protocol. Validation-selected committees reach 95.85 /
+96.02 / 95.76 (3 / 5 / 7 members). These results are a re-tuned baseline
+built from published methods (learnable delays, EventProp-style augmentation,
+committees); the novelty statement is in `EVIDENCE.md`.
+**The earlier 95.27% mixed-width committee is test-selected (members and
+subsets were chosen on observed test accuracy) and is not a result.**
 **Earlier ES-FA v12 (bounded ALIF) reached 92.73% ±0.14pp with a
 seven-member committee; best single seed 90.86%; mean hidden event rate
 0.105.**
@@ -197,7 +200,7 @@ seven-member committee; best single seed 90.86%; mean hidden event rate
 **ES-FA RPLIF beats snntorch Leaky baseline by +7.85pp** on identical architecture.
 **ES-FA PLIF beats snntorch Leaky by +4.24pp** from learnable decay (PLIF).
 **ES-FA RPLIF beats PLIF by +3.61pp** from recurrent connections.
-Gap to published SRNN: closed and exceeded (95.27% committee vs 92.45% ±0.46% single model; ensemble caveat stated above). The RPLIF-era gap was -14.58pp.
+Comparison with published clean results: the clean-protocol pool means (94.3-95.6) are above the published clean SHD state of the art (93.5-93.8, SE-adLIF and EventProp with speaker cross-validation). The RPLIF-era gap was -14.58pp.
 
 #### 5.1.2 Recent published results (compiled 2026-09-16)
 
@@ -222,9 +225,10 @@ FP32 for hundreds of epochs, several with learned synaptic delays or
 state-space parametrizations. They are not measured under ES-FA's protocol
 (INT8-aligned weights, 10 ms bins, 50-epoch training, sparsity
 regularization). A 98.43% figure in circulation is a multimodal
-N-MNIST + SHD task, not SHD alone. ES-FA's committee result (95.27%) sits
-inside this published band while carrying the hardware constraints; the
-protocol differences, gap decomposition, and measurement plan are in
+N-MNIST + SHD task, not SHD alone. Several of these figures (for example 95.07%
+and 96.26%) selected on the test set; under a clean protocol the published
+band is 93.5-93.8%. ES-FA's clean-protocol pool means (94.3-95.6%) are
+listed in 5.1.1; the protocol differences and measurement plan are in
 `EVIDENCE.md`.
 
 #### 5.1.3 Hardware Efficiency (Energy-Delay Product)

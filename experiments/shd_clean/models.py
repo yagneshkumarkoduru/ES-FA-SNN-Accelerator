@@ -84,6 +84,13 @@ def wrap16(x: torch.Tensor) -> torch.Tensor:
     return _ste(x, torch.remainder(x + 32768.0, 65536.0) - 32768.0)
 
 
+def wrap_bits(x: torch.Tensor, bits: int) -> torch.Tensor:
+    """Two's-complement wrap-around at `bits` bits (16 = the PE datapath).
+    Exactness in float32 needs |A * v| < 2^24, so bits <= 18 with int8 A."""
+    half = float(2 ** (bits - 1))
+    return _ste(x, torch.remainder(x + half, 2.0 * half) - half)
+
+
 class SpikeFn(torch.autograd.Function):
     """Heaviside forward; scaled fast-sigmoid surrogate backward.
 
@@ -128,6 +135,7 @@ class NetConfig:
     sum_start: int = 0
     dropout: float = 0.0
     readout_loss: str = "sum"      # 'sum' or 'softmax_sum' (training loss only, see ShdNet.forward)
+    state_bits: int = 16           # width of the wrapped integer state and currents (PE: 16)
     kv_range: Tuple[float, float] = (1.0, 7.0)
     kw_range: Tuple[float, float] = (1.0, 9.0)
 
@@ -304,7 +312,7 @@ class SpikingLayer(nn.Module):
         if int_mode:
             # conv/matmul kernels may use Winograd/FFT paths: the exact sum is
             # an integer, so rounding removes any sub-0.5 float error.
-            cur = wrap16(round_ste(cur))
+            cur = wrap_bits(round_ste(cur), cfg.state_bits)
         bsz, t_len, h = cur.shape
         c = self.coeffs(int_mode)
         inv_kv = 2.0 ** (-c["kv"])
@@ -320,7 +328,7 @@ class SpikingLayer(nn.Module):
             i_t = cur[:, t]
             if rec_w is not None:
                 r = z @ rec_w
-                i_t = wrap16(i_t + round_ste(r)) if int_mode else i_t + r
+                i_t = wrap_bits(i_t + round_ste(r), cfg.state_bits) if int_mode else i_t + r
             if int_mode:
                 leak = floor_ste(v * inv_kv)
             else:
@@ -329,7 +337,7 @@ class SpikingLayer(nn.Module):
             if cfg.neuron == "adapt":
                 v_new = v_new - w
             if int_mode:
-                v_new = wrap16(v_new)
+                v_new = wrap_bits(v_new, cfg.state_bits)
             z = spike((v_new - THR) / THR)
             if cfg.reset == "hard":
                 v = v_new * (1.0 - z.detach())
@@ -338,7 +346,7 @@ class SpikingLayer(nn.Module):
             if cfg.neuron == "adapt":
                 if int_mode:
                     w = w - floor_ste(w * inv_kw) + floor_ste(a * v * (2.0 ** -A_SHIFT)) + b * z
-                    w = wrap16(w)
+                    w = wrap_bits(w, cfg.state_bits)
                 else:
                     w = w - w * inv_kw + a * v * (2.0 ** -A_SHIFT) + b * z
             outs.append(z)

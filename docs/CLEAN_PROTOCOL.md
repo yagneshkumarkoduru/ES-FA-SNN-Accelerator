@@ -71,3 +71,23 @@ any test read of batch 2:
   the two held-out speakers.
 * Final runs: seeds 1-5, seed s holds out fold s - 1 (same training-set size as
   in the cross-validation), test evaluated once per seed.
+
+## 5. Batch 3 rules (fixed 2026-12-02, before any batch-3 test read)
+
+* Screen 4 trains six configurations on the same 5 speaker folds and screening
+  seeds (300 + fold) as screen 3, all with QAT, the softmax-sum readout loss and
+  strong augmentation: 2x96, 1x150, 1x128 + rate penalty, 2x96 + rate penalty,
+  1x150 + rate penalty, and 1x128 with an 18-bit state (`--state-bits 18`,
+  wrap-around at 18 instead of 16 bits). The candidate set for the final is
+  these six plus screen 3's F5 (1x128, same folds and seeds); the choice and E*
+  follow section 4 (`cv_select.py`, highest CV score).
+* Two finals are run for the chosen configuration and both are reported:
+  - **Final A (held-out fold):** seeds 1-5, seed s holds out fold s - 1, EMA
+    weights at E* (as in section 4).
+  - **Final B (all speakers):** seeds 1-5, trained on all 10 training speakers
+    (`--split all`), same schedule (the cosine learning-rate schedule is set by
+    the same total epoch count), EMA weights at epoch E*, training stops at E*.
+    There is no validation set and nothing is chosen per run; E* and the
+    configuration come only from the cross-validation. This is closer to how
+    published SHD results train (full training file).
+  Neither final is chosen over the other after seeing test; both are reported.

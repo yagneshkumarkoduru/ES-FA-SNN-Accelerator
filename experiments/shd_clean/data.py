@@ -147,10 +147,15 @@ def make_split(train: ShdArrays, test: ShdArrays, mode: str, val_fraction: float
     mode = 'fold'   : speaker-fold cross-validation; fold `val_fold` of
                       `n_folds` (see speaker_folds) is held out.
     mode = 'random' : stratified random sample hold-out (for comparison only).
+    mode = 'all'    : no validation; every training speaker is used for
+                      training (only with a checkpoint rule fixed beforehand).
     """
     spk_tr = train.speaker.numpy()
     spk_te = test.speaker.numpy()
-    if mode == "fold":
+    if mode == "all":
+        val_spk = []
+        is_val = np.zeros(len(spk_tr), dtype=bool)
+    elif mode == "fold":
         val_spk = speaker_folds(spk_tr, n_folds)[val_fold]
         is_val = np.isin(spk_tr, val_spk)
     elif mode == "speaker":

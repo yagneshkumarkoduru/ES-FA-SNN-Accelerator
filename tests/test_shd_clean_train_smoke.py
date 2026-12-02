@@ -74,3 +74,24 @@ def test_train_fold_fixed_epoch_softmax_readout(tmp_path: Path) -> None:
     assert d["selected"]["epoch"] == 3 and d["selected"]["weights"] == "ema"
     assert d["test"]["evaluated_once"] is False
     assert d["int_exact_val"]["agreement_with_torch_int_mode_first256"] == 1.0
+
+
+def test_train_all_speakers_fixed_epoch(tmp_path: Path) -> None:
+    import train
+
+    _fake_shd(tmp_path / "shd_train.h5", 80, [0, 1, 2, 3, 6, 7, 8, 9, 10, 11], 5)
+    _fake_shd(tmp_path / "shd_test.h5", 30, [4, 5, 0], 6)
+    with pytest.raises(SystemExit):
+        train.main(["--data-dir", str(tmp_path), "--split", "all", "--device", "cpu"])
+    rc = train.main(["--data-dir", str(tmp_path), "--hidden", "10", "--no-delays", "--epochs", "6",
+                     "--batch-size", "20", "--t-max-ms", "300", "--split", "all", "--qat", "--qat-start", "0.5",
+                     "--ema", "0.9", "--warmup", "1", "--readout-loss", "softmax_sum", "--state-bits", "18",
+                     "--select-epoch", "4", "--device", "cpu", "--tag", "all", "--out", str(tmp_path / "out")])
+    assert rc == 0
+    d = json.loads((tmp_path / "out" / "all" / "seed_1.json").read_text())
+    assert d["split"]["n_val"] == 0 and d["split"]["n_train"] == 80
+    assert d["selected"]["epoch"] == 4 and d["selected"]["weights"] == "ema"
+    assert len(d["history"]) == 4  # stops at the fixed epoch
+    assert d["test"]["evaluated_once"] is True
+    assert d["test"]["acc"] == d["test"]["int_exact_acc"]
+    assert d["model_config"]["state_bits"] == 18

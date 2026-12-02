@@ -44,7 +44,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--dt-ms", type=float, default=10.0)
     p.add_argument("--t-max-ms", type=float, default=1000.0)
     p.add_argument("--pool", type=int, default=5)
-    p.add_argument("--split", default="speaker", choices=["speaker", "fold", "random"])
+    p.add_argument("--split", default="speaker", choices=["speaker", "fold", "random", "all"],
+                   help="'all': train on every training speaker, no validation (needs --select-epoch)")
     p.add_argument("--val-fold", type=int, default=0, help="--split fold: which speaker fold is validation")
     p.add_argument("--n-folds", type=int, default=5)
     p.add_argument("--val-fraction", type=float, default=0.15)
@@ -58,6 +59,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--no-hsi", dest="hsi", action="store_false")
     p.add_argument("--reset", default="hard", choices=["hard", "soft"])
     p.add_argument("--w-bits", type=int, default=8)
+    p.add_argument("--state-bits", type=int, default=16, choices=range(12, 19),
+                   help="wrap width of the integer state and currents (PE: 16; <= 18 keeps float32 exact)")
     p.add_argument("--readout-shift", type=float, default=4.0)
     p.add_argument("--sum-start", type=int, default=0)
     p.add_argument("--dropout", type=float, default=0.0)
@@ -113,6 +116,7 @@ def build_cfg(args: argparse.Namespace, n_in: int) -> NetConfig:
         recurrent=args.recurrent, delays=args.delays, max_delay=args.max_delay, hsi=args.hsi,
         reset=args.reset, w_bits=args.w_bits, readout_shift=args.readout_shift,
         sum_start=args.sum_start, dropout=args.dropout, readout_loss=args.readout_loss,
+        state_bits=args.state_bits,
     )
 
 
@@ -154,6 +158,8 @@ def train_step(model: ShdNet, opt: torch.optim.Optimizer, xb: torch.Tensor, yb: 
 
 @torch.no_grad()
 def evaluate(model: ShdNet, x: torch.Tensor, y: torch.Tensor, bs: int = 512) -> Dict[str, object]:
+    if len(y) == 0:  # --split all: no validation set
+        return {"acc": float("nan"), "loss": float("nan"), "rate": float("nan"), "preds": torch.zeros(0, dtype=torch.long)}
     model.eval()
     correct = 0
     loss = 0.0
@@ -175,6 +181,8 @@ def evaluate(model: ShdNet, x: torch.Tensor, y: torch.Tensor, bs: int = 512) -> 
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = parse_args(argv)
+    if args.split == "all" and args.select_epoch <= 0:
+        raise SystemExit("--split all has no validation set: a fixed --select-epoch is required")
     raw_argv = sys.argv if argv is None else [__file__, *argv]
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -360,6 +368,8 @@ def main(argv: Optional[List[str]] = None) -> int:
               f"best {best['acc']*100:5.2f}@{best['epoch']} | {dt:.1f}s", flush=True)
         if (ep + 1) % 10 == 0:
             write_json(out_json, record)
+        if args.select_epoch > 0 and ep + 1 >= args.select_epoch:
+            break  # fixed checkpoint rule: nothing after E* is used
 
     # ------------------------------------------------------------------ final
     assert best["state"] is not None, "no eligible epoch"
@@ -383,9 +393,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     # integer-exact path on validation: must agree with the torch int-mode forward
     xv_np = x_va.cpu().numpy()
     yv_np = y_va.cpu().numpy()
-    int_val = intsim.accuracy(export, xv_np, yv_np)
+    int_val = intsim.accuracy(export, xv_np, yv_np) if len(yv_np) else {"acc": None, "note": "no validation set"}
     record["int_exact_val"] = {k: v for k, v in int_val.items()}
-    if deploy_int:
+    if deploy_int and len(yv_np):
         sc, _ = intsim.run(export, xv_np[:256])
         agree = float((torch.from_numpy(sc.argmax(1)) == final_val["preds"][:256]).float().mean())
         record["int_exact_val"]["agreement_with_torch_int_mode_first256"] = agree

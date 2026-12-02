@@ -22,10 +22,10 @@ from models import NetConfig, ShdNet  # noqa: E402
 import intsim  # noqa: E402
 
 
-def _rand_model(neuron: str, reset: str, hidden, delays: bool, rec: bool, seed: int) -> ShdNet:
+def _rand_model(neuron: str, reset: str, hidden, delays: bool, rec: bool, seed: int, bits: int = 16) -> ShdNet:
     torch.manual_seed(seed)
     cfg = NetConfig(n_in=24, hidden=list(hidden), neuron=neuron, recurrent=rec, delays=delays,
-                    max_delay=6, reset=reset, sum_start=2)
+                    max_delay=6, reset=reset, sum_start=2, state_bits=bits)
     m = ShdNet(cfg)
     with torch.no_grad():
         for l in m.layers:
@@ -43,14 +43,16 @@ def _rand_model(neuron: str, reset: str, hidden, delays: bool, rec: bool, seed: 
     return m
 
 
-@pytest.mark.parametrize("neuron,reset,hidden,delays,rec", [
-    ("rtl", "hard", (16,), False, True),
-    ("shift", "soft", (16,), True, False),
-    ("adapt", "hard", (16,), True, True),
-    ("adapt", "hard", (12, 10), True, True),
+@pytest.mark.parametrize("neuron,reset,hidden,delays,rec,bits", [
+    ("rtl", "hard", (16,), False, True, 16),
+    ("shift", "soft", (16,), True, False, 16),
+    ("adapt", "hard", (16,), True, True, 16),
+    ("adapt", "hard", (16,), True, True, 18),
+    ("adapt", "hard", (16,), True, True, 12),
+    ("adapt", "hard", (12, 10), True, True, 16),
 ])
-def test_int_mode_matches_numpy(neuron, reset, hidden, delays, rec):
-    m = _rand_model(neuron, reset, hidden, delays, rec, seed=3)
+def test_int_mode_matches_numpy(neuron, reset, hidden, delays, rec, bits):
+    m = _rand_model(neuron, reset, hidden, delays, rec, seed=3, bits=bits)
     g = torch.Generator().manual_seed(5)
     x = torch.randint(0, 4, (9, 30, 24), generator=g).float() * (torch.rand(9, 30, 24, generator=g) < 0.3)
     with torch.no_grad():

@@ -35,6 +35,11 @@ def wrap16(x: np.ndarray) -> np.ndarray:
     return ((x + 32768) & 0xFFFF) - 32768
 
 
+def wrap_bits(x: np.ndarray, bits: int) -> np.ndarray:
+    half = 1 << (bits - 1)
+    return ((x + half) & ((1 << bits) - 1)) - half
+
+
 def export_model(model, meta: Dict[str, object]) -> Dict[str, object]:
     """Extract integer parameters from a ShdNet (any mode) into a plain dict."""
     import torch
@@ -64,6 +69,7 @@ def export_model(model, meta: Dict[str, object]) -> Dict[str, object]:
             "neuron": cfg.neuron,
             "w_bits": cfg.w_bits,
             "sum_start": cfg.sum_start,
+            "state_bits": cfg.state_bits,
             "layers": layers,
             "readout": {"w": model.out_w.integer().cpu().tolist(), "ko": ko},
             "meta": meta,
@@ -98,12 +104,14 @@ def run(d: Dict[str, object], x: np.ndarray, return_spikes: bool = False):
     h = x.astype(np.int64)
     rasters = []
     stats = {"overflow_events": 0}
+    sb = int(d.get("state_bits", 16))  # type: ignore[arg-type]
+    lim = 1 << (sb - 1)
     for L in d["layers"]:  # type: ignore[index]
         w = np.asarray(L["w_ff"], dtype=np.int64)
         delay = np.asarray(L["delay"], dtype=np.int64) if L["delay"] is not None else None
         ff = _ff_current(h, w, delay)
-        stats["overflow_events"] += int(np.count_nonzero((ff < -32768) | (ff > 32767)))
-        ff = wrap16(ff)
+        stats["overflow_events"] += int(np.count_nonzero((ff < -lim) | (ff > lim - 1)))
+        ff = wrap_bits(ff, sb)
         wrec = np.asarray(L["w_rec"], dtype=np.float64).T if L["w_rec"] is not None else None
         kv = np.asarray(L["kv"], dtype=np.int64)[None, :]
         adapt = d["neuron"] == "adapt"
@@ -119,17 +127,17 @@ def run(d: Dict[str, object], x: np.ndarray, return_spikes: bool = False):
         for t in range(t_len):
             i_t = ff[:, t]
             if wrec is not None:
-                i_t = wrap16(i_t + np.rint(z.astype(np.float64) @ wrec).astype(np.int64))
+                i_t = wrap_bits(i_t + np.rint(z.astype(np.float64) @ wrec).astype(np.int64), sb)
             raw = v - (v >> kv) + i_t - (wa if adapt else 0)
-            stats["overflow_events"] += int(np.count_nonzero((raw < -32768) | (raw > 32767)))
-            v_new = wrap16(raw)
+            stats["overflow_events"] += int(np.count_nonzero((raw < -lim) | (raw > lim - 1)))
+            v_new = wrap_bits(raw, sb)
             z = (v_new >= d["thr"]).astype(np.int64)
             if d["reset"] == "hard":
                 v = np.where(z == 1, 0, v_new)
             else:
                 v = v_new - d["thr"] * z
             if adapt:
-                wa = wrap16(wa - (wa >> kw) + ((a * v) >> d["a_shift"]) + bb * z)
+                wa = wrap_bits(wa - (wa >> kw) + ((a * v) >> d["a_shift"]) + bb * z, sb)
             out[:, t] = z
         rasters.append(out)
         h = out.astype(np.int64)

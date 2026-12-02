@@ -822,3 +822,27 @@ Findings:
 - [ ] Real board power + latency (hardware_validation/fpga_board/README.md)
 - [ ] One reconciled throughput measurement (the previous peak figures remain
       withdrawn until a single verified run replaces them)
+
+## Small clean-protocol SHD model (<= 50k parameters), 2026-12-02: pilot
+
+Class: MEASURED (cloud runs on real SHD data; throughput and short screening
+runs only, --no-test, the test file was never evaluated). Code: commit
+3a27dca (train.py EMA option, entry `cloud/entry_small_pilot.sh`).
+Artifacts: `results/shd_clean_small/pilot/<run-id>/`.
+
+| Arch (pool 5, 140 inputs) | Params | T4 s/epoch | L4 s/epoch |
+|---|---:|---:|---:|
+| 1 x 128 rec, no delays | 37,396 | 2.3 | 1.1 |
+| 1 x 112 rec + per-synapse delays | 46,612 | 9.2 | 1.3 |
+| 2 x 96 rec, no delays | 43,796 | 3.9 | 2.0 |
+| 2 x 72 rec + delays | 42,932 | 12.9 | 2.2 |
+| 4 concurrent 2 x 96 jobs (each) | 43,796 | 13.3 | 6.0 |
+
+Cost per epoch: T4 spot (0.2031/h) is cheaper for no-delay models, L4 is
+about 2x cheaper for delay models (T4 conv1d is slow); concurrency gives only
+1.2-1.3x. Spend: runs 20261202-050933 and -051115 died in bootstrap (DLAMI
+activate under set -u, fixed in cloud-runner b7957d7, terminated by hand),
+-051402 (g4dn spot) and -051428 (g6 on-demand 0.8048/h, AWS pricing API;
+spot capacity unavailable): about USD 0.11 total, estimated from launch and
+end times. Screen 1 (run 20261202-052222, g6 on-demand, 2 h hard stop, max
+about USD 1.6) launched; results pending.

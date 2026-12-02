@@ -854,3 +854,43 @@ no hard stop and wrote no logs. Terminated by hand within about 2 minutes
 (about USD 0.03 on-demand); cloud-runner 960513d now rejects fractional hours.
 Rerun 20261202-052759 (g6.xlarge on-demand, spot refused, 3 h hard stop, max
 about USD 2.4) launched; results pending.
+
+### Screens 1 and 2 (validation only, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; selected-checkpoint accuracy on
+the speaker-disjoint validation split, speakers 6 and 7, 1,217 samples).
+Screening seeds 101 and 102, 300 epochs, EMA 0.995, float deployment.
+Artifacts: `results/shd_clean_small/screen1/`, `results/shd_clean_small/screen2/`
+(per-seed JSONs, `aggregate.json` per tag, `aggregate.txt`).
+
+| Tag | Params | Val acc (mean +/- std, 2 seeds) |
+|---|---:|---|
+| s1 1x128 rec, weak aug | 37,396 | 83.94 +/- 0.18 |
+| s1 1x112 rec + delays, weak aug | 46,612 | 79.25 +/- 0.52 |
+| s1 2x96 rec, weak aug | 43,796 | 84.63 +/- 0.70 |
+| s1 2x72 rec + delays, weak aug | 42,932 | 78.31 +/- 1.16 |
+| s1 1x150 rec, weak aug | 47,120 | 84.93 +/- 0.76 |
+| s2 1x128, dropout 0.2 | 37,396 | 84.59 +/- 0.64 |
+| **s2 1x128, strong aug** | 37,396 | **86.28 +/- 1.05** (chosen) |
+| s2 1x128, strong aug + dropout 0.2 | 37,396 | 86.03 +/- 1.28 |
+| s2 1x128, strong aug + dropout + label smoothing | 37,396 | 82.83 +/- 0.70 |
+| s2 1x112 + delays, dropout 0.2 | 46,612 | 79.62 +/- 0.35 |
+| s2 1x112 + delays, strong aug | 46,612 | 82.42 +/- 1.05 |
+| s2 1x112 + delays, strong aug + dropout 0.2 | 46,612 | 83.48 +/- 0.58 |
+| s2 1x112 + delays, strong aug + dropout + label smoothing | 46,612 | 82.86 +/- 1.80 |
+
+Weak aug: channel shift 2, time stretch 0.1, channel drop 0.05. Strong aug:
+channel shift 4, time stretch 0.2, channel drop 0.1, time-bin drop 0.05.
+Findings (validation only): every model reaches 97-100% train accuracy, so
+the limit is the gap to unseen speakers; strong augmentation is the largest
+gain (+2.3 points on 1x128); per-synapse delays lose 3-6 points at this size
+(they double the feed-forward parameter count and overfit); label smoothing
+hurts. The integer-exact reading of the float-trained models is 1-8 points
+below the float reading, so integer deployment needs QAT (not yet screened).
+Strong augmentation was not crossed with the 2x96 or 1x150 architectures.
+
+Spend (g6.xlarge on-demand 0.8048/h, AWS pricing API; spot capacity refused
+on every attempt): screen 1 run 20261202-052222, 05:22:32-06:24 UTC, about
+USD 0.84; screen 2 run 20261202-052759, 05:28:10-06:53 UTC, about USD 1.15;
+failed launch 20261202-052641 about USD 0.03. Both instances confirmed
+terminated. Running total including the pilot: about USD 2.13.

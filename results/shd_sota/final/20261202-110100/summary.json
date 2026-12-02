@@ -1,0 +1,115 @@
+{
+ "batch": "cloud/jobs/final_kd_split.tsv",
+ "commit": "4c24722ce335c663a443874adc37e1bd34d9a5e9",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "f_kd/seed_21": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 29.48,
+   "epochs_done": 150,
+   "selected": {
+    "ema_best": {
+     "epoch": 148,
+     "val_acc": 0.8562
+    },
+    "epoch": 88,
+    "raw_best": {
+     "epoch": 88,
+     "val_acc": 0.8644
+    },
+    "rule": "best validation accuracy over epochs >= 75, raw or EMA",
+    "val_acc": 0.8644,
+    "val_nll": 2.0641,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8685,
+    "eval_hard": false,
+    "nll": 2.0656,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9563,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.007,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_kd/seed_22": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 29.425,
+   "epochs_done": 150,
+   "selected": {
+    "ema_best": {
+     "epoch": 145,
+     "val_acc": 0.8455
+    },
+    "epoch": 90,
+    "raw_best": {
+     "epoch": 90,
+     "val_acc": 0.8554
+    },
+    "rule": "best validation accuracy over epochs >= 75, raw or EMA",
+    "val_acc": 0.8554,
+    "val_nll": 2.0586,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8554,
+    "eval_hard": false,
+    "nll": 2.0609,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.958,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.9922,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_kd/seed_23": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 29.46,
+   "epochs_done": 150,
+   "selected": {
+    "ema_best": {
+     "epoch": 150,
+     "val_acc": 0.8431
+    },
+    "epoch": 123,
+    "raw_best": {
+     "epoch": 123,
+     "val_acc": 0.8513
+    },
+    "rule": "best validation accuracy over epochs >= 75, raw or EMA",
+    "val_acc": 0.8513,
+    "val_nll": 2.0824,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8505,
+    "eval_hard": false,
+    "nll": 2.0847,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9545,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.0106,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  }
+ }
+}

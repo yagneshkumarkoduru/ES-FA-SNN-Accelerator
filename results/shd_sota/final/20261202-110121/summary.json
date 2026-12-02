@@ -1,0 +1,70 @@
+{
+ "batch": "cloud/jobs/final_kd_full.tsv",
+ "commit": "4c24722ce335c663a443874adc37e1bd34d9a5e9",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "f_kdfull/seed_41": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.28,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9607,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.8638,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  },
+  "f_kdfull/seed_42": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.28,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9576,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.8652,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  },
+  "f_kdfull/seed_43": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.33,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9563,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.866,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  }
+ }
+}

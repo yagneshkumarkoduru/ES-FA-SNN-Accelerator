@@ -852,7 +852,8 @@ checkpoints stay in S3.
 | f_r3 | adLIF 256x2, mixup 0.5, 300 ep | 216,064 | warpshift5 | val epoch/weights | 11-16 | 94.70, 95.27, 94.70, 95.32, 95.36, 93.46 | 94.80 +/- 0.72 | 95.36 | 85.24 | 073630, 073655 |
 | f_ssa | spiking self-attention (SG-FA backbone), 120 ep | 155,028 | none | final epoch, raw (fixed beforehand) | 11-16 | 92.89, 92.31, 92.76, 92.71, 93.24, 92.62 | 92.75 +/- 0.31 | 93.24 | 84.41 | 080717 |
 | f_full | f_r1 recipe on the whole train file | 690,176 | warpshift5 | final epoch, EMA (fixed beforehand) | 31-37 | 95.23, 95.80, 95.58, 95.94, 95.54, 95.49, 95.32 | 95.56 +/- 0.25 | 95.94 | none | 074658, 075300 |
-| f_kd, f_kdfull | distilled students (3 + 3 seeds) | 690,176 | warpshift5 | | 21-23, 41-43 | RUNNING (S3 runs 20261202-110100, -110121) | | | | |
+| f_kd | f_r1 recipe + distillation (KL weight 0.5) from the validation-greedy 3-committee (f_r2/seed_15, f_ssa/seed_16, f_r1/seed_12) with validation-fitted temperatures | 690,176 | warpshift5 | val epoch/weights | 21-23 | 95.63, 95.80, 95.45 | 95.63 +/- 0.18 | 95.80 | 85.81 | 110100 |
+| f_kdfull | f_full recipe + distillation from f_full seeds 31-33 (temperature 0.1758, the f_r1 validation mean) | 690,176 | warpshift5 | final epoch, EMA (fixed beforehand) | 41-43 | 96.07, 95.76, 95.63 | 95.82 +/- 0.23 | 96.07 | none | 110121 |
 
 Which pool is the headline: no single headline pool was written down before
 the test reads. What was fixed beforehand (`docs/SOTA_PUSH.md`, commit
@@ -902,11 +903,19 @@ mean over every N-subset):
 | 5 | 95.89 | 95.88 +/- 0.10 (21 subsets) |
 | 7 | 95.89 | 95.89 (1 subset) |
 
+Distillation (published method, Hinton et al. 2015; re-tuned, not a contribution):
+students recover most of their teacher committee in one model. Split
+students: 95.63 +/- 0.18 vs teacher committee 95.85 and undistilled f_r1
+95.55 +/- 0.54 (validation mean 85.81 vs 84.90). Full-train students:
+95.82 +/- 0.23 vs teacher committee 95.94 and undistilled f_full 95.56 +/-
+0.25. KD weight and temperature were fixed in commit 7be1fad before any final test read; the teacher calibration temperatures were added after the pool test reads but are fitted on validation only; f_kd
+(split) is the validation-protocol single-model number.
+
 ### Gap to targets (MEASURED vs target 96.5 and vs published clean SOTA 93.79 +/- 0.76, SE-adLIF)
 
 | Model | Validation-selected (primary) | Gap to 96.5 / to 93.79 | Other pools, side by side |
 |---|---|---|---|
-| Single (seed mean) | f_r2 94.31 +/- 0.36 | -2.19 / +0.52 | f_r1 95.55, f_full 95.56, f_r3 94.80, f_ssa 92.75 |
+| Single (seed mean) | f_r2 94.31 +/- 0.36 (pool chosen by validation); f_kd 95.63 +/- 0.18 (distilled, recipe fixed before its test read) | -2.19 / +0.52; -0.87 / +1.84 | f_r1 95.55, f_full 95.56, f_kdfull 95.82, f_r3 94.80, f_ssa 92.75 |
 | 3-member committee | 95.85 | -0.65 / +2.06 | full-train first 3: 95.94 |
 | 5-member committee | 96.02 | -0.48 / +2.23 | full-train first 5: 95.89 |
 | 7-member committee | 95.76 | -0.74 / +1.97 | full-train all 7: 95.89 |

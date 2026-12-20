@@ -1,3 +1,5 @@
+> **Superseded (2026-12-21).** This 2026-09 manuscript draft is kept as history only. Its SHD figures predate the speaker-disjoint protocol and its SRNN reference (92.45%) is wrong (the paper reports 90.4%). The current preprint is `paper/main.tex` (`paper/PAPER.md`).
+
 # ES-FA: A Parameterizable Event-Driven Spiking Neural Network Accelerator with On-Chip STDP Learning and Banked Synaptic Memory for Edge Physical Intelligence
 
 **Author:** Koduru Yagnesh Kumar  

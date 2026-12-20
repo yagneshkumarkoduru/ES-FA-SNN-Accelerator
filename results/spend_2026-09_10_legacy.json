@@ -1,0 +1,350 @@
+{
+ "class": "MODEL (upper-bound estimate; no ledger existed for these runs)",
+ "runs": [
+  {
+   "run_id": "20260917-054542",
+   "device": "cpu",
+   "hours": 8.67,
+   "usd": 11.79
+  },
+  {
+   "run_id": "20260917-144342",
+   "device": "cpu",
+   "hours": 2.02,
+   "usd": 2.75
+  },
+  {
+   "run_id": "20260917-165146",
+   "device": "cpu",
+   "hours": 0.85,
+   "usd": 1.16
+  },
+  {
+   "run_id": "20260917-175004",
+   "device": "cpu",
+   "hours": 0.35,
+   "usd": 0.48
+  },
+  {
+   "run_id": "20260917-182205",
+   "device": "cpu",
+   "hours": 2.36,
+   "usd": 3.21
+  },
+  {
+   "run_id": "20260917-205308",
+   "device": "cpu",
+   "hours": 1.31,
+   "usd": 1.78
+  },
+  {
+   "run_id": "20260917-212045",
+   "device": "cpu",
+   "hours": 4.78,
+   "usd": 6.5
+  },
+  {
+   "run_id": "20260918-031418",
+   "device": "cpu",
+   "hours": 5.28,
+   "usd": 7.18
+  },
+  {
+   "run_id": "20260918-135329",
+   "device": "cpu",
+   "hours": 7.27,
+   "usd": 9.88
+  },
+  {
+   "run_id": "20260919-040352",
+   "device": "cpu",
+   "hours": 5.59,
+   "usd": 7.6
+  },
+  {
+   "run_id": "20260920-222241",
+   "device": "cpu",
+   "hours": 6.98,
+   "usd": 9.49
+  },
+  {
+   "run_id": "20260921-031928",
+   "device": "cpu",
+   "hours": 8.88,
+   "usd": 12.08
+  },
+  {
+   "run_id": "20260922-172621",
+   "device": "cpu",
+   "hours": 8.88,
+   "usd": 12.08
+  },
+  {
+   "run_id": "20260922-172704",
+   "device": "cpu",
+   "hours": 8.88,
+   "usd": 12.08
+  },
+  {
+   "run_id": "20260923-085538",
+   "device": "cpu",
+   "hours": 0.03,
+   "usd": 0.04
+  },
+  {
+   "run_id": "20260923-160305",
+   "device": "cpu",
+   "hours": 12.61,
+   "usd": 17.16
+  },
+  {
+   "run_id": "20260924-045618",
+   "device": "cpu",
+   "hours": 9.73,
+   "usd": 13.23
+  },
+  {
+   "run_id": "20260924-144335",
+   "device": "cpu",
+   "hours": 4.04,
+   "usd": 5.49
+  },
+  {
+   "run_id": "20260924-185307",
+   "device": "cuda",
+   "hours": 17.97,
+   "usd": 18.08
+  },
+  {
+   "run_id": "20260925-054004",
+   "device": "cuda",
+   "hours": 23.96,
+   "usd": 24.1
+  },
+  {
+   "run_id": "20260927-085156",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20260927-160854",
+   "device": "cuda",
+   "hours": 2.92,
+   "usd": 2.94
+  },
+  {
+   "run_id": "20260927-201945",
+   "device": "cuda",
+   "hours": 0.05,
+   "usd": 0.05
+  },
+  {
+   "run_id": "20260927-203821",
+   "device": "cuda",
+   "hours": 20.62,
+   "usd": 20.74
+  },
+  {
+   "run_id": "20260928-172449",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20260928-203557",
+   "device": "cuda",
+   "hours": 8.57,
+   "usd": 8.62
+  },
+  {
+   "run_id": "20260929-051754",
+   "device": "cuda",
+   "hours": 17.8,
+   "usd": 17.9
+  },
+  {
+   "run_id": "20260929-052312",
+   "device": "cuda",
+   "hours": 18.06,
+   "usd": 18.17
+  },
+  {
+   "run_id": "20260930-051857",
+   "device": "cuda",
+   "hours": 22.34,
+   "usd": 22.48
+  },
+  {
+   "run_id": "20260930-051933",
+   "device": "cuda",
+   "hours": 20.95,
+   "usd": 21.07
+  },
+  {
+   "run_id": "20261001-181945",
+   "device": "cuda",
+   "hours": 30.81,
+   "usd": 30.99
+  },
+  {
+   "run_id": "20261001-182007",
+   "device": "cuda",
+   "hours": 30.41,
+   "usd": 30.59
+  },
+  {
+   "run_id": "20261002-082412",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20261002-082522",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20261002-082615",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20261002-082709",
+   "device": "cuda",
+   "hours": 0.06,
+   "usd": 0.06
+  },
+  {
+   "run_id": "20261002-084558",
+   "device": "cpu",
+   "hours": 48.05,
+   "usd": 65.35
+  },
+  {
+   "run_id": "20261002-084701",
+   "device": "cpu",
+   "hours": 44.09,
+   "usd": 59.96
+  },
+  {
+   "run_id": "20261002-084746",
+   "device": "cpu",
+   "hours": 41.38,
+   "usd": 56.28
+  },
+  {
+   "run_id": "20261002-084838",
+   "device": "cpu",
+   "hours": 48.81,
+   "usd": 66.38
+  },
+  {
+   "run_id": "20261004-205827",
+   "device": "cuda",
+   "hours": 31.16,
+   "usd": 31.34
+  },
+  {
+   "run_id": "20261004-205850",
+   "device": "cpu",
+   "hours": 35.91,
+   "usd": 48.84
+  },
+  {
+   "run_id": "20261008-155944",
+   "device": "cuda",
+   "hours": 24.32,
+   "usd": 24.46
+  },
+  {
+   "run_id": "20261008-160131",
+   "device": "cuda",
+   "hours": 13.18,
+   "usd": 13.26
+  },
+  {
+   "run_id": "20261008-160333",
+   "device": "cpu",
+   "hours": 47.42,
+   "usd": 64.49
+  },
+  {
+   "run_id": "20261008-160420",
+   "device": "cpu",
+   "hours": 31.73,
+   "usd": 43.15
+  },
+  {
+   "run_id": "20261008-160558",
+   "device": "cpu",
+   "hours": 0.37,
+   "usd": 0.51
+  },
+  {
+   "run_id": "20261008-160721",
+   "device": "cpu",
+   "hours": 27.85,
+   "usd": 37.88
+  },
+  {
+   "run_id": "20261008-160822",
+   "device": "cpu",
+   "hours": 48.88,
+   "usd": 66.48
+  },
+  {
+   "run_id": "20261008-163201",
+   "device": "cpu",
+   "hours": 37.61,
+   "usd": 51.15
+  },
+  {
+   "run_id": "20261011-030237",
+   "device": "cuda",
+   "hours": 17.76,
+   "usd": 17.87
+  },
+  {
+   "run_id": "20261011-030339",
+   "device": "cuda",
+   "hours": 17.86,
+   "usd": 17.96
+  },
+  {
+   "run_id": "20261011-030511",
+   "device": "cuda",
+   "hours": 17.47,
+   "usd": 17.58
+  },
+  {
+   "run_id": "20261011-030537",
+   "device": "cuda",
+   "hours": 17.2,
+   "usd": 17.3
+  },
+  {
+   "run_id": "20261011-030750",
+   "device": "cuda",
+   "hours": 17.48,
+   "usd": 17.58
+  },
+  {
+   "run_id": "20261011-030759",
+   "device": "cuda",
+   "hours": 17.39,
+   "usd": 17.49
+  },
+  {
+   "run_id": "20261011-030809",
+   "device": "cuda",
+   "hours": 17.64,
+   "usd": 17.74
+  }
+ ],
+ "usd_cpu": 694.45,
+ "usd_cuda": 408.69,
+ "usd_total": 1103.13
+}

@@ -1,0 +1,748 @@
+ES-FA SHD v5 cloud run 20261011-030759 starting 2026-10-10T21:38:45Z
+Shutdown scheduled for Mon 2026-10-12 13:38:45 UTC, use 'shutdown -c' to cancel.
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 https://apt.corretto.aws stable InRelease [10.7 kB]
+Get:5 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy InRelease [3823 B]
+Get:6 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  InRelease [1477 B]
+Get:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease [1578 B]
+Get:8 https://download.docker.com/linux/ubuntu jammy InRelease [48.5 kB]
+Get:9 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [3908 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [576 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [6740 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1294 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1286 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [325 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.1 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.6 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [70.2 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [30.8 kB]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:27 https://apt.corretto.aws stable/main amd64 Packages [29.6 kB]
+Get:28 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy/main all Packages [3783 B]
+Get:29 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy/main amd64 Packages [33.8 kB]
+Get:30 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  Packages [28.0 kB]
+Get:31 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  Packages [3072 kB]
+Get:32 https://download.docker.com/linux/ubuntu jammy/stable amd64 Packages [89.4 kB]
+Get:33 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3642 kB]
+Get:34 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [509 kB]
+Get:35 http://security.ubuntu.com/ubuntu jammy-security/main amd64 c-n-f Metadata [14.7 kB]
+Get:36 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6505 kB]
+Get:37 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1250 kB]
+Get:38 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 c-n-f Metadata [600 B]
+Get:39 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1053 kB]
+Get:40 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [237 kB]
+Get:41 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 c-n-f Metadata [23.2 kB]
+Get:42 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [79.6 kB]
+Get:43 http://security.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [13.7 kB]
+Get:44 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 c-n-f Metadata [544 B]
+Fetched 31.4 MB in 4s (8219 kB/s)
+Reading package lists...
+W: Target Packages (Packages) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Translations (en) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Packages (Packages) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Translations (en) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-pip is already the newest version (22.0.2+dfsg-1ubuntu0.7).
+The following NEW packages will be installed:
+  zip
+The following packages will be upgraded:
+  ca-certificates curl gzip libcurl4
+4 upgraded, 1 newly installed, 0 to remove and 186 not upgraded.
+Need to get 899 kB of archives.
+After this operation, 493 kB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gzip amd64 1.10-4ubuntu4.2 [96.1 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates all 20260601~22.04.1 [141 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 curl amd64 7.81.0-1ubuntu1.29 [194 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl4 amd64 7.81.0-1ubuntu1.29 [292 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 zip amd64 3.0-12build2 [176 kB]
+Preconfiguring packages ...
+Fetched 899 kB in 0s (29.6 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 96480 files and directories currently installed.)
+Preparing to unpack .../gzip_1.10-4ubuntu4.2_amd64.deb ...
+Unpacking gzip (1.10-4ubuntu4.2) over (1.10-4ubuntu4.1) ...
+Setting up gzip (1.10-4ubuntu4.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 96480 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_20260601~22.04.1_all.deb ...
+Unpacking ca-certificates (20260601~22.04.1) over (20240203~22.04.1) ...
+Preparing to unpack .../curl_7.81.0-1ubuntu1.29_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.29) over (7.81.0-1ubuntu1.23) ...
+Preparing to unpack .../libcurl4_7.81.0-1ubuntu1.29_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.29) over (7.81.0-1ubuntu1.23) ...
+Selecting previously unselected package zip.
+Preparing to unpack .../zip_3.0-12build2_amd64.deb ...
+Unpacking zip (3.0-12build2) ...
+Setting up ca-certificates (20260601~22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+14 added, 39 removed; done.
+Setting up zip (3.0-12build2) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.29) ...
+Setting up curl (7.81.0-1ubuntu1.29) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for install-info (6.8-4build1) ...
+Processing triggers for ca-certificates (20260601~22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+download: s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_bundle.tgz to ./bundle.tgz
+Code bundle extracted OK
+Downloading SHD dataset from S3
+download: s3://esfa-shd-runs-969739653654/data/shd_train.h5 to data/SHD/shd_train.h5
+download: s3://esfa-shd-runs-969739653654/data/shd_test.h5 to data/SHD/shd_test.h5
+SHD dataset ready: train=257M, test=76M
+GPU present (NVIDIA A10G)
+Installing CUDA torch...
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+imports OK: torch 2.5.1+cu121
+ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[777] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda
+  train batches=122 val batches=7 test batches=36
+seed 777:
+  seed 777 epoch   1/400 | train 15.5% | val 33.25% | test 41.61% | best 33.25% (val) | FR 0.0025 | lr 1.00e-03 | 156.5s
+  seed 777 epoch   2/400 | train 55.6% | val 66.01% | test 64.58% | best 66.01% (val) | FR 0.0027 | lr 2.00e-03 | 154.3s
+  seed 777 epoch   3/400 | train 74.8% | val 79.71% | test 75.57% | best 79.71% (val) | FR 0.0026 | lr 3.00e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch   4/400 | train 80.0% | val 78.24% | test 69.39% | best 79.71% (val) | FR 0.0021 | lr 4.00e-03 | 154.2s
+  seed 777 epoch   5/400 | train 81.7% | val 77.26% | test 72.22% | best 79.71% (val) | FR 0.0024 | lr 5.00e-03 | 154.1s
+  seed 777 epoch   6/400 | train 85.4% | val 88.26% | test 73.23% | best 88.26% (val) | FR 0.0023 | lr 6.00e-03 | 154.7s
+  seed 777 epoch   7/400 | train 88.5% | val 86.06% | test 73.50% | best 88.26% (val) | FR 0.0027 | lr 7.00e-03 | 154.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch   8/400 | train 89.2% | val 84.35% | test 78.09% | best 88.26% (val) | FR 0.0028 | lr 8.00e-03 | 154.9s
+  seed 777 epoch   9/400 | train 90.3% | val 87.78% | test 81.63% | best 88.26% (val) | FR 0.0027 | lr 9.00e-03 | 154.5s
+  seed 777 epoch  10/400 | train 91.6% | val 87.78% | test 82.42% | best 88.26% (val) | FR 0.0032 | lr 1.00e-02 | 154.3s
+  seed 777 epoch  11/400 | train 93.4% | val 89.98% | test 81.58% | best 89.98% (val) | FR 0.0032 | lr 1.00e-02 | 154.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  12/400 | train 93.7% | val 88.51% | test 79.86% | best 89.98% (val) | FR 0.0034 | lr 1.00e-02 | 155.2s
+  seed 777 epoch  13/400 | train 94.2% | val 92.42% | test 86.70% | best 92.42% (val) | FR 0.0035 | lr 1.00e-02 | 156.2s
+  seed 777 epoch  14/400 | train 94.8% | val 91.20% | test 86.57% | best 92.42% (val) | FR 0.0035 | lr 1.00e-02 | 159.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  15/400 | train 95.8% | val 92.42% | test 86.40% | best 92.42% (val) | FR 0.0041 | lr 1.00e-02 | 164.9s
+  seed 777 epoch  16/400 | train 96.0% | val 93.15% | test 84.05% | best 93.15% (val) | FR 0.0043 | lr 1.00e-02 | 164.8s
+  seed 777 epoch  17/400 | train 97.1% | val 93.40% | test 88.25% | best 93.40% (val) | FR 0.0045 | lr 9.99e-03 | 165.0s
+  seed 777 epoch  18/400 | train 96.5% | val 92.18% | test 86.26% | best 93.40% (val) | FR 0.0042 | lr 9.99e-03 | 160.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  19/400 | train 97.1% | val 90.22% | test 85.56% | best 93.40% (val) | FR 0.0047 | lr 9.99e-03 | 156.2s
+  seed 777 epoch  20/400 | train 97.6% | val 96.58% | test 86.62% | best 96.58% (val) | FR 0.0049 | lr 9.99e-03 | 154.8s
+  seed 777 epoch  21/400 | train 97.4% | val 91.93% | test 86.17% | best 96.58% (val) | FR 0.0045 | lr 9.98e-03 | 155.1s
+  seed 777 epoch  22/400 | train 97.6% | val 95.35% | test 87.06% | best 96.58% (val) | FR 0.0049 | lr 9.98e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  23/400 | train 97.9% | val 94.38% | test 88.78% | best 96.58% (val) | FR 0.0052 | lr 9.98e-03 | 155.1s
+  seed 777 epoch  24/400 | train 97.5% | val 94.62% | test 88.56% | best 96.58% (val) | FR 0.0048 | lr 9.97e-03 | 154.9s
+  seed 777 epoch  25/400 | train 98.3% | val 92.91% | test 85.03% | best 96.58% (val) | FR 0.0051 | lr 9.97e-03 | 155.7s
+  seed 777 epoch  26/400 | train 98.2% | val 95.11% | test 84.01% | best 96.58% (val) | FR 0.0053 | lr 9.96e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  27/400 | train 98.6% | val 97.31% | test 90.37% | best 97.31% (val) | FR 0.0054 | lr 9.96e-03 | 154.8s
+  seed 777 epoch  28/400 | train 98.9% | val 95.84% | test 87.15% | best 97.31% (val) | FR 0.0057 | lr 9.95e-03 | 154.9s
+  seed 777 epoch  29/400 | train 98.6% | val 94.62% | test 89.00% | best 97.31% (val) | FR 0.0057 | lr 9.95e-03 | 154.7s
+  seed 777 epoch  30/400 | train 98.4% | val 95.11% | test 83.92% | best 97.31% (val) | FR 0.0064 | lr 9.94e-03 | 155.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  31/400 | train 98.2% | val 93.89% | test 88.21% | best 97.31% (val) | FR 0.0061 | lr 9.93e-03 | 156.5s
+  seed 777 epoch  32/400 | train 98.5% | val 94.87% | test 83.79% | best 97.31% (val) | FR 0.0061 | lr 9.93e-03 | 156.6s
+  seed 777 epoch  33/400 | train 98.7% | val 96.09% | test 88.34% | best 97.31% (val) | FR 0.0062 | lr 9.92e-03 | 156.3s
+  seed 777 epoch  34/400 | train 99.3% | val 96.82% | test 86.70% | best 97.31% (val) | FR 0.0062 | lr 9.91e-03 | 156.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  35/400 | train 99.3% | val 97.07% | test 87.37% | best 97.31% (val) | FR 0.0065 | lr 9.91e-03 | 156.3s
+  seed 777 epoch  36/400 | train 98.8% | val 96.58% | test 90.02% | best 97.31% (val) | FR 0.0066 | lr 9.90e-03 | 156.0s
+  seed 777 epoch  37/400 | train 99.2% | val 97.07% | test 90.50% | best 97.31% (val) | FR 0.0064 | lr 9.89e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  38/400 | train 99.2% | val 96.09% | test 85.69% | best 97.31% (val) | FR 0.0067 | lr 9.88e-03 | 156.3s
+  seed 777 epoch  39/400 | train 99.1% | val 96.82% | test 85.64% | best 97.31% (val) | FR 0.0064 | lr 9.87e-03 | 154.9s
+  seed 777 epoch  40/400 | train 98.6% | val 97.07% | test 87.68% | best 97.31% (val) | FR 0.0071 | lr 9.86e-03 | 154.9s
+  seed 777 epoch  41/400 | train 98.7% | val 95.84% | test 84.98% | best 97.31% (val) | FR 0.0069 | lr 9.85e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  42/400 | train 99.0% | val 93.89% | test 86.26% | best 97.31% (val) | FR 0.0070 | lr 9.84e-03 | 155.8s
+  seed 777 epoch  43/400 | train 99.1% | val 96.33% | test 84.19% | best 97.31% (val) | FR 0.0068 | lr 9.83e-03 | 156.2s
+  seed 777 epoch  44/400 | train 99.3% | val 95.60% | test 86.31% | best 97.31% (val) | FR 0.0068 | lr 9.82e-03 | 156.1s
+  seed 777 epoch  45/400 | train 99.2% | val 96.58% | test 85.38% | best 97.31% (val) | FR 0.0071 | lr 9.81e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  46/400 | train 99.5% | val 96.82% | test 88.16% | best 97.31% (val) | FR 0.0072 | lr 9.80e-03 | 155.8s
+  seed 777 epoch  47/400 | train 98.8% | val 97.80% | test 88.47% | best 97.80% (val) | FR 0.0070 | lr 9.79e-03 | 154.7s
+  seed 777 epoch  48/400 | train 98.8% | val 95.84% | test 85.64% | best 97.80% (val) | FR 0.0076 | lr 9.78e-03 | 155.3s
+  seed 777 epoch  49/400 | train 99.0% | val 96.58% | test 86.79% | best 97.80% (val) | FR 0.0077 | lr 9.77e-03 | 155.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  50/400 | train 99.0% | val 96.82% | test 85.51% | best 97.80% (val) | FR 0.0084 | lr 9.75e-03 | 154.8s
+  seed 777 epoch  51/400 | train 99.2% | val 96.82% | test 88.16% | best 97.80% (val) | FR 0.0084 | lr 9.74e-03 | 155.0s
+  seed 777 epoch  52/400 | train 99.4% | val 97.07% | test 87.81% | best 97.80% (val) | FR 0.0087 | lr 9.73e-03 | 154.7s
+  seed 777 epoch  53/400 | train 99.5% | val 97.80% | test 87.10% | best 97.80% (val) | FR 0.0085 | lr 9.72e-03 | 155.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  54/400 | train 99.4% | val 95.35% | test 88.25% | best 97.80% (val) | FR 0.0088 | lr 9.70e-03 | 154.5s
+  seed 777 epoch  55/400 | train 99.3% | val 96.09% | test 88.87% | best 97.80% (val) | FR 0.0086 | lr 9.69e-03 | 155.2s
+  seed 777 epoch  56/400 | train 99.3% | val 96.58% | test 88.91% | best 97.80% (val) | FR 0.0087 | lr 9.67e-03 | 154.8s
+  seed 777 epoch  57/400 | train 99.3% | val 93.64% | test 86.35% | best 97.80% (val) | FR 0.0085 | lr 9.66e-03 | 154.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  58/400 | train 99.2% | val 98.53% | test 87.32% | best 98.53% (val) | FR 0.0086 | lr 9.64e-03 | 155.0s
+  seed 777 epoch  59/400 | train 99.2% | val 95.35% | test 86.09% | best 98.53% (val) | FR 0.0080 | lr 9.63e-03 | 155.6s
+  seed 777 epoch  60/400 | train 99.1% | val 97.56% | test 90.06% | best 98.53% (val) | FR 0.0079 | lr 9.61e-03 | 154.7s
+  seed 777 epoch  61/400 | train 99.6% | val 98.53% | test 91.43% | best 98.53% (val) | FR 0.0077 | lr 9.60e-03 | 154.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  62/400 | train 99.3% | val 95.11% | test 85.91% | best 98.53% (val) | FR 0.0082 | lr 9.58e-03 | 155.4s
+  seed 777 epoch  63/400 | train 99.4% | val 96.09% | test 85.56% | best 98.53% (val) | FR 0.0078 | lr 9.57e-03 | 155.1s
+  seed 777 epoch  64/400 | train 99.4% | val 96.09% | test 82.64% | best 98.53% (val) | FR 0.0082 | lr 9.55e-03 | 154.3s
+  seed 777 epoch  65/400 | train 99.2% | val 96.82% | test 86.79% | best 98.53% (val) | FR 0.0084 | lr 9.53e-03 | 155.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  66/400 | train 99.5% | val 95.84% | test 90.06% | best 98.53% (val) | FR 0.0086 | lr 9.52e-03 | 155.9s
+  seed 777 epoch  67/400 | train 99.6% | val 98.29% | test 89.58% | best 98.53% (val) | FR 0.0085 | lr 9.50e-03 | 155.8s
+  seed 777 epoch  68/400 | train 99.2% | val 95.84% | test 88.25% | best 98.53% (val) | FR 0.0097 | lr 9.48e-03 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  69/400 | train 99.1% | val 94.87% | test 89.36% | best 98.53% (val) | FR 0.0100 | lr 9.46e-03 | 156.4s
+  seed 777 epoch  70/400 | train 99.4% | val 96.09% | test 89.80% | best 98.53% (val) | FR 0.0095 | lr 9.44e-03 | 154.7s
+  seed 777 epoch  71/400 | train 99.2% | val 95.60% | test 90.99% | best 98.53% (val) | FR 0.0098 | lr 9.42e-03 | 155.0s
+  seed 777 epoch  72/400 | train 99.2% | val 97.56% | test 90.11% | best 98.53% (val) | FR 0.0096 | lr 9.41e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  73/400 | train 99.7% | val 98.78% | test 90.02% | best 98.78% (val) | FR 0.0102 | lr 9.39e-03 | 156.1s
+  seed 777 epoch  74/400 | train 99.6% | val 97.80% | test 90.90% | best 98.78% (val) | FR 0.0101 | lr 9.37e-03 | 155.9s
+  seed 777 epoch  75/400 | train 99.4% | val 97.07% | test 89.89% | best 98.78% (val) | FR 0.0099 | lr 9.35e-03 | 156.3s
+  seed 777 epoch  76/400 | train 99.7% | val 98.53% | test 88.12% | best 98.78% (val) | FR 0.0096 | lr 9.33e-03 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  77/400 | train 99.6% | val 97.80% | test 89.89% | best 98.78% (val) | FR 0.0097 | lr 9.31e-03 | 156.3s
+  seed 777 epoch  78/400 | train 99.6% | val 97.56% | test 88.38% | best 98.78% (val) | FR 0.0100 | lr 9.29e-03 | 155.9s
+  seed 777 epoch  79/400 | train 99.3% | val 95.11% | test 86.22% | best 98.78% (val) | FR 0.0102 | lr 9.27e-03 | 156.0s
+  seed 777 epoch  80/400 | train 99.4% | val 97.56% | test 91.83% | best 98.78% (val) | FR 0.0100 | lr 9.24e-03 | 156.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  81/400 | train 99.5% | val 97.56% | test 92.14% | best 98.78% (val) | FR 0.0099 | lr 9.22e-03 | 156.3s
+  seed 777 epoch  82/400 | train 99.6% | val 97.56% | test 91.65% | best 98.78% (val) | FR 0.0103 | lr 9.20e-03 | 156.0s
+  seed 777 epoch  83/400 | train 99.5% | val 98.04% | test 90.50% | best 98.78% (val) | FR 0.0099 | lr 9.18e-03 | 155.9s
+  seed 777 epoch  84/400 | train 99.6% | val 97.56% | test 91.12% | best 98.78% (val) | FR 0.0098 | lr 9.16e-03 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  85/400 | train 99.2% | val 98.53% | test 88.07% | best 98.78% (val) | FR 0.0098 | lr 9.13e-03 | 155.2s
+  seed 777 epoch  86/400 | train 99.6% | val 97.56% | test 87.85% | best 98.78% (val) | FR 0.0102 | lr 9.11e-03 | 154.7s
+  seed 777 epoch  87/400 | train 99.6% | val 97.56% | test 89.66% | best 98.78% (val) | FR 0.0099 | lr 9.09e-03 | 155.0s
+  seed 777 epoch  88/400 | train 99.7% | val 96.82% | test 91.12% | best 98.78% (val) | FR 0.0105 | lr 9.06e-03 | 154.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  89/400 | train 99.6% | val 96.82% | test 87.15% | best 98.78% (val) | FR 0.0099 | lr 9.04e-03 | 154.9s
+  seed 777 epoch  90/400 | train 99.8% | val 98.29% | test 90.37% | best 98.78% (val) | FR 0.0099 | lr 9.02e-03 | 155.2s
+  seed 777 epoch  91/400 | train 99.6% | val 97.80% | test 91.34% | best 98.78% (val) | FR 0.0102 | lr 8.99e-03 | 155.0s
+  seed 777 epoch  92/400 | train 99.7% | val 95.84% | test 88.43% | best 98.78% (val) | FR 0.0106 | lr 8.97e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  93/400 | train 99.7% | val 98.53% | test 90.37% | best 98.78% (val) | FR 0.0106 | lr 8.94e-03 | 156.3s
+  seed 777 epoch  94/400 | train 99.4% | val 97.80% | test 90.11% | best 98.78% (val) | FR 0.0106 | lr 8.92e-03 | 155.7s
+  seed 777 epoch  95/400 | train 99.5% | val 96.58% | test 90.19% | best 98.78% (val) | FR 0.0103 | lr 8.89e-03 | 156.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch  96/400 | train 99.7% | val 96.09% | test 89.27% | best 98.78% (val) | FR 0.0104 | lr 8.87e-03 | 156.0s
+  seed 777 epoch  97/400 | train 99.8% | val 97.31% | test 87.46% | best 98.78% (val) | FR 0.0103 | lr 8.84e-03 | 155.9s
+  seed 777 epoch  98/400 | train 99.7% | val 98.29% | test 90.02% | best 98.78% (val) | FR 0.0104 | lr 8.82e-03 | 155.7s
+  seed 777 epoch  99/400 | train 99.7% | val 97.56% | test 88.52% | best 98.78% (val) | FR 0.0107 | lr 8.79e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 100/400 | train 99.4% | val 96.58% | test 88.16% | best 98.78% (val) | FR 0.0099 | lr 8.76e-03 | 156.0s
+  seed 777 epoch 101/400 | train 99.5% | val 96.58% | test 88.43% | best 98.78% (val) | FR 0.0098 | lr 8.74e-03 | 155.8s
+  seed 777 epoch 102/400 | train 99.7% | val 97.80% | test 90.90% | best 98.78% (val) | FR 0.0100 | lr 8.71e-03 | 156.1s
+  seed 777 epoch 103/400 | train 99.6% | val 98.04% | test 92.14% | best 98.78% (val) | FR 0.0100 | lr 8.68e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 104/400 | train 99.6% | val 98.04% | test 88.30% | best 98.78% (val) | FR 0.0104 | lr 8.66e-03 | 156.0s
+  seed 777 epoch 105/400 | train 99.5% | val 97.31% | test 87.37% | best 98.78% (val) | FR 0.0106 | lr 8.63e-03 | 156.1s
+  seed 777 epoch 106/400 | train 99.7% | val 98.78% | test 90.99% | best 98.78% (val) | FR 0.0107 | lr 8.60e-03 | 155.9s
+  seed 777 epoch 107/400 | train 99.7% | val 96.09% | test 90.55% | best 98.78% (val) | FR 0.0109 | lr 8.57e-03 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 108/400 | train 99.7% | val 97.31% | test 92.54% | best 98.78% (val) | FR 0.0104 | lr 8.54e-03 | 155.5s
+  seed 777 epoch 109/400 | train 99.6% | val 99.02% | test 91.83% | best 99.02% (val) | FR 0.0100 | lr 8.52e-03 | 155.8s
+  seed 777 epoch 110/400 | train 99.6% | val 96.82% | test 91.87% | best 99.02% (val) | FR 0.0103 | lr 8.49e-03 | 156.6s
+  seed 777 epoch 111/400 | train 99.6% | val 97.07% | test 88.69% | best 99.02% (val) | FR 0.0104 | lr 8.46e-03 | 155.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 112/400 | train 99.7% | val 98.29% | test 92.45% | best 99.02% (val) | FR 0.0103 | lr 8.43e-03 | 155.7s
+  seed 777 epoch 113/400 | train 99.5% | val 97.31% | test 88.12% | best 99.02% (val) | FR 0.0106 | lr 8.40e-03 | 154.4s
+  seed 777 epoch 114/400 | train 99.6% | val 97.56% | test 90.59% | best 99.02% (val) | FR 0.0104 | lr 8.37e-03 | 155.0s
+  seed 777 epoch 115/400 | train 99.7% | val 97.56% | test 91.03% | best 99.02% (val) | FR 0.0112 | lr 8.34e-03 | 154.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 116/400 | train 99.8% | val 98.53% | test 91.52% | best 99.02% (val) | FR 0.0107 | lr 8.31e-03 | 155.5s
+  seed 777 epoch 117/400 | train 100.0% | val 98.53% | test 90.90% | best 99.02% (val) | FR 0.0106 | lr 8.28e-03 | 155.8s
+  seed 777 epoch 118/400 | train 99.9% | val 98.04% | test 91.52% | best 99.02% (val) | FR 0.0107 | lr 8.25e-03 | 155.2s
+  seed 777 epoch 119/400 | train 99.7% | val 96.09% | test 89.22% | best 99.02% (val) | FR 0.0108 | lr 8.22e-03 | 154.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 120/400 | train 99.6% | val 96.58% | test 89.53% | best 99.02% (val) | FR 0.0109 | lr 8.19e-03 | 156.1s
+  seed 777 epoch 121/400 | train 99.7% | val 96.33% | test 89.75% | best 99.02% (val) | FR 0.0108 | lr 8.16e-03 | 156.2s
+  seed 777 epoch 122/400 | train 99.7% | val 98.53% | test 91.65% | best 99.02% (val) | FR 0.0109 | lr 8.12e-03 | 156.2s
+  seed 777 epoch 123/400 | train 99.6% | val 97.56% | test 91.92% | best 99.02% (val) | FR 0.0112 | lr 8.09e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 124/400 | train 99.8% | val 98.78% | test 91.65% | best 99.02% (val) | FR 0.0112 | lr 8.06e-03 | 155.7s
+  seed 777 epoch 125/400 | train 99.6% | val 98.04% | test 93.33% | best 99.02% (val) | FR 0.0112 | lr 8.03e-03 | 154.9s
+  seed 777 epoch 126/400 | train 99.9% | val 98.04% | test 91.25% | best 99.02% (val) | FR 0.0110 | lr 8.00e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 127/400 | train 99.9% | val 96.82% | test 91.83% | best 99.02% (val) | FR 0.0110 | lr 7.96e-03 | 154.7s
+  seed 777 epoch 128/400 | train 99.7% | val 97.80% | test 90.55% | best 99.02% (val) | FR 0.0112 | lr 7.93e-03 | 156.5s
+  seed 777 epoch 129/400 | train 99.4% | val 96.58% | test 90.11% | best 99.02% (val) | FR 0.0114 | lr 7.90e-03 | 156.7s
+  seed 777 epoch 130/400 | train 99.8% | val 97.56% | test 90.99% | best 99.02% (val) | FR 0.0112 | lr 7.87e-03 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 131/400 | train 99.7% | val 98.04% | test 88.65% | best 99.02% (val) | FR 0.0110 | lr 7.83e-03 | 156.2s
+  seed 777 epoch 132/400 | train 99.9% | val 98.29% | test 89.40% | best 99.02% (val) | FR 0.0114 | lr 7.80e-03 | 154.5s
+  seed 777 epoch 133/400 | train 99.7% | val 98.04% | test 88.74% | best 99.02% (val) | FR 0.0115 | lr 7.77e-03 | 155.6s
+  seed 777 epoch 134/400 | train 99.7% | val 97.31% | test 90.28% | best 99.02% (val) | FR 0.0108 | lr 7.73e-03 | 155.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 135/400 | train 99.9% | val 97.80% | test 91.48% | best 99.02% (val) | FR 0.0111 | lr 7.70e-03 | 156.2s
+  seed 777 epoch 136/400 | train 99.8% | val 98.29% | test 90.33% | best 99.02% (val) | FR 0.0110 | lr 7.66e-03 | 155.1s
+  seed 777 epoch 137/400 | train 99.9% | val 97.31% | test 88.47% | best 99.02% (val) | FR 0.0112 | lr 7.63e-03 | 154.3s
+  seed 777 epoch 138/400 | train 99.8% | val 98.53% | test 89.36% | best 99.02% (val) | FR 0.0111 | lr 7.60e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 139/400 | train 99.5% | val 97.31% | test 90.59% | best 99.02% (val) | FR 0.0109 | lr 7.56e-03 | 154.7s
+  seed 777 epoch 140/400 | train 99.7% | val 99.02% | test 92.23% | best 99.02% (val) | FR 0.0111 | lr 7.53e-03 | 154.8s
+  seed 777 epoch 141/400 | train 99.8% | val 98.53% | test 92.18% | best 99.02% (val) | FR 0.0112 | lr 7.49e-03 | 155.0s
+  seed 777 epoch 142/400 | train 99.6% | val 98.04% | test 89.05% | best 99.02% (val) | FR 0.0108 | lr 7.46e-03 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 143/400 | train 99.8% | val 98.04% | test 90.15% | best 99.02% (val) | FR 0.0109 | lr 7.42e-03 | 156.3s
+  seed 777 epoch 144/400 | train 100.0% | val 98.29% | test 91.83% | best 99.02% (val) | FR 0.0108 | lr 7.39e-03 | 155.7s
+  seed 777 epoch 145/400 | train 100.0% | val 97.07% | test 90.77% | best 99.02% (val) | FR 0.0107 | lr 7.35e-03 | 156.1s
+  seed 777 epoch 146/400 | train 100.0% | val 98.29% | test 91.74% | best 99.02% (val) | FR 0.0111 | lr 7.31e-03 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 147/400 | train 99.9% | val 98.29% | test 92.62% | best 99.02% (val) | FR 0.0113 | lr 7.28e-03 | 156.2s
+  seed 777 epoch 148/400 | train 99.9% | val 98.29% | test 91.83% | best 99.02% (val) | FR 0.0114 | lr 7.24e-03 | 156.3s
+  seed 777 epoch 149/400 | train 99.7% | val 96.58% | test 88.47% | best 99.02% (val) | FR 0.0118 | lr 7.21e-03 | 156.5s
+  seed 777 epoch 150/400 | train 99.4% | val 96.33% | test 89.36% | best 99.02% (val) | FR 0.0111 | lr 7.17e-03 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 151/400 | train 99.8% | val 97.80% | test 91.65% | best 99.02% (val) | FR 0.0111 | lr 7.13e-03 | 156.3s
+  seed 777 epoch 152/400 | train 99.8% | val 98.78% | test 91.30% | best 99.02% (val) | FR 0.0114 | lr 7.10e-03 | 156.0s
+  seed 777 epoch 153/400 | train 99.7% | val 97.56% | test 90.42% | best 99.02% (val) | FR 0.0119 | lr 7.06e-03 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 154/400 | train 99.7% | val 97.56% | test 91.17% | best 99.02% (val) | FR 0.0120 | lr 7.02e-03 | 156.0s
+  seed 777 epoch 155/400 | train 99.7% | val 98.53% | test 91.30% | best 99.02% (val) | FR 0.0119 | lr 6.99e-03 | 155.9s
+  seed 777 epoch 156/400 | train 100.0% | val 98.29% | test 90.19% | best 99.02% (val) | FR 0.0120 | lr 6.95e-03 | 156.3s
+  seed 777 epoch 157/400 | train 99.7% | val 95.60% | test 87.99% | best 99.02% (val) | FR 0.0114 | lr 6.91e-03 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 158/400 | train 99.8% | val 97.07% | test 91.48% | best 99.02% (val) | FR 0.0116 | lr 6.87e-03 | 155.3s
+  seed 777 epoch 159/400 | train 99.8% | val 96.33% | test 91.03% | best 99.02% (val) | FR 0.0121 | lr 6.84e-03 | 154.7s
+  seed 777 epoch 160/400 | train 99.7% | val 98.04% | test 89.13% | best 99.02% (val) | FR 0.0117 | lr 6.80e-03 | 154.6s
+  seed 777 epoch 161/400 | train 99.8% | val 96.82% | test 91.48% | best 99.02% (val) | FR 0.0122 | lr 6.76e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 162/400 | train 99.9% | val 97.56% | test 90.50% | best 99.02% (val) | FR 0.0121 | lr 6.72e-03 | 155.5s
+  seed 777 epoch 163/400 | train 99.9% | val 98.29% | test 90.90% | best 99.02% (val) | FR 0.0126 | lr 6.69e-03 | 156.1s
+  seed 777 epoch 164/400 | train 99.9% | val 98.78% | test 90.99% | best 99.02% (val) | FR 0.0128 | lr 6.65e-03 | 155.5s
+  seed 777 epoch 165/400 | train 100.0% | val 98.78% | test 92.45% | best 99.02% (val) | FR 0.0131 | lr 6.61e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 166/400 | train 100.0% | val 97.31% | test 90.24% | best 99.02% (val) | FR 0.0130 | lr 6.57e-03 | 156.2s
+  seed 777 epoch 167/400 | train 99.9% | val 98.04% | test 91.21% | best 99.02% (val) | FR 0.0133 | lr 6.53e-03 | 156.1s
+  seed 777 epoch 168/400 | train 100.0% | val 98.29% | test 91.70% | best 99.02% (val) | FR 0.0135 | lr 6.49e-03 | 156.0s
+  seed 777 epoch 169/400 | train 99.9% | val 98.29% | test 91.12% | best 99.02% (val) | FR 0.0129 | lr 6.46e-03 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 170/400 | train 99.7% | val 97.56% | test 92.14% | best 99.02% (val) | FR 0.0127 | lr 6.42e-03 | 156.3s
+  seed 777 epoch 171/400 | train 99.9% | val 98.53% | test 90.68% | best 99.02% (val) | FR 0.0128 | lr 6.38e-03 | 155.9s
+  seed 777 epoch 172/400 | train 99.9% | val 98.53% | test 91.08% | best 99.02% (val) | FR 0.0127 | lr 6.34e-03 | 156.3s
+  seed 777 epoch 173/400 | train 99.7% | val 97.31% | test 89.66% | best 99.02% (val) | FR 0.0127 | lr 6.30e-03 | 156.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 174/400 | train 99.9% | val 97.31% | test 92.23% | best 99.02% (val) | FR 0.0124 | lr 6.26e-03 | 155.6s
+  seed 777 epoch 175/400 | train 99.8% | val 98.53% | test 91.25% | best 99.02% (val) | FR 0.0130 | lr 6.22e-03 | 156.0s
+  seed 777 epoch 176/400 | train 100.0% | val 98.04% | test 91.48% | best 99.02% (val) | FR 0.0129 | lr 6.18e-03 | 155.7s
+  seed 777 epoch 177/400 | train 99.8% | val 97.56% | test 90.37% | best 99.02% (val) | FR 0.0129 | lr 6.14e-03 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 178/400 | train 100.0% | val 97.07% | test 91.96% | best 99.02% (val) | FR 0.0131 | lr 6.11e-03 | 155.4s
+  seed 777 epoch 179/400 | train 100.0% | val 97.31% | test 92.54% | best 99.02% (val) | FR 0.0130 | lr 6.07e-03 | 155.0s
+  seed 777 epoch 180/400 | train 100.0% | val 97.80% | test 92.27% | best 99.02% (val) | FR 0.0131 | lr 6.03e-03 | 154.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+  seed 777 epoch 181/400 | train 100.0% | val 98.53% | test 91.74% | best 99.02% (val) | FR 0.0128 | lr 5.99e-03 | 156.4s
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 182/400 | train 99.9% | val 98.29% | test 91.87% | best 99.02% (val) | FR 0.0129 | lr 5.95e-03 | 156.2s
+  seed 777 epoch 183/400 | train 99.9% | val 97.31% | test 91.96% | best 99.02% (val) | FR 0.0126 | lr 5.91e-03 | 156.2s
+  seed 777 epoch 184/400 | train 100.0% | val 97.80% | test 92.27% | best 99.02% (val) | FR 0.0124 | lr 5.87e-03 | 155.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 185/400 | train 100.0% | val 98.29% | test 92.31% | best 99.02% (val) | FR 0.0125 | lr 5.83e-03 | 154.7s
+  seed 777 epoch 186/400 | train 100.0% | val 97.80% | test 91.43% | best 99.02% (val) | FR 0.0125 | lr 5.79e-03 | 154.9s
+  seed 777 epoch 187/400 | train 99.9% | val 97.31% | test 89.18% | best 99.02% (val) | FR 0.0125 | lr 5.75e-03 | 154.5s
+  seed 777 epoch 188/400 | train 99.6% | val 99.27% | test 90.81% | best 99.27% (val) | FR 0.0126 | lr 5.71e-03 | 155.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 189/400 | train 99.5% | val 98.04% | test 89.18% | best 99.27% (val) | FR 0.0124 | lr 5.67e-03 | 155.6s
+  seed 777 epoch 190/400 | train 100.0% | val 98.53% | test 91.70% | best 99.27% (val) | FR 0.0125 | lr 5.63e-03 | 154.8s
+  seed 777 epoch 191/400 | train 99.9% | val 97.07% | test 89.97% | best 99.27% (val) | FR 0.0127 | lr 5.59e-03 | 155.1s
+  seed 777 epoch 192/400 | train 99.8% | val 97.07% | test 92.14% | best 99.27% (val) | FR 0.0127 | lr 5.55e-03 | 154.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 193/400 | train 99.9% | val 98.04% | test 92.62% | best 99.27% (val) | FR 0.0125 | lr 5.51e-03 | 155.1s
+  seed 777 epoch 194/400 | train 100.0% | val 99.27% | test 93.82% | best 99.27% (val) | FR 0.0125 | lr 5.47e-03 | 154.4s
+  seed 777 epoch 195/400 | train 99.8% | val 96.82% | test 90.99% | best 99.27% (val) | FR 0.0127 | lr 5.43e-03 | 155.1s
+  seed 777 epoch 196/400 | train 99.8% | val 99.27% | test 91.39% | best 99.27% (val) | FR 0.0128 | lr 5.39e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 197/400 | train 99.9% | val 99.02% | test 90.64% | best 99.27% (val) | FR 0.0123 | lr 5.35e-03 | 154.4s
+  seed 777 epoch 198/400 | train 100.0% | val 98.29% | test 91.21% | best 99.27% (val) | FR 0.0123 | lr 5.31e-03 | 154.5s
+  seed 777 epoch 199/400 | train 100.0% | val 99.02% | test 91.43% | best 99.27% (val) | FR 0.0124 | lr 5.27e-03 | 155.0s
+  seed 777 epoch 200/400 | train 99.9% | val 98.78% | test 91.61% | best 99.27% (val) | FR 0.0126 | lr 5.23e-03 | 155.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 201/400 | train 100.0% | val 98.78% | test 92.49% | best 99.27% (val) | FR 0.0125 | lr 5.19e-03 | 155.3s
+  seed 777 epoch 202/400 | train 99.9% | val 98.53% | test 90.33% | best 99.27% (val) | FR 0.0128 | lr 5.15e-03 | 155.8s
+  seed 777 epoch 203/400 | train 99.9% | val 98.04% | test 90.33% | best 99.27% (val) | FR 0.0124 | lr 5.11e-03 | 156.1s
+  seed 777 epoch 204/400 | train 100.0% | val 98.04% | test 89.75% | best 99.27% (val) | FR 0.0124 | lr 5.07e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 205/400 | train 100.0% | val 98.29% | test 89.05% | best 99.27% (val) | FR 0.0124 | lr 5.03e-03 | 156.1s
+  seed 777 epoch 206/400 | train 100.0% | val 98.04% | test 90.46% | best 99.27% (val) | FR 0.0124 | lr 4.98e-03 | 155.0s
+  seed 777 epoch 207/400 | train 100.0% | val 98.78% | test 90.77% | best 99.27% (val) | FR 0.0126 | lr 4.94e-03 | 154.5s
+  seed 777 epoch 208/400 | train 100.0% | val 98.78% | test 91.25% | best 99.27% (val) | FR 0.0126 | lr 4.90e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 209/400 | train 100.0% | val 98.53% | test 88.34% | best 99.27% (val) | FR 0.0126 | lr 4.86e-03 | 154.6s
+  seed 777 epoch 210/400 | train 99.7% | val 94.62% | test 87.41% | best 99.27% (val) | FR 0.0127 | lr 4.82e-03 | 154.4s
+  seed 777 epoch 211/400 | train 99.7% | val 96.09% | test 89.53% | best 99.27% (val) | FR 0.0126 | lr 4.78e-03 | 156.1s
+  seed 777 epoch 212/400 | train 99.9% | val 98.53% | test 90.02% | best 99.27% (val) | FR 0.0129 | lr 4.74e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 213/400 | train 100.0% | val 98.78% | test 90.33% | best 99.27% (val) | FR 0.0129 | lr 4.70e-03 | 156.3s
+  seed 777 epoch 214/400 | train 100.0% | val 98.29% | test 89.97% | best 99.27% (val) | FR 0.0129 | lr 4.66e-03 | 155.7s
+  seed 777 epoch 215/400 | train 100.0% | val 97.80% | test 89.05% | best 99.27% (val) | FR 0.0129 | lr 4.62e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 216/400 | train 99.9% | val 98.29% | test 90.33% | best 99.27% (val) | FR 0.0128 | lr 4.58e-03 | 156.4s
+  seed 777 epoch 217/400 | train 100.0% | val 98.04% | test 91.12% | best 99.27% (val) | FR 0.0129 | lr 4.54e-03 | 155.7s
+  seed 777 epoch 218/400 | train 100.0% | val 98.78% | test 91.17% | best 99.27% (val) | FR 0.0131 | lr 4.50e-03 | 154.5s
+  seed 777 epoch 219/400 | train 100.0% | val 98.78% | test 91.39% | best 99.27% (val) | FR 0.0131 | lr 4.46e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 220/400 | train 100.0% | val 98.29% | test 91.43% | best 99.27% (val) | FR 0.0131 | lr 4.42e-03 | 155.0s
+  seed 777 epoch 221/400 | train 99.9% | val 96.82% | test 89.75% | best 99.27% (val) | FR 0.0133 | lr 4.38e-03 | 156.2s
+  seed 777 epoch 222/400 | train 99.9% | val 98.29% | test 92.45% | best 99.27% (val) | FR 0.0132 | lr 4.34e-03 | 155.9s
+  seed 777 epoch 223/400 | train 99.9% | val 96.58% | test 91.70% | best 99.27% (val) | FR 0.0131 | lr 4.30e-03 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 224/400 | train 99.9% | val 99.27% | test 91.92% | best 99.27% (val) | FR 0.0130 | lr 4.26e-03 | 155.0s
+  seed 777 epoch 225/400 | train 100.0% | val 98.78% | test 92.36% | best 99.27% (val) | FR 0.0130 | lr 4.22e-03 | 155.1s
+  seed 777 epoch 226/400 | train 100.0% | val 98.29% | test 92.40% | best 99.27% (val) | FR 0.0131 | lr 4.18e-03 | 155.7s
+  seed 777 epoch 227/400 | train 100.0% | val 99.02% | test 92.54% | best 99.27% (val) | FR 0.0131 | lr 4.14e-03 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 228/400 | train 100.0% | val 99.27% | test 91.74% | best 99.27% (val) | FR 0.0129 | lr 4.10e-03 | 155.7s
+  seed 777 epoch 229/400 | train 99.9% | val 98.29% | test 90.19% | best 99.27% (val) | FR 0.0129 | lr 4.06e-03 | 156.2s
+  seed 777 epoch 230/400 | train 99.9% | val 97.80% | test 89.40% | best 99.27% (val) | FR 0.0129 | lr 4.02e-03 | 156.0s
+  seed 777 epoch 231/400 | train 99.9% | val 98.04% | test 88.30% | best 99.27% (val) | FR 0.0130 | lr 3.98e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 232/400 | train 100.0% | val 98.78% | test 88.91% | best 99.27% (val) | FR 0.0131 | lr 3.94e-03 | 156.2s
+  seed 777 epoch 233/400 | train 100.0% | val 98.78% | test 89.40% | best 99.27% (val) | FR 0.0131 | lr 3.90e-03 | 156.4s
+  seed 777 epoch 234/400 | train 100.0% | val 98.29% | test 89.49% | best 99.27% (val) | FR 0.0132 | lr 3.87e-03 | 156.0s
+  seed 777 epoch 235/400 | train 100.0% | val 96.82% | test 88.21% | best 99.27% (val) | FR 0.0134 | lr 3.83e-03 | 155.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 236/400 | train 99.9% | val 98.78% | test 89.53% | best 99.27% (val) | FR 0.0137 | lr 3.79e-03 | 155.9s
+  seed 777 epoch 237/400 | train 99.9% | val 98.04% | test 87.77% | best 99.27% (val) | FR 0.0136 | lr 3.75e-03 | 156.1s
+  seed 777 epoch 238/400 | train 99.9% | val 97.80% | test 90.64% | best 99.27% (val) | FR 0.0140 | lr 3.71e-03 | 156.2s
+  seed 777 epoch 239/400 | train 100.0% | val 97.56% | test 91.30% | best 99.27% (val) | FR 0.0140 | lr 3.67e-03 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 240/400 | train 99.9% | val 98.29% | test 89.27% | best 99.27% (val) | FR 0.0142 | lr 3.63e-03 | 155.9s
+  seed 777 epoch 241/400 | train 100.0% | val 98.04% | test 91.74% | best 99.27% (val) | FR 0.0141 | lr 3.59e-03 | 155.7s
+  seed 777 epoch 242/400 | train 100.0% | val 98.53% | test 90.11% | best 99.27% (val) | FR 0.0142 | lr 3.55e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 243/400 | train 100.0% | val 98.78% | test 89.89% | best 99.27% (val) | FR 0.0142 | lr 3.52e-03 | 156.1s
+  seed 777 epoch 244/400 | train 100.0% | val 98.78% | test 91.08% | best 99.27% (val) | FR 0.0142 | lr 3.48e-03 | 155.6s
+  seed 777 epoch 245/400 | train 100.0% | val 99.27% | test 90.50% | best 99.27% (val) | FR 0.0141 | lr 3.44e-03 | 155.3s
+  seed 777 epoch 246/400 | train 100.0% | val 99.76% | test 90.59% | best 99.76% (val) | FR 0.0141 | lr 3.40e-03 | 155.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 247/400 | train 100.0% | val 99.76% | test 90.55% | best 99.76% (val) | FR 0.0141 | lr 3.36e-03 | 155.5s
+  seed 777 epoch 248/400 | train 100.0% | val 99.02% | test 90.37% | best 99.76% (val) | FR 0.0144 | lr 3.32e-03 | 155.7s
+  seed 777 epoch 249/400 | train 99.9% | val 98.29% | test 90.95% | best 99.76% (val) | FR 0.0144 | lr 3.29e-03 | 156.3s
+  seed 777 epoch 250/400 | train 99.9% | val 99.02% | test 90.68% | best 99.76% (val) | FR 0.0141 | lr 3.25e-03 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 251/400 | train 100.0% | val 99.27% | test 91.43% | best 99.76% (val) | FR 0.0140 | lr 3.21e-03 | 156.6s
+  seed 777 epoch 252/400 | train 100.0% | val 99.76% | test 91.96% | best 99.76% (val) | FR 0.0140 | lr 3.17e-03 | 156.1s
+  seed 777 epoch 253/400 | train 100.0% | val 99.27% | test 91.83% | best 99.76% (val) | FR 0.0140 | lr 3.14e-03 | 156.0s
+  seed 777 epoch 254/400 | train 100.0% | val 98.78% | test 91.96% | best 99.76% (val) | FR 0.0140 | lr 3.10e-03 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 255/400 | train 99.9% | val 98.29% | test 90.19% | best 99.76% (val) | FR 0.0139 | lr 3.06e-03 | 156.3s
+  seed 777 epoch 256/400 | train 100.0% | val 98.04% | test 90.11% | best 99.76% (val) | FR 0.0141 | lr 3.02e-03 | 155.8s
+  seed 777 epoch 257/400 | train 100.0% | val 98.29% | test 90.28% | best 99.76% (val) | FR 0.0140 | lr 2.99e-03 | 156.1s
+  seed 777 epoch 258/400 | train 100.0% | val 99.27% | test 90.90% | best 99.76% (val) | FR 0.0141 | lr 2.95e-03 | 156.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 259/400 | train 100.0% | val 98.78% | test 91.78% | best 99.76% (val) | FR 0.0140 | lr 2.91e-03 | 156.2s
+  seed 777 epoch 260/400 | train 100.0% | val 98.29% | test 91.83% | best 99.76% (val) | FR 0.0140 | lr 2.88e-03 | 155.8s
+  seed 777 epoch 261/400 | train 100.0% | val 98.53% | test 91.65% | best 99.76% (val) | FR 0.0139 | lr 2.84e-03 | 155.1s
+  seed 777 epoch 262/400 | train 100.0% | val 98.53% | test 92.18% | best 99.76% (val) | FR 0.0139 | lr 2.80e-03 | 155.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 263/400 | train 100.0% | val 98.78% | test 92.14% | best 99.76% (val) | FR 0.0139 | lr 2.77e-03 | 155.0s
+  seed 777 epoch 264/400 | train 100.0% | val 99.02% | test 91.83% | best 99.76% (val) | FR 0.0139 | lr 2.73e-03 | 154.2s
+  seed 777 epoch 265/400 | train 100.0% | val 98.53% | test 92.05% | best 99.76% (val) | FR 0.0139 | lr 2.70e-03 | 154.6s
+  seed 777 epoch 266/400 | train 100.0% | val 99.27% | test 92.23% | best 99.76% (val) | FR 0.0140 | lr 2.66e-03 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 267/400 | train 100.0% | val 99.02% | test 92.62% | best 99.76% (val) | FR 0.0140 | lr 2.62e-03 | 156.0s
+  seed 777 epoch 268/400 | train 100.0% | val 98.78% | test 92.76% | best 99.76% (val) | FR 0.0139 | lr 2.59e-03 | 155.7s
+  seed 777 epoch 269/400 | train 100.0% | val 99.02% | test 93.02% | best 99.76% (val) | FR 0.0140 | lr 2.55e-03 | 154.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 270/400 | train 100.0% | val 99.02% | test 92.89% | best 99.76% (val) | FR 0.0140 | lr 2.52e-03 | 154.8s
+  seed 777 epoch 271/400 | train 100.0% | val 99.27% | test 92.98% | best 99.76% (val) | FR 0.0140 | lr 2.48e-03 | 155.3s
+  seed 777 epoch 272/400 | train 100.0% | val 99.27% | test 91.96% | best 99.76% (val) | FR 0.0140 | lr 2.45e-03 | 154.4s
+  seed 777 epoch 273/400 | train 100.0% | val 99.27% | test 93.20% | best 99.76% (val) | FR 0.0139 | lr 2.41e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 274/400 | train 100.0% | val 99.02% | test 92.18% | best 99.76% (val) | FR 0.0139 | lr 2.38e-03 | 154.9s
+  seed 777 epoch 275/400 | train 100.0% | val 99.02% | test 91.17% | best 99.76% (val) | FR 0.0138 | lr 2.35e-03 | 155.2s
+  seed 777 epoch 276/400 | train 100.0% | val 98.53% | test 91.34% | best 99.76% (val) | FR 0.0139 | lr 2.31e-03 | 154.5s
+  seed 777 epoch 277/400 | train 100.0% | val 99.27% | test 92.80% | best 99.76% (val) | FR 0.0139 | lr 2.28e-03 | 154.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 278/400 | train 100.0% | val 99.27% | test 92.80% | best 99.76% (val) | FR 0.0139 | lr 2.24e-03 | 154.9s
+  seed 777 epoch 279/400 | train 100.0% | val 98.78% | test 92.84% | best 99.76% (val) | FR 0.0139 | lr 2.21e-03 | 155.9s
+  seed 777 epoch 280/400 | train 100.0% | val 98.53% | test 92.80% | best 99.76% (val) | FR 0.0139 | lr 2.18e-03 | 155.1s
+  seed 777 epoch 281/400 | train 100.0% | val 98.53% | test 92.80% | best 99.76% (val) | FR 0.0139 | lr 2.14e-03 | 154.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 282/400 | train 100.0% | val 98.53% | test 92.14% | best 99.76% (val) | FR 0.0140 | lr 2.11e-03 | 155.5s
+  seed 777 epoch 283/400 | train 100.0% | val 98.53% | test 91.56% | best 99.76% (val) | FR 0.0140 | lr 2.08e-03 | 154.9s
+  seed 777 epoch 284/400 | train 100.0% | val 98.04% | test 91.74% | best 99.76% (val) | FR 0.0140 | lr 2.05e-03 | 154.8s
+  seed 777 epoch 285/400 | train 100.0% | val 98.78% | test 91.12% | best 99.76% (val) | FR 0.0141 | lr 2.01e-03 | 154.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 286/400 | train 100.0% | val 98.29% | test 90.42% | best 99.76% (val) | FR 0.0141 | lr 1.98e-03 | 155.2s
+  seed 777 epoch 287/400 | train 100.0% | val 97.31% | test 91.12% | best 99.76% (val) | FR 0.0141 | lr 1.95e-03 | 155.8s
+  seed 777 epoch 288/400 | train 100.0% | val 98.29% | test 91.21% | best 99.76% (val) | FR 0.0141 | lr 1.92e-03 | 156.0s
+  seed 777 epoch 289/400 | train 100.0% | val 97.80% | test 91.03% | best 99.76% (val) | FR 0.0141 | lr 1.89e-03 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 290/400 | train 100.0% | val 98.04% | test 91.25% | best 99.76% (val) | FR 0.0141 | lr 1.85e-03 | 155.0s
+  seed 777 epoch 291/400 | train 100.0% | val 97.80% | test 91.30% | best 99.76% (val) | FR 0.0141 | lr 1.82e-03 | 155.0s
+  seed 777 epoch 292/400 | train 100.0% | val 98.53% | test 91.30% | best 99.76% (val) | FR 0.0142 | lr 1.79e-03 | 154.6s
+  seed 777 epoch 293/400 | train 100.0% | val 98.04% | test 90.86% | best 99.76% (val) | FR 0.0141 | lr 1.76e-03 | 154.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 294/400 | train 100.0% | val 98.78% | test 92.01% | best 99.76% (val) | FR 0.0143 | lr 1.73e-03 | 154.5s
+  seed 777 epoch 295/400 | train 100.0% | val 98.29% | test 91.78% | best 99.76% (val) | FR 0.0142 | lr 1.70e-03 | 154.7s
+  seed 777 epoch 296/400 | train 100.0% | val 98.78% | test 91.30% | best 99.76% (val) | FR 0.0141 | lr 1.67e-03 | 154.9s
+  seed 777 epoch 297/400 | train 100.0% | val 98.78% | test 91.43% | best 99.76% (val) | FR 0.0142 | lr 1.64e-03 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 298/400 | train 100.0% | val 98.29% | test 92.09% | best 99.76% (val) | FR 0.0142 | lr 1.61e-03 | 154.7s
+  seed 777 epoch 299/400 | train 100.0% | val 98.78% | test 91.83% | best 99.76% (val) | FR 0.0142 | lr 1.58e-03 | 154.8s
+  seed 777 epoch 300/400 | train 100.0% | val 98.29% | test 91.56% | best 99.76% (val) | FR 0.0140 | lr 1.55e-03 | 154.4s
+  seed 777 epoch 301/400 | train 100.0% | val 98.78% | test 92.14% | best 99.76% (val) | FR 0.0140 | lr 1.52e-03 | 154.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 302/400 | train 100.0% | val 98.29% | test 92.14% | best 99.76% (val) | FR 0.0140 | lr 1.49e-03 | 156.0s
+  seed 777 epoch 303/400 | train 100.0% | val 98.29% | test 92.05% | best 99.76% (val) | FR 0.0140 | lr 1.47e-03 | 155.8s
+  seed 777 epoch 304/400 | train 100.0% | val 98.29% | test 91.96% | best 99.76% (val) | FR 0.0140 | lr 1.44e-03 | 155.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 305/400 | train 100.0% | val 98.29% | test 92.09% | best 99.76% (val) | FR 0.0140 | lr 1.41e-03 | 155.2s
+  seed 777 epoch 306/400 | train 100.0% | val 98.29% | test 92.23% | best 99.76% (val) | FR 0.0140 | lr 1.38e-03 | 154.8s
+  seed 777 epoch 307/400 | train 100.0% | val 98.29% | test 91.92% | best 99.76% (val) | FR 0.0140 | lr 1.35e-03 | 155.0s
+  seed 777 epoch 308/400 | train 100.0% | val 98.04% | test 92.05% | best 99.76% (val) | FR 0.0140 | lr 1.33e-03 | 154.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 309/400 | train 100.0% | val 98.29% | test 91.65% | best 99.76% (val) | FR 0.0140 | lr 1.30e-03 | 155.2s
+  seed 777 epoch 310/400 | train 100.0% | val 96.58% | test 90.81% | best 99.76% (val) | FR 0.0140 | lr 1.27e-03 | 154.7s
+  seed 777 epoch 311/400 | train 100.0% | val 98.53% | test 91.96% | best 99.76% (val) | FR 0.0139 | lr 1.25e-03 | 154.6s
+  seed 777 epoch 312/400 | train 100.0% | val 98.29% | test 91.83% | best 99.76% (val) | FR 0.0139 | lr 1.22e-03 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 313/400 | train 100.0% | val 97.80% | test 91.92% | best 99.76% (val) | FR 0.0139 | lr 1.19e-03 | 156.0s
+  seed 777 epoch 314/400 | train 100.0% | val 98.78% | test 91.78% | best 99.76% (val) | FR 0.0139 | lr 1.17e-03 | 155.6s
+  seed 777 epoch 315/400 | train 100.0% | val 99.02% | test 91.56% | best 99.76% (val) | FR 0.0139 | lr 1.14e-03 | 155.8s
+  seed 777 epoch 316/400 | train 100.0% | val 98.78% | test 91.65% | best 99.76% (val) | FR 0.0139 | lr 1.12e-03 | 155.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 317/400 | train 100.0% | val 98.78% | test 91.52% | best 99.76% (val) | FR 0.0139 | lr 1.09e-03 | 155.8s
+  seed 777 epoch 318/400 | train 100.0% | val 98.53% | test 91.25% | best 99.76% (val) | FR 0.0139 | lr 1.07e-03 | 156.0s
+  seed 777 epoch 319/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0140 | lr 1.04e-03 | 155.8s
+  seed 777 epoch 320/400 | train 100.0% | val 98.53% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.02e-03 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 321/400 | train 100.0% | val 99.02% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 9.93e-04 | 156.1s
+  seed 777 epoch 322/400 | train 100.0% | val 99.27% | test 92.18% | best 99.76% (val) | FR 0.0141 | lr 9.69e-04 | 156.1s
+  seed 777 epoch 323/400 | train 100.0% | val 99.02% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 9.45e-04 | 156.0s
+  seed 777 epoch 324/400 | train 100.0% | val 99.27% | test 91.96% | best 99.76% (val) | FR 0.0141 | lr 9.22e-04 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 325/400 | train 100.0% | val 99.02% | test 92.54% | best 99.76% (val) | FR 0.0140 | lr 8.99e-04 | 156.7s
+  seed 777 epoch 326/400 | train 100.0% | val 99.02% | test 92.49% | best 99.76% (val) | FR 0.0140 | lr 8.76e-04 | 155.9s
+  seed 777 epoch 327/400 | train 100.0% | val 99.27% | test 92.62% | best 99.76% (val) | FR 0.0140 | lr 8.53e-04 | 156.0s
+  seed 777 epoch 328/400 | train 100.0% | val 99.51% | test 91.87% | best 99.76% (val) | FR 0.0141 | lr 8.31e-04 | 156.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 329/400 | train 100.0% | val 99.51% | test 91.39% | best 99.76% (val) | FR 0.0141 | lr 8.09e-04 | 155.8s
+  seed 777 epoch 330/400 | train 100.0% | val 99.51% | test 91.65% | best 99.76% (val) | FR 0.0141 | lr 7.87e-04 | 156.4s
+  seed 777 epoch 331/400 | train 100.0% | val 99.27% | test 91.83% | best 99.76% (val) | FR 0.0141 | lr 7.66e-04 | 155.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 332/400 | train 100.0% | val 99.27% | test 91.52% | best 99.76% (val) | FR 0.0141 | lr 7.44e-04 | 156.2s
+  seed 777 epoch 333/400 | train 100.0% | val 99.51% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 7.24e-04 | 156.0s
+  seed 777 epoch 334/400 | train 100.0% | val 99.51% | test 91.78% | best 99.76% (val) | FR 0.0141 | lr 7.03e-04 | 156.1s
+  seed 777 epoch 335/400 | train 100.0% | val 99.51% | test 91.56% | best 99.76% (val) | FR 0.0141 | lr 6.83e-04 | 155.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 336/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 6.62e-04 | 155.5s
+  seed 777 epoch 337/400 | train 100.0% | val 99.51% | test 92.27% | best 99.76% (val) | FR 0.0141 | lr 6.43e-04 | 155.8s
+  seed 777 epoch 338/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 6.23e-04 | 156.0s
+  seed 777 epoch 339/400 | train 100.0% | val 99.51% | test 92.23% | best 99.76% (val) | FR 0.0141 | lr 6.04e-04 | 155.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 340/400 | train 100.0% | val 99.51% | test 92.23% | best 99.76% (val) | FR 0.0141 | lr 5.85e-04 | 155.6s
+  seed 777 epoch 341/400 | train 100.0% | val 99.51% | test 92.45% | best 99.76% (val) | FR 0.0141 | lr 5.66e-04 | 156.3s
+  seed 777 epoch 342/400 | train 100.0% | val 99.51% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 5.48e-04 | 156.6s
+  seed 777 epoch 343/400 | train 100.0% | val 99.51% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 5.30e-04 | 156.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 344/400 | train 100.0% | val 99.51% | test 92.01% | best 99.76% (val) | FR 0.0141 | lr 5.12e-04 | 155.5s
+  seed 777 epoch 345/400 | train 100.0% | val 99.51% | test 92.05% | best 99.76% (val) | FR 0.0141 | lr 4.95e-04 | 156.1s
+  seed 777 epoch 346/400 | train 100.0% | val 99.51% | test 92.01% | best 99.76% (val) | FR 0.0141 | lr 4.78e-04 | 155.6s
+  seed 777 epoch 347/400 | train 100.0% | val 99.51% | test 92.14% | best 99.76% (val) | FR 0.0141 | lr 4.61e-04 | 155.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 348/400 | train 100.0% | val 99.51% | test 92.27% | best 99.76% (val) | FR 0.0141 | lr 4.44e-04 | 156.2s
+  seed 777 epoch 349/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 4.28e-04 | 156.1s
+  seed 777 epoch 350/400 | train 100.0% | val 99.51% | test 92.36% | best 99.76% (val) | FR 0.0141 | lr 4.12e-04 | 156.0s
+  seed 777 epoch 351/400 | train 100.0% | val 99.51% | test 92.40% | best 99.76% (val) | FR 0.0141 | lr 3.96e-04 | 156.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 352/400 | train 100.0% | val 99.76% | test 92.49% | best 99.76% (val) | FR 0.0141 | lr 3.81e-04 | 156.4s
+  seed 777 epoch 353/400 | train 100.0% | val 99.51% | test 92.45% | best 99.76% (val) | FR 0.0141 | lr 3.66e-04 | 156.3s
+  seed 777 epoch 354/400 | train 100.0% | val 99.51% | test 92.45% | best 99.76% (val) | FR 0.0141 | lr 3.51e-04 | 155.3s
+  seed 777 epoch 355/400 | train 100.0% | val 99.51% | test 92.23% | best 99.76% (val) | FR 0.0141 | lr 3.36e-04 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 356/400 | train 100.0% | val 99.51% | test 92.71% | best 99.76% (val) | FR 0.0141 | lr 3.22e-04 | 155.9s
+  seed 777 epoch 357/400 | train 100.0% | val 99.51% | test 92.23% | best 99.76% (val) | FR 0.0141 | lr 3.08e-04 | 154.8s
+  seed 777 epoch 358/400 | train 100.0% | val 99.27% | test 92.18% | best 99.76% (val) | FR 0.0141 | lr 2.95e-04 | 155.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+  seed 777 epoch 359/400 | train 100.0% | val 99.27% | test 92.14% | best 99.76% (val) | FR 0.0141 | lr 2.81e-04 | 155.2s
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 360/400 | train 100.0% | val 99.27% | test 92.18% | best 99.76% (val) | FR 0.0141 | lr 2.68e-04 | 156.0s
+  seed 777 epoch 361/400 | train 100.0% | val 99.27% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 2.56e-04 | 156.3s
+  seed 777 epoch 362/400 | train 100.0% | val 99.27% | test 92.80% | best 99.76% (val) | FR 0.0141 | lr 2.43e-04 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 363/400 | train 100.0% | val 99.27% | test 92.54% | best 99.76% (val) | FR 0.0141 | lr 2.31e-04 | 156.0s
+  seed 777 epoch 364/400 | train 100.0% | val 99.27% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 2.20e-04 | 155.9s
+  seed 777 epoch 365/400 | train 100.0% | val 99.02% | test 92.80% | best 99.76% (val) | FR 0.0141 | lr 2.08e-04 | 156.1s
+  seed 777 epoch 366/400 | train 100.0% | val 99.02% | test 92.80% | best 99.76% (val) | FR 0.0141 | lr 1.97e-04 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 367/400 | train 100.0% | val 99.51% | test 92.49% | best 99.76% (val) | FR 0.0141 | lr 1.86e-04 | 155.2s
+  seed 777 epoch 368/400 | train 100.0% | val 99.27% | test 92.40% | best 99.76% (val) | FR 0.0141 | lr 1.76e-04 | 154.9s
+  seed 777 epoch 369/400 | train 100.0% | val 99.27% | test 92.45% | best 99.76% (val) | FR 0.0141 | lr 1.66e-04 | 154.7s
+  seed 777 epoch 370/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.56e-04 | 154.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 371/400 | train 100.0% | val 99.27% | test 92.14% | best 99.76% (val) | FR 0.0141 | lr 1.46e-04 | 155.2s
+  seed 777 epoch 372/400 | train 100.0% | val 99.27% | test 92.14% | best 99.76% (val) | FR 0.0141 | lr 1.37e-04 | 155.7s
+  seed 777 epoch 373/400 | train 100.0% | val 99.27% | test 92.14% | best 99.76% (val) | FR 0.0141 | lr 1.28e-04 | 154.7s
+  seed 777 epoch 374/400 | train 100.0% | val 99.27% | test 92.36% | best 99.76% (val) | FR 0.0141 | lr 1.20e-04 | 156.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 375/400 | train 100.0% | val 99.27% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.11e-04 | 156.1s
+  seed 777 epoch 376/400 | train 100.0% | val 99.27% | test 92.36% | best 99.76% (val) | FR 0.0141 | lr 1.04e-04 | 155.7s
+  seed 777 epoch 377/400 | train 100.0% | val 99.51% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 9.59e-05 | 155.4s
+  seed 777 epoch 378/400 | train 100.0% | val 99.51% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 8.86e-05 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 379/400 | train 100.0% | val 99.51% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 8.17e-05 | 155.7s
+  seed 777 epoch 380/400 | train 100.0% | val 99.51% | test 92.54% | best 99.76% (val) | FR 0.0141 | lr 7.50e-05 | 154.8s
+  seed 777 epoch 381/400 | train 100.0% | val 98.29% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 6.87e-05 | 154.6s
+  seed 777 epoch 382/400 | train 100.0% | val 98.29% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 6.27e-05 | 155.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 383/400 | train 100.0% | val 98.29% | test 92.67% | best 99.76% (val) | FR 0.0141 | lr 5.70e-05 | 155.9s
+  seed 777 epoch 384/400 | train 100.0% | val 98.29% | test 92.67% | best 99.76% (val) | FR 0.0141 | lr 5.16e-05 | 156.1s
+  seed 777 epoch 385/400 | train 100.0% | val 98.29% | test 92.67% | best 99.76% (val) | FR 0.0141 | lr 4.66e-05 | 155.8s
+  seed 777 epoch 386/400 | train 100.0% | val 98.29% | test 92.67% | best 99.76% (val) | FR 0.0141 | lr 4.19e-05 | 156.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 387/400 | train 100.0% | val 98.29% | test 92.67% | best 99.76% (val) | FR 0.0141 | lr 3.75e-05 | 156.3s
+  seed 777 epoch 388/400 | train 100.0% | val 98.29% | test 92.71% | best 99.76% (val) | FR 0.0141 | lr 3.34e-05 | 155.8s
+  seed 777 epoch 389/400 | train 100.0% | val 98.29% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 2.97e-05 | 155.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 390/400 | train 100.0% | val 98.29% | test 92.62% | best 99.76% (val) | FR 0.0141 | lr 2.63e-05 | 155.1s
+  seed 777 epoch 391/400 | train 100.0% | val 98.29% | test 92.58% | best 99.76% (val) | FR 0.0141 | lr 2.32e-05 | 154.6s
+  seed 777 epoch 392/400 | train 100.0% | val 98.29% | test 92.58% | best 99.76% (val) | FR 0.0141 | lr 2.04e-05 | 154.5s
+  seed 777 epoch 393/400 | train 100.0% | val 99.51% | test 92.58% | best 99.76% (val) | FR 0.0141 | lr 1.80e-05 | 155.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 394/400 | train 100.0% | val 99.51% | test 92.58% | best 99.76% (val) | FR 0.0141 | lr 1.59e-05 | 155.0s
+  seed 777 epoch 395/400 | train 100.0% | val 99.76% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.41e-05 | 155.1s
+  seed 777 epoch 396/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.26e-05 | 154.3s
+  seed 777 epoch 397/400 | train 100.0% | val 99.51% | test 92.31% | best 99.76% (val) | FR 0.0141 | lr 1.15e-05 | 154.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20261011-030759/shd_results_latest.zip
+  seed 777 epoch 398/400 | train 100.0% | val 99.27% | test 92.27% | best 99.76% (val) | FR 0.0141 | lr 1.07e-05 | 155.2s
+  seed 777 epoch 399/400 | train 100.0% | val 99.27% | test 92.27% | best 99.76% (val) | FR 0.0141 | lr 1.02e-05 | 155.0s
+  seed 777 epoch 400/400 | train 100.0% | val 99.27% | test 92.27% | best 99.76% (val) | FR 0.0141 | lr 1.00e-05 | 155.1s
+  seed 777 FINAL | best(val) 99.76% (ep 246) | sel test 90.59% | raw_final 92.27% | ema 92.14% | ema+tta8 93.07% | int16(ema) 92.27% | FR 0.0141
+
+no committee (single seed run)
+
+v17 summary: best mean 90.59% | ema mean 92.14% | tta mean 93.07% | int16 mean 92.27%
+written: results/shd_v23_rsfa/aggregate.json

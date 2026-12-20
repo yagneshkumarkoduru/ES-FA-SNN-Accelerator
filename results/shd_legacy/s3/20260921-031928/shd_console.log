@@ -1,0 +1,1051 @@
+ES-FA SHD v5 cloud run 20260921-031928 starting 2026-09-20T21:50:01Z
+Shutdown scheduled for Mon 2026-09-21 06:50:01 UTC, use 'shutdown -c' to cancel.
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 Packages [15.0 MB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe Translation-en [5982 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 Components [3871 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 c-n-f Metadata [301 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [269 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse Translation-en [118 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 Components [35.0 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 c-n-f Metadata [8328 B]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1275 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [294 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [180 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1689 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [338 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [34.9 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1580 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [359 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [45.7 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [13.1 kB]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 c-n-f Metadata [656 B]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [65.9 kB]
+Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main Translation-en [9172 B]
+Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5768 B]
+Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 c-n-f Metadata [368 B]
+Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.6 kB]
+Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe Translation-en [18.7 kB]
+Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1588 B]
+Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en [340 B]
+Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:40 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1009 kB]
+Get:41 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [214 kB]
+Get:42 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:43 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1208 kB]
+Get:44 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [243 kB]
+Get:45 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.2 kB]
+Get:46 http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [24.2 kB]
+Get:47 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1449 kB]
+Get:48 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [336 kB]
+Get:49 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [40.3 kB]
+Get:50 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [11.3 kB]
+Get:51 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [208 B]
+Get:52 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata [468 B]
+Fetched 37.0 MB in 4s (9706 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.13).
+curl set to manually installed.
+gzip is already the newest version (1.12-1ubuntu3.2).
+ca-certificates is already the newest version (20260601~24.04.1).
+ca-certificates set to manually installed.
+The following additional packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+  cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu dpkg-dev fakeroot
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono g++ g++-13
+  g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-13 gcc-13-base
+  gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu javascript-common
+  libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libaom3 libasan8 libatomic1 libbinutils libc-bin libc-dev-bin libc-devtools
+  libc6 libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libdeflate0
+  libdpkg-perl libexpat1-dev libfakeroot libfile-fcntllock-perl libfontconfig1
+  libgcc-13-dev libgd3 libgomp1 libgprofng0 libheif-plugin-aomdec
+  libheif-plugin-aomenc libheif1 libhwasan0 libisl23 libitm1 libjbig0
+  libjpeg-turbo8 libjpeg8 libjs-jquery libjs-sphinxdoc libjs-underscore
+  liblerc4 liblsan0 libmpc3 libpython3-dev libpython3.12-dev
+  libpython3.12-minimal libpython3.12-stdlib libpython3.12t64 libquadmath0
+  libsframe1 libsharpyuv0 libstdc++-13-dev libtiff6 libtsan2 libubsan1
+  libwebp7 libxpm4 linux-libc-dev locales lto-disabled-list make manpages-dev
+  python3-dev python3-wheel python3.12 python3.12-dev python3.12-minimal
+  rpcsvc-proto unzip zlib1g-dev
+Suggested packages:
+  binutils-doc gprofng-gui bzip2-doc cpp-doc gcc-13-locales cpp-13-doc
+  debian-keyring g++-multilib g++-13-multilib gcc-13-doc gcc-multilib autoconf
+  automake libtool flex bison gdb gcc-doc gcc-13-multilib gdb-x86-64-linux-gnu
+  apache2 | lighttpd | httpd glibc-doc libnss-nis libnss-nisplus bzr
+  libgd-tools libheif-plugin-libde265 libheif-plugin-x265
+  libheif-plugin-ffmpegdec libheif-plugin-jpegdec libheif-plugin-jpegenc
+  libheif-plugin-j2kdec libheif-plugin-j2kenc libheif-plugin-rav1e
+  libheif-plugin-svtenc libstdc++-13-doc make-doc python3.12-venv
+  python3.12-doc binfmt-support
+The following NEW packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+  cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu dpkg-dev fakeroot
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono g++ g++-13
+  g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-13 gcc-13-base
+  gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu javascript-common
+  libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libaom3 libasan8 libatomic1 libbinutils libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libdeflate0 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl libfontconfig1
+  libgcc-13-dev libgd3 libgomp1 libgprofng0 libheif-plugin-aomdec
+  libheif-plugin-aomenc libheif1 libhwasan0 libisl23 libitm1 libjbig0
+  libjpeg-turbo8 libjpeg8 libjs-jquery libjs-sphinxdoc libjs-underscore
+  liblerc4 liblsan0 libmpc3 libpython3-dev libpython3.12-dev libquadmath0
+  libsframe1 libsharpyuv0 libstdc++-13-dev libtiff6 libtsan2 libubsan1
+  libwebp7 libxpm4 linux-libc-dev lto-disabled-list make manpages-dev
+  python3-dev python3-pip python3-wheel python3.12-dev rpcsvc-proto unzip zip
+  zlib1g-dev
+The following packages will be upgraded:
+  libc-bin libc6 libpython3.12-minimal libpython3.12-stdlib libpython3.12t64
+  locales python3.12 python3.12-minimal
+8 upgraded, 86 newly installed, 0 to remove and 23 not upgraded.
+Need to get 104 MB of archives.
+After this operation, 310 MB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6 amd64 2.39-0ubuntu8.9 [3264 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-bin amd64 2.39-0ubuntu8.9 [682 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12t64 amd64 3.12.3-1ubuntu0.17 [2348 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.17 [651 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-stdlib amd64 3.12.3-1ubuntu0.17 [2071 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.17 [2335 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-minimal amd64 3.12.3-1ubuntu0.17 [839 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 locales all 2.39-0ubuntu8.9 [4232 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.10 [240 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.10 [15.7 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.10 [577 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.10 [98.0 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.10 [94.5 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.10 [849 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.10 [2463 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.10 [18.2 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-dev-bin amd64 2.39-0ubuntu8.9 [20.4 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-139.139 [1527 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libcrypt-dev amd64 1:4.4.36-4build1 [112 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 rpcsvc-proto amd64 1.4.2-0ubuntu7 [67.4 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6-dev amd64 2.39-0ubuntu8.9 [2126 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.1 [51.6 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libisl23 amd64 0.26-3build1.1 [680 kB]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc3 amd64 1.3.1-1build1.1 [54.6 kB]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [10.7 MB]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.1 [1042 B]
+Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cpp-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [5326 B]
+Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cpp amd64 4:13.2.0-7ubuntu1 [22.4 kB]
+Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.1 [48.0 kB]
+Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgomp1 amd64 14.2.0-4ubuntu2~24.04.1 [148 kB]
+Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.1 [29.7 kB]
+Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libatomic1 amd64 14.2.0-4ubuntu2~24.04.1 [10.5 kB]
+Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.1 [3027 kB]
+Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.1 [1322 kB]
+Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.1 [2772 kB]
+Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.1 [1184 kB]
+Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.1 [1641 kB]
+Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.1 [153 kB]
+Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2681 kB]
+Get:40 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [21.1 MB]
+Get:41 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.1 [494 kB]
+Get:42 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [1212 B]
+Get:43 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1 [5018 B]
+Get:44 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2420 kB]
+Get:45 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [12.2 MB]
+Get:46 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.1 [16.0 kB]
+Get:47 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [964 B]
+Get:48 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1 [1100 B]
+Get:49 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
+Get:50 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdpkg-perl all 1.22.6ubuntu6.6 [268 kB]
+Get:51 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1 [34.6 kB]
+Get:52 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47 [12.4 kB]
+Get:53 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dpkg-dev all 1.22.6ubuntu6.6 [1074 kB]
+Get:54 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+Get:55 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1 [32.4 kB]
+Get:56 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1 [67.2 kB]
+Get:57 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-dejavu-mono all 2.37-8 [502 kB]
+Get:58 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-dejavu-core all 2.37-8 [835 kB]
+Get:59 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fontconfig-config amd64 2.15.0-1.1ubuntu2 [37.3 kB]
+Get:60 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 javascript-common all 11+nmu1 [5936 B]
+Get:61 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1 [41.8 kB]
+Get:62 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3 [11.2 kB]
+Get:63 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5 [11.4 kB]
+Get:64 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libaom3 amd64 3.8.2-2ubuntu0.2 [1942 kB]
+Get:65 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfontconfig1 amd64 2.15.0-1.1ubuntu2 [139 kB]
+Get:66 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libsharpyuv0 amd64 1.3.2-0.4build3 [15.8 kB]
+Get:67 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif-plugin-aomdec amd64 1.17.6-1ubuntu4.8 [11.6 kB]
+Get:68 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif1 amd64 1.17.6-1ubuntu4.8 [277 kB]
+Get:69 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjpeg-turbo8 amd64 2.1.5-2ubuntu2 [150 kB]
+Get:70 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjpeg8 amd64 8c-2ubuntu11 [2148 B]
+Get:71 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdeflate0 amd64 1.19-1build1.1 [43.9 kB]
+Get:72 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjbig0 amd64 2.1-6.1ubuntu2 [29.7 kB]
+Get:73 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 liblerc4 amd64 4.0.0+ds-4ubuntu2 [179 kB]
+Get:74 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libwebp7 amd64 1.3.2-0.4build3 [230 kB]
+Get:75 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libtiff6 amd64 4.5.1+git230720-4ubuntu2.5 [200 kB]
+Get:76 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libxpm4 amd64 1:3.5.17-1ubuntu0.24.04.1 [36.7 kB]
+Get:77 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libgd3 amd64 2.3.3-9ubuntu5 [128 kB]
+Get:78 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-devtools amd64 2.39-0ubuntu8.9 [29.3 kB]
+Get:79 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.4 [140 kB]
+Get:80 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5 [30.7 kB]
+Get:81 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif-plugin-aomenc amd64 1.17.6-1ubuntu4.8 [14.7 kB]
+Get:82 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1 [328 kB]
+Get:83 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3 [118 kB]
+Get:84 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjs-sphinxdoc all 7.2.6-6 [149 kB]
+Get:85 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.2 [894 kB]
+Get:86 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.17 [5684 kB]
+Get:87 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3-dev amd64 3.12.3-0ubuntu2.1 [10.3 kB]
+Get:88 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 manpages-dev all 6.7-2 [2013 kB]
+Get:89 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.17 [498 kB]
+Get:90 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-dev amd64 3.12.3-0ubuntu2.1 [26.7 kB]
+Get:91 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 python3-wheel all 0.42.0-2 [53.1 kB]
+Get:92 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip all 24.0+dfsg-1ubuntu1.3 [1320 kB]
+Get:93 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 unzip amd64 6.0-28ubuntu4.1 [174 kB]
+Get:94 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 zip amd64 3.0-13ubuntu0.2 [176 kB]
+Preconfiguring packages ...
+Fetched 104 MB in 1s (131 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 79226 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.9_amd64.deb ...
+Unpacking libc6:amd64 (2.39-0ubuntu8.9) over (2.39-0ubuntu8.8) ...
+Setting up libc6:amd64 (2.39-0ubuntu8.9) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 79226 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.9_amd64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.9) over (2.39-0ubuntu8.8) ...
+Setting up libc-bin (2.39-0ubuntu8.9) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 79226 files and directories currently installed.)
+Preparing to unpack .../00-libpython3.12t64_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking libpython3.12t64:amd64 (3.12.3-1ubuntu0.17) over (3.12.3-1ubuntu0.16) ...
+Preparing to unpack .../01-python3.12_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking python3.12 (3.12.3-1ubuntu0.17) over (3.12.3-1ubuntu0.16) ...
+Preparing to unpack .../02-libpython3.12-stdlib_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.17) over (3.12.3-1ubuntu0.16) ...
+Preparing to unpack .../03-python3.12-minimal_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking python3.12-minimal (3.12.3-1ubuntu0.17) over (3.12.3-1ubuntu0.16) ...
+Preparing to unpack .../04-libpython3.12-minimal_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.17) over (3.12.3-1ubuntu0.16) ...
+Preparing to unpack .../05-locales_2.39-0ubuntu8.9_all.deb ...
+Unpacking locales (2.39-0ubuntu8.9) over (2.39-0ubuntu8.8) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../06-binutils-common_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils-common:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libsframe1:amd64.
+Preparing to unpack .../07-libsframe1_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libsframe1:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../08-libbinutils_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libbinutils:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../09-libctf-nobfd0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../10-libctf0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libctf0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../11-libgprofng0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../12-binutils-x86-64-linux-gnu_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.10) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../13-binutils_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../14-libc-dev-bin_2.39-0ubuntu8.9_amd64.deb ...
+Unpacking libc-dev-bin (2.39-0ubuntu8.9) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../15-linux-libc-dev_6.8.0-139.139_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-139.139) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../16-libcrypt-dev_1%3a4.4.36-4build1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../17-rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.2-0ubuntu7) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../18-libc6-dev_2.39-0ubuntu8.9_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.39-0ubuntu8.9) ...
+Selecting previously unselected package gcc-13-base:amd64.
+Preparing to unpack .../19-gcc-13-base_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../20-libisl23_0.26-3build1.1_amd64.deb ...
+Unpacking libisl23:amd64 (0.26-3build1.1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../21-libmpc3_1.3.1-1build1.1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1build1.1) ...
+Selecting previously unselected package cpp-13-x86-64-linux-gnu.
+Preparing to unpack .../22-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-13.
+Preparing to unpack .../23-cpp-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-x86-64-linux-gnu.
+Preparing to unpack .../24-cpp-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../25-cpp_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../26-libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../27-libgomp1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../28-libitm1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../29-libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../30-libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../31-liblsan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../32-libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../33-libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack .../34-libhwasan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../35-libquadmath0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgcc-13-dev:amd64.
+Preparing to unpack .../36-libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13-x86-64-linux-gnu.
+Preparing to unpack .../37-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13.
+Preparing to unpack .../38-gcc-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack .../39-gcc-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../40-gcc_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libstdc++-13-dev:amd64.
+Preparing to unpack .../41-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13-x86-64-linux-gnu.
+Preparing to unpack .../42-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13.
+Preparing to unpack .../43-g++-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-x86-64-linux-gnu.
+Preparing to unpack .../44-g++-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../45-g++_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking g++ (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package make.
+Preparing to unpack .../46-make_4.3-4.1build2_amd64.deb ...
+Unpacking make (4.3-4.1build2) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../47-libdpkg-perl_1.22.6ubuntu6.6_all.deb ...
+Unpacking libdpkg-perl (1.22.6ubuntu6.6) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../48-bzip2_1.0.8-5.1ubuntu0.1_amd64.deb ...
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package lto-disabled-list.
+Preparing to unpack .../49-lto-disabled-list_47_all.deb ...
+Unpacking lto-disabled-list (47) ...
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack .../50-dpkg-dev_1.22.6ubuntu6.6_all.deb ...
+Unpacking dpkg-dev (1.22.6ubuntu6.6) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../51-build-essential_12.10ubuntu1_amd64.deb ...
+Unpacking build-essential (12.10ubuntu1) ...
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack .../52-libfakeroot_1.33-1_amd64.deb ...
+Unpacking libfakeroot:amd64 (1.33-1) ...
+Selecting previously unselected package fakeroot.
+Preparing to unpack .../53-fakeroot_1.33-1_amd64.deb ...
+Unpacking fakeroot (1.33-1) ...
+Selecting previously unselected package fonts-dejavu-mono.
+Preparing to unpack .../54-fonts-dejavu-mono_2.37-8_all.deb ...
+Unpacking fonts-dejavu-mono (2.37-8) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../55-fonts-dejavu-core_2.37-8_all.deb ...
+Unpacking fonts-dejavu-core (2.37-8) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../56-fontconfig-config_2.15.0-1.1ubuntu2_amd64.deb ...
+Unpacking fontconfig-config (2.15.0-1.1ubuntu2) ...
+Selecting previously unselected package javascript-common.
+Preparing to unpack .../57-javascript-common_11+nmu1_all.deb ...
+Unpacking javascript-common (11+nmu1) ...
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack .../58-libalgorithm-diff-perl_1.201-1_all.deb ...
+Unpacking libalgorithm-diff-perl (1.201-1) ...
+Selecting previously unselected package libalgorithm-diff-xs-perl:amd64.
+Preparing to unpack .../59-libalgorithm-diff-xs-perl_0.04-8build3_amd64.deb ...
+Unpacking libalgorithm-diff-xs-perl:amd64 (0.04-8build3) ...
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack .../60-libalgorithm-merge-perl_0.08-5_all.deb ...
+Unpacking libalgorithm-merge-perl (0.08-5) ...
+Selecting previously unselected package libaom3:amd64.
+Preparing to unpack .../61-libaom3_3.8.2-2ubuntu0.2_amd64.deb ...
+Unpacking libaom3:amd64 (3.8.2-2ubuntu0.2) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../62-libfontconfig1_2.15.0-1.1ubuntu2_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.15.0-1.1ubuntu2) ...
+Selecting previously unselected package libsharpyuv0:amd64.
+Preparing to unpack .../63-libsharpyuv0_1.3.2-0.4build3_amd64.deb ...
+Unpacking libsharpyuv0:amd64 (1.3.2-0.4build3) ...
+Selecting previously unselected package libheif-plugin-aomdec:amd64.
+Preparing to unpack .../64-libheif-plugin-aomdec_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif-plugin-aomdec:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libheif1:amd64.
+Preparing to unpack .../65-libheif1_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif1:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libjpeg-turbo8:amd64.
+Preparing to unpack .../66-libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb ...
+Unpacking libjpeg-turbo8:amd64 (2.1.5-2ubuntu2) ...
+Selecting previously unselected package libjpeg8:amd64.
+Preparing to unpack .../67-libjpeg8_8c-2ubuntu11_amd64.deb ...
+Unpacking libjpeg8:amd64 (8c-2ubuntu11) ...
+Selecting previously unselected package libdeflate0:amd64.
+Preparing to unpack .../68-libdeflate0_1.19-1build1.1_amd64.deb ...
+Unpacking libdeflate0:amd64 (1.19-1build1.1) ...
+Selecting previously unselected package libjbig0:amd64.
+Preparing to unpack .../69-libjbig0_2.1-6.1ubuntu2_amd64.deb ...
+Unpacking libjbig0:amd64 (2.1-6.1ubuntu2) ...
+Selecting previously unselected package liblerc4:amd64.
+Preparing to unpack .../70-liblerc4_4.0.0+ds-4ubuntu2_amd64.deb ...
+Unpacking liblerc4:amd64 (4.0.0+ds-4ubuntu2) ...
+Selecting previously unselected package libwebp7:amd64.
+Preparing to unpack .../71-libwebp7_1.3.2-0.4build3_amd64.deb ...
+Unpacking libwebp7:amd64 (1.3.2-0.4build3) ...
+Selecting previously unselected package libtiff6:amd64.
+Preparing to unpack .../72-libtiff6_4.5.1+git230720-4ubuntu2.5_amd64.deb ...
+Unpacking libtiff6:amd64 (4.5.1+git230720-4ubuntu2.5) ...
+Selecting previously unselected package libxpm4:amd64.
+Preparing to unpack .../73-libxpm4_1%3a3.5.17-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libxpm4:amd64 (1:3.5.17-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libgd3:amd64.
+Preparing to unpack .../74-libgd3_2.3.3-9ubuntu5_amd64.deb ...
+Unpacking libgd3:amd64 (2.3.3-9ubuntu5) ...
+Selecting previously unselected package libc-devtools.
+Preparing to unpack .../75-libc-devtools_2.39-0ubuntu8.9_amd64.deb ...
+Unpacking libc-devtools (2.39-0ubuntu8.9) ...
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack .../76-libexpat1-dev_2.6.1-2ubuntu0.4_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.6.1-2ubuntu0.4) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../77-libfile-fcntllock-perl_0.22-4ubuntu5_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-4ubuntu5) ...
+Selecting previously unselected package libheif-plugin-aomenc:amd64.
+Preparing to unpack .../78-libheif-plugin-aomenc_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif-plugin-aomenc:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libjs-jquery.
+Preparing to unpack .../79-libjs-jquery_3.6.1+dfsg+~3.5.14-1_all.deb ...
+Unpacking libjs-jquery (3.6.1+dfsg+~3.5.14-1) ...
+Selecting previously unselected package libjs-underscore.
+Preparing to unpack .../80-libjs-underscore_1.13.4~dfsg+~1.11.4-3_all.deb ...
+Unpacking libjs-underscore (1.13.4~dfsg+~1.11.4-3) ...
+Selecting previously unselected package libjs-sphinxdoc.
+Preparing to unpack .../81-libjs-sphinxdoc_7.2.6-6_all.deb ...
+Unpacking libjs-sphinxdoc (7.2.6-6) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../82-zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.2_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.2) ...
+Selecting previously unselected package libpython3.12-dev:amd64.
+Preparing to unpack .../83-libpython3.12-dev_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking libpython3.12-dev:amd64 (3.12.3-1ubuntu0.17) ...
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack .../84-libpython3-dev_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking libpython3-dev:amd64 (3.12.3-0ubuntu2.1) ...
+Selecting previously unselected package manpages-dev.
+Preparing to unpack .../85-manpages-dev_6.7-2_all.deb ...
+Unpacking manpages-dev (6.7-2) ...
+Selecting previously unselected package python3.12-dev.
+Preparing to unpack .../86-python3.12-dev_3.12.3-1ubuntu0.17_amd64.deb ...
+Unpacking python3.12-dev (3.12.3-1ubuntu0.17) ...
+Selecting previously unselected package python3-dev.
+Preparing to unpack .../87-python3-dev_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-dev (3.12.3-0ubuntu2.1) ...
+Selecting previously unselected package python3-wheel.
+Preparing to unpack .../88-python3-wheel_0.42.0-2_all.deb ...
+Unpacking python3-wheel (0.42.0-2) ...
+Selecting previously unselected package python3-pip.
+Preparing to unpack .../89-python3-pip_24.0+dfsg-1ubuntu1.3_all.deb ...
+Unpacking python3-pip (24.0+dfsg-1ubuntu1.3) ...
+Selecting previously unselected package unzip.
+Preparing to unpack .../90-unzip_6.0-28ubuntu4.1_amd64.deb ...
+Unpacking unzip (6.0-28ubuntu4.1) ...
+Selecting previously unselected package zip.
+Preparing to unpack .../91-zip_3.0-13ubuntu0.2_amd64.deb ...
+Unpacking zip (3.0-13ubuntu0.2) ...
+Setting up javascript-common (11+nmu1) ...
+Setting up libsharpyuv0:amd64 (1.3.2-0.4build3) ...
+Setting up libaom3:amd64 (3.8.2-2ubuntu0.2) ...
+Setting up manpages-dev (6.7-2) ...
+Setting up lto-disabled-list (47) ...
+Setting up liblerc4:amd64 (4.0.0+ds-4ubuntu2) ...
+Setting up libxpm4:amd64 (1:3.5.17-1ubuntu0.24.04.1) ...
+Setting up libfile-fcntllock-perl (0.22-4ubuntu5) ...
+Setting up libalgorithm-diff-perl (1.201-1) ...
+Setting up unzip (6.0-28ubuntu4.1) ...
+Setting up libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.17) ...
+Setting up binutils-common:amd64 (2.42-4ubuntu2.10) ...
+Setting up libdeflate0:amd64 (1.19-1build1.1) ...
+Setting up linux-libc-dev:amd64 (6.8.0-139.139) ...
+Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.10) ...
+Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up bzip2 (1.0.8-5.1ubuntu0.1) ...
+Setting up locales (2.39-0ubuntu8.9) ...
+Generating locales (this might take a while)...
+  en_US.UTF-8... done
+Generation complete.
+Setting up python3-wheel (0.42.0-2) ...
+Setting up libjbig0:amd64 (2.1-6.1ubuntu2) ...
+Setting up libsframe1:amd64 (2.42-4ubuntu2.10) ...
+Setting up libfakeroot:amd64 (1.33-1) ...
+Setting up fakeroot (1.33-1) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+Setting up zip (3.0-13ubuntu0.2) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
+Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up make (4.3-4.1build2) ...
+Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up fonts-dejavu-mono (2.37-8) ...
+Setting up libmpc3:amd64 (1.3.1-1build1.1) ...
+Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up fonts-dejavu-core (2.37-8) ...
+Setting up python3-pip (24.0+dfsg-1ubuntu1.3) ...
+Setting up libjpeg-turbo8:amd64 (2.1.5-2ubuntu2) ...
+Setting up libdpkg-perl (1.22.6ubuntu6.6) ...
+Setting up libwebp7:amd64 (1.3.2-0.4build3) ...
+Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libjs-jquery (3.6.1+dfsg+~3.5.14-1) ...
+Setting up libbinutils:amd64 (2.42-4ubuntu2.10) ...
+Setting up libisl23:amd64 (0.26-3build1.1) ...
+Setting up libc-dev-bin (2.39-0ubuntu8.9) ...
+Setting up libalgorithm-diff-xs-perl:amd64 (0.04-8build3) ...
+Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libjs-underscore (1.13.4~dfsg+~1.11.4-3) ...
+Setting up libalgorithm-merge-perl (0.08-5) ...
+Setting up libctf0:amd64 (2.42-4ubuntu2.10) ...
+Setting up libjpeg8:amd64 (8c-2ubuntu11) ...
+Setting up python3.12-minimal (3.12.3-1ubuntu0.17) ...
+Setting up libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.17) ...
+Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up fontconfig-config (2.15.0-1.1ubuntu2) ...
+Setting up python3.12 (3.12.3-1ubuntu0.17) ...
+Setting up libpython3.12t64:amd64 (3.12.3-1ubuntu0.17) ...
+Setting up libgprofng0:amd64 (2.42-4ubuntu2.10) ...
+Setting up libjs-sphinxdoc (7.2.6-6) ...
+Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libtiff6:amd64 (4.5.1+git230720-4ubuntu2.5) ...
+Setting up libc6-dev:amd64 (2.39-0ubuntu8.9) ...
+Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.10) ...
+Setting up cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils (2.42-4ubuntu2.10) ...
+Setting up dpkg-dev (1.22.6ubuntu6.6) ...
+Setting up libexpat1-dev:amd64 (2.6.1-2ubuntu0.4) ...
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.2) ...
+Setting up cpp (4:13.2.0-7ubuntu1) ...
+Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up libpython3.12-dev:amd64 (3.12.3-1ubuntu0.17) ...
+Setting up gcc (4:13.2.0-7ubuntu1) ...
+Setting up python3.12-dev (3.12.3-1ubuntu0.17) ...
+Setting up g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libpython3-dev:amd64 (3.12.3-0ubuntu2.1) ...
+Setting up python3-dev (3.12.3-0ubuntu2.1) ...
+Setting up g++ (4:13.2.0-7ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Setting up build-essential (12.10ubuntu1) ...
+Setting up libheif-plugin-aomdec:amd64 (1.17.6-1ubuntu4.8) ...
+Setting up libheif1:amd64 (1.17.6-1ubuntu4.8) ...
+Setting up libheif-plugin-aomenc:amd64 (1.17.6-1ubuntu4.8) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+Processing triggers for systemd (255.4-1ubuntu8.17) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up libfontconfig1:amd64 (2.15.0-1.1ubuntu2) ...
+Setting up libgd3:amd64 (2.3.3-9ubuntu5) ...
+Setting up libc-devtools (2.39-0ubuntu8.9) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart acpid.service chrony.service cron.service irqbalance.service multipathd.service packagekit.service polkit.service rsyslog.service snapd.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-timedated.service systemd-udevd.service udisks2.service
+
+Service restarts being deferred:
+ systemctl restart ModemManager.service
+ systemctl restart cloud-final.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart getty@tty1.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart serial-getty@ttyS0.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+download: s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_bundle.tgz to ./bundle.tgz
+Code bundle extracted OK
+Downloading SHD dataset from S3
+download: s3://esfa-shd-runs-969739653654/data/shd_train.h5 to data/SHD/shd_train.h5
+download: s3://esfa-shd-runs-969739653654/data/shd_test.h5 to data/SHD/shd_test.h5
+SHD dataset ready: train=257M, test=76M
+no GPU; installing CPU torch
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+imports OK: torch 2.14.0+cpu
+ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=192 | layers=2 | T=250 @ 4.0ms | epochs=96 (warmup 8) | seeds=[11, 22, 33, 44, 55] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu
+  train batches=122 val batches=7 test batches=36
+seed 11:
+  seed 11 epoch   1/96 | train 13.1% | val 18.09% | test 23.19% | best 18.09% (val) | FR 0.1193 | lr 1.25e-03 | 97.4s
+  seed 11 epoch   2/96 | train 23.7% | val 33.01% | test 39.36% | best 33.01% (val) | FR 0.1258 | lr 2.50e-03 | 99.7s
+  seed 11 epoch   3/96 | train 41.3% | val 32.52% | test 39.75% | best 33.01% (val) | FR 0.1240 | lr 3.75e-03 | 100.7s
+  seed 11 epoch   4/96 | train 51.3% | val 42.79% | test 44.79% | best 42.79% (val) | FR 0.1234 | lr 5.00e-03 | 100.8s
+  seed 11 epoch   5/96 | train 58.2% | val 62.84% | test 60.25% | best 62.84% (val) | FR 0.1160 | lr 6.25e-03 | 100.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch   6/96 | train 65.5% | val 67.73% | test 65.50% | best 67.73% (val) | FR 0.1113 | lr 7.50e-03 | 101.9s
+  seed 11 epoch   7/96 | train 70.5% | val 58.19% | test 58.57% | best 67.73% (val) | FR 0.1070 | lr 8.75e-03 | 101.0s
+  seed 11 epoch   8/96 | train 72.2% | val 78.97% | test 78.22% | best 78.97% (val) | FR 0.1018 | lr 1.00e-02 | 100.8s
+  seed 11 epoch   9/96 | train 80.4% | val 73.35% | test 71.20% | best 78.97% (val) | FR 0.1003 | lr 1.00e-02 | 101.1s
+  seed 11 epoch  10/96 | train 84.2% | val 81.91% | test 76.94% | best 81.91% (val) | FR 0.0991 | lr 1.00e-02 | 101.3s
+  seed 11 epoch  11/96 | train 85.3% | val 83.62% | test 75.80% | best 83.62% (val) | FR 0.0968 | lr 9.99e-03 | 101.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  12/96 | train 86.7% | val 83.86% | test 82.73% | best 83.86% (val) | FR 0.0942 | lr 9.97e-03 | 102.1s
+  seed 11 epoch  13/96 | train 89.8% | val 87.04% | test 80.39% | best 87.04% (val) | FR 0.0945 | lr 9.95e-03 | 101.3s
+  seed 11 epoch  14/96 | train 91.2% | val 86.06% | test 79.90% | best 87.04% (val) | FR 0.0935 | lr 9.92e-03 | 100.7s
+  seed 11 epoch  15/96 | train 89.5% | val 86.80% | test 76.19% | best 87.04% (val) | FR 0.0896 | lr 9.88e-03 | 100.4s
+  seed 11 epoch  16/96 | train 90.5% | val 89.00% | test 75.49% | best 89.00% (val) | FR 0.0868 | lr 9.84e-03 | 99.9s
+  seed 11 epoch  17/96 | train 92.5% | val 92.42% | test 80.26% | best 92.42% (val) | FR 0.0867 | lr 9.79e-03 | 99.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  18/96 | train 94.2% | val 92.91% | test 81.80% | best 92.91% (val) | FR 0.0867 | lr 9.74e-03 | 101.4s
+  seed 11 epoch  19/96 | train 94.0% | val 88.75% | test 79.77% | best 92.91% (val) | FR 0.0850 | lr 9.68e-03 | 99.7s
+  seed 11 epoch  20/96 | train 93.6% | val 89.98% | test 80.83% | best 92.91% (val) | FR 0.0835 | lr 9.61e-03 | 101.1s
+  seed 11 epoch  21/96 | train 94.0% | val 93.89% | test 82.82% | best 93.89% (val) | FR 0.0824 | lr 9.54e-03 | 100.9s
+  seed 11 epoch  22/96 | train 95.1% | val 93.15% | test 81.23% | best 93.89% (val) | FR 0.0820 | lr 9.46e-03 | 100.6s
+  seed 11 epoch  23/96 | train 95.1% | val 91.44% | test 76.10% | best 93.89% (val) | FR 0.0803 | lr 9.38e-03 | 100.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  24/96 | train 93.7% | val 90.22% | test 77.96% | best 93.89% (val) | FR 0.0800 | lr 9.29e-03 | 101.4s
+  seed 11 epoch  25/96 | train 94.2% | val 72.13% | test 60.11% | best 93.89% (val) | FR 0.0841 | lr 9.20e-03 | 101.3s
+  seed 11 epoch  26/96 | train 84.8% | val 86.80% | test 82.95% | best 93.89% (val) | FR 0.0915 | lr 9.10e-03 | 100.5s
+  seed 11 epoch  27/96 | train 93.8% | val 93.64% | test 83.17% | best 93.89% (val) | FR 0.0893 | lr 8.99e-03 | 100.3s
+  seed 11 epoch  28/96 | train 94.7% | val 94.38% | test 83.75% | best 94.38% (val) | FR 0.0878 | lr 8.88e-03 | 101.0s
+  seed 11 epoch  29/96 | train 95.3% | val 95.84% | test 83.79% | best 95.84% (val) | FR 0.0856 | lr 8.76e-03 | 100.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  30/96 | train 95.7% | val 89.24% | test 80.57% | best 95.84% (val) | FR 0.0851 | lr 8.64e-03 | 102.3s
+  seed 11 epoch  31/96 | train 92.8% | val 95.84% | test 86.35% | best 95.84% (val) | FR 0.0803 | lr 8.52e-03 | 100.7s
+  seed 11 epoch  32/96 | train 97.2% | val 95.11% | test 82.82% | best 95.84% (val) | FR 0.0806 | lr 8.39e-03 | 100.6s
+  seed 11 epoch  33/96 | train 95.3% | val 91.93% | test 84.50% | best 95.84% (val) | FR 0.0813 | lr 8.25e-03 | 100.8s
+  seed 11 epoch  34/96 | train 92.4% | val 86.06% | test 83.70% | best 95.84% (val) | FR 0.0792 | lr 8.12e-03 | 101.0s
+  seed 11 epoch  35/96 | train 93.0% | val 95.84% | test 84.72% | best 95.84% (val) | FR 0.0793 | lr 7.97e-03 | 100.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  36/96 | train 97.4% | val 96.09% | test 82.60% | best 96.09% (val) | FR 0.0814 | lr 7.83e-03 | 102.5s
+  seed 11 epoch  37/96 | train 87.0% | val 54.03% | test 56.27% | best 96.09% (val) | FR 0.0970 | lr 7.68e-03 | 102.1s
+  seed 11 epoch  38/96 | train 83.7% | val 92.42% | test 84.32% | best 96.09% (val) | FR 0.0904 | lr 7.53e-03 | 102.3s
+  seed 11 epoch  39/96 | train 92.4% | val 92.18% | test 83.35% | best 96.09% (val) | FR 0.0876 | lr 7.37e-03 | 102.8s
+  seed 11 epoch  40/96 | train 93.0% | val 93.89% | test 81.49% | best 96.09% (val) | FR 0.0856 | lr 7.21e-03 | 102.8s
+  seed 11 epoch  41/96 | train 95.2% | val 94.87% | test 88.47% | best 96.09% (val) | FR 0.0856 | lr 7.05e-03 | 102.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  42/96 | train 97.2% | val 93.64% | test 85.87% | best 96.09% (val) | FR 0.0835 | lr 6.88e-03 | 102.6s
+  seed 11 epoch  43/96 | train 97.1% | val 95.35% | test 86.44% | best 96.09% (val) | FR 0.0835 | lr 6.71e-03 | 101.2s
+  seed 11 epoch  44/96 | train 97.4% | val 95.84% | test 84.23% | best 96.09% (val) | FR 0.0835 | lr 6.55e-03 | 102.1s
+  seed 11 epoch  45/96 | train 98.0% | val 97.07% | test 85.87% | best 97.07% (val) | FR 0.0824 | lr 6.37e-03 | 101.6s
+  seed 11 epoch  46/96 | train 98.0% | val 97.07% | test 89.22% | best 97.07% (val) | FR 0.0825 | lr 6.20e-03 | 101.8s
+  seed 11 epoch  47/96 | train 98.1% | val 94.62% | test 82.20% | best 97.07% (val) | FR 0.0824 | lr 6.03e-03 | 101.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  48/96 | train 97.3% | val 94.87% | test 81.67% | best 97.07% (val) | FR 0.0813 | lr 5.85e-03 | 102.9s
+  seed 11 epoch  49/96 | train 98.5% | val 94.13% | test 85.20% | best 97.07% (val) | FR 0.0803 | lr 5.67e-03 | 102.8s
+  seed 11 epoch  50/96 | train 98.6% | val 97.80% | test 89.58% | best 97.80% (val) | FR 0.0811 | lr 5.50e-03 | 102.4s
+  seed 11 epoch  51/96 | train 98.7% | val 96.58% | test 83.35% | best 97.80% (val) | FR 0.0812 | lr 5.32e-03 | 100.5s
+  seed 11 epoch  52/96 | train 98.5% | val 94.38% | test 90.33% | best 97.80% (val) | FR 0.0812 | lr 5.14e-03 | 101.8s
+  seed 11 epoch  53/96 | train 95.2% | val 96.33% | test 82.95% | best 97.80% (val) | FR 0.0771 | lr 4.96e-03 | 102.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  54/96 | train 98.0% | val 95.60% | test 84.54% | best 97.80% (val) | FR 0.0761 | lr 4.78e-03 | 103.8s
+  seed 11 epoch  55/96 | train 98.9% | val 96.58% | test 82.33% | best 97.80% (val) | FR 0.0764 | lr 4.60e-03 | 102.3s
+  seed 11 epoch  56/96 | train 99.3% | val 97.07% | test 86.62% | best 97.80% (val) | FR 0.0766 | lr 4.43e-03 | 102.0s
+  seed 11 epoch  57/96 | train 99.4% | val 95.60% | test 86.22% | best 97.80% (val) | FR 0.0773 | lr 4.25e-03 | 102.1s
+  seed 11 epoch  58/96 | train 99.4% | val 96.33% | test 85.47% | best 97.80% (val) | FR 0.0768 | lr 4.07e-03 | 102.5s
+  seed 11 epoch  59/96 | train 99.5% | val 97.31% | test 87.06% | best 97.80% (val) | FR 0.0766 | lr 3.90e-03 | 102.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  60/96 | train 99.5% | val 97.56% | test 87.85% | best 97.80% (val) | FR 0.0770 | lr 3.73e-03 | 103.5s
+  seed 11 epoch  61/96 | train 99.6% | val 97.31% | test 88.83% | best 97.80% (val) | FR 0.0764 | lr 3.55e-03 | 101.5s
+  seed 11 epoch  62/96 | train 99.8% | val 97.31% | test 85.07% | best 97.80% (val) | FR 0.0762 | lr 3.39e-03 | 101.5s
+  seed 11 epoch  63/96 | train 99.4% | val 97.07% | test 86.44% | best 97.80% (val) | FR 0.0769 | lr 3.22e-03 | 100.6s
+  seed 11 epoch  64/96 | train 99.4% | val 96.33% | test 85.34% | best 97.80% (val) | FR 0.0771 | lr 3.05e-03 | 100.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  65/96 | train 99.5% | val 96.82% | test 87.81% | best 97.80% (val) | FR 0.0766 | lr 2.89e-03 | 102.8s
+  seed 11 epoch  66/96 | train 99.8% | val 97.56% | test 87.46% | best 97.80% (val) | FR 0.0763 | lr 2.73e-03 | 100.7s
+  seed 11 epoch  67/96 | train 99.7% | val 97.56% | test 87.81% | best 97.80% (val) | FR 0.0766 | lr 2.58e-03 | 100.7s
+  seed 11 epoch  68/96 | train 99.7% | val 97.07% | test 86.79% | best 97.80% (val) | FR 0.0766 | lr 2.42e-03 | 100.7s
+  seed 11 epoch  69/96 | train 99.9% | val 97.56% | test 87.15% | best 97.80% (val) | FR 0.0766 | lr 2.27e-03 | 100.9s
+  seed 11 epoch  70/96 | train 99.9% | val 98.04% | test 86.44% | best 98.04% (val) | FR 0.0768 | lr 2.13e-03 | 100.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  71/96 | train 100.0% | val 97.31% | test 88.21% | best 98.04% (val) | FR 0.0769 | lr 1.98e-03 | 102.3s
+  seed 11 epoch  72/96 | train 99.8% | val 97.31% | test 87.32% | best 98.04% (val) | FR 0.0772 | lr 1.85e-03 | 101.0s
+  seed 11 epoch  73/96 | train 100.0% | val 97.07% | test 87.72% | best 98.04% (val) | FR 0.0769 | lr 1.71e-03 | 101.3s
+  seed 11 epoch  74/96 | train 100.0% | val 97.31% | test 88.30% | best 98.04% (val) | FR 0.0774 | lr 1.58e-03 | 101.9s
+  seed 11 epoch  75/96 | train 99.9% | val 96.82% | test 89.09% | best 98.04% (val) | FR 0.0771 | lr 1.46e-03 | 101.2s
+  seed 11 epoch  76/96 | train 99.9% | val 98.04% | test 86.88% | best 98.04% (val) | FR 0.0772 | lr 1.34e-03 | 101.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  77/96 | train 100.0% | val 98.04% | test 89.18% | best 98.04% (val) | FR 0.0772 | lr 1.22e-03 | 103.0s
+  seed 11 epoch  78/96 | train 99.9% | val 96.82% | test 88.43% | best 98.04% (val) | FR 0.0770 | lr 1.11e-03 | 101.7s
+  seed 11 epoch  79/96 | train 99.9% | val 97.56% | test 87.77% | best 98.04% (val) | FR 0.0771 | lr 1.00e-03 | 102.2s
+  seed 11 epoch  80/96 | train 99.9% | val 97.56% | test 87.81% | best 98.04% (val) | FR 0.0775 | lr 9.03e-04 | 102.2s
+  seed 11 epoch  81/96 | train 100.0% | val 97.80% | test 87.90% | best 98.04% (val) | FR 0.0773 | lr 8.09e-04 | 102.7s
+  seed 11 epoch  82/96 | train 99.9% | val 97.07% | test 87.94% | best 98.04% (val) | FR 0.0776 | lr 7.19e-04 | 102.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  83/96 | train 100.0% | val 98.04% | test 87.28% | best 98.04% (val) | FR 0.0774 | lr 6.35e-04 | 102.5s
+  seed 11 epoch  84/96 | train 100.0% | val 98.04% | test 87.85% | best 98.04% (val) | FR 0.0774 | lr 5.58e-04 | 101.4s
+  seed 11 epoch  85/96 | train 100.0% | val 97.80% | test 87.81% | best 98.04% (val) | FR 0.0776 | lr 4.85e-04 | 101.2s
+  seed 11 epoch  86/96 | train 100.0% | val 98.04% | test 86.57% | best 98.04% (val) | FR 0.0774 | lr 4.19e-04 | 101.7s
+  seed 11 epoch  87/96 | train 100.0% | val 98.29% | test 87.85% | best 98.29% (val) | FR 0.0775 | lr 3.59e-04 | 101.6s
+  seed 11 epoch  88/96 | train 100.0% | val 98.04% | test 87.81% | best 98.29% (val) | FR 0.0774 | lr 3.05e-04 | 101.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  89/96 | train 100.0% | val 98.29% | test 86.97% | best 98.29% (val) | FR 0.0774 | lr 2.57e-04 | 103.7s
+  seed 11 epoch  90/96 | train 100.0% | val 97.80% | test 87.85% | best 98.29% (val) | FR 0.0774 | lr 2.16e-04 | 101.6s
+  seed 11 epoch  91/96 | train 100.0% | val 97.80% | test 87.90% | best 98.29% (val) | FR 0.0774 | lr 1.80e-04 | 101.5s
+  seed 11 epoch  92/96 | train 100.0% | val 97.80% | test 87.99% | best 98.29% (val) | FR 0.0774 | lr 1.52e-04 | 101.4s
+  seed 11 epoch  93/96 | train 100.0% | val 98.04% | test 87.50% | best 98.29% (val) | FR 0.0774 | lr 1.29e-04 | 101.3s
+  seed 11 epoch  94/96 | train 100.0% | val 98.04% | test 87.54% | best 98.29% (val) | FR 0.0774 | lr 1.13e-04 | 102.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 11 epoch  95/96 | train 100.0% | val 97.80% | test 88.07% | best 98.29% (val) | FR 0.0775 | lr 1.03e-04 | 103.8s
+  seed 11 epoch  96/96 | train 100.0% | val 98.04% | test 88.16% | best 98.29% (val) | FR 0.0775 | lr 1.00e-04 | 102.4s
+  seed 11 FINAL | best(val) 98.29% (ep 87) | sel test 87.85% | raw_final 88.16% | ema 87.37% | ema+tta4 88.07% | int16(ema) 87.59% | FR 0.0774
+seed 22:
+  seed 22 epoch   1/96 | train 13.6% | val 26.89% | test 28.80% | best 26.89% (val) | FR 0.1011 | lr 1.25e-03 | 97.8s
+  seed 22 epoch   2/96 | train 21.2% | val 29.34% | test 32.64% | best 29.34% (val) | FR 0.1087 | lr 2.50e-03 | 99.9s
+  seed 22 epoch   3/96 | train 23.1% | val 26.16% | test 24.87% | best 29.34% (val) | FR 0.0927 | lr 3.75e-03 | 99.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch   4/96 | train 36.4% | val 42.54% | test 43.86% | best 42.54% (val) | FR 0.0920 | lr 5.00e-03 | 101.1s
+  seed 22 epoch   5/96 | train 43.0% | val 44.25% | test 47.26% | best 44.25% (val) | FR 0.0892 | lr 6.25e-03 | 98.9s
+  seed 22 epoch   6/96 | train 49.8% | val 49.14% | test 44.83% | best 49.14% (val) | FR 0.0883 | lr 7.50e-03 | 99.0s
+  seed 22 epoch   7/96 | train 56.1% | val 57.95% | test 58.13% | best 57.95% (val) | FR 0.0870 | lr 8.75e-03 | 100.2s
+  seed 22 epoch   8/96 | train 62.2% | val 54.28% | test 59.23% | best 57.95% (val) | FR 0.0873 | lr 1.00e-02 | 100.0s
+  seed 22 epoch   9/96 | train 66.5% | val 67.73% | test 63.16% | best 67.73% (val) | FR 0.0848 | lr 1.00e-02 | 100.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  10/96 | train 72.6% | val 71.64% | test 70.76% | best 71.64% (val) | FR 0.0854 | lr 1.00e-02 | 101.8s
+  seed 22 epoch  11/96 | train 73.1% | val 75.06% | test 69.48% | best 75.06% (val) | FR 0.0847 | lr 9.99e-03 | 100.8s
+  seed 22 epoch  12/96 | train 76.1% | val 70.90% | test 68.95% | best 75.06% (val) | FR 0.0852 | lr 9.97e-03 | 100.8s
+  seed 22 epoch  13/96 | train 76.9% | val 75.79% | test 72.97% | best 75.79% (val) | FR 0.0849 | lr 9.95e-03 | 100.7s
+  seed 22 epoch  14/96 | train 78.2% | val 76.53% | test 68.64% | best 76.53% (val) | FR 0.0846 | lr 9.92e-03 | 100.8s
+  seed 22 epoch  15/96 | train 80.4% | val 78.24% | test 73.14% | best 78.24% (val) | FR 0.0841 | lr 9.88e-03 | 100.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  16/96 | train 81.5% | val 79.46% | test 68.29% | best 79.46% (val) | FR 0.0844 | lr 9.84e-03 | 102.7s
+  seed 22 epoch  17/96 | train 82.4% | val 85.09% | test 76.77% | best 85.09% (val) | FR 0.0840 | lr 9.79e-03 | 100.7s
+  seed 22 epoch  18/96 | train 83.1% | val 82.64% | test 74.69% | best 85.09% (val) | FR 0.0836 | lr 9.74e-03 | 100.8s
+  seed 22 epoch  19/96 | train 85.2% | val 80.44% | test 76.46% | best 85.09% (val) | FR 0.0837 | lr 9.68e-03 | 101.2s
+  seed 22 epoch  20/96 | train 83.9% | val 71.88% | test 66.83% | best 85.09% (val) | FR 0.0833 | lr 9.61e-03 | 101.0s
+  seed 22 epoch  21/96 | train 84.8% | val 77.26% | test 75.40% | best 85.09% (val) | FR 0.0824 | lr 9.54e-03 | 101.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  22/96 | train 85.8% | val 85.09% | test 78.31% | best 85.09% (val) | FR 0.0825 | lr 9.46e-03 | 102.2s
+  seed 22 epoch  23/96 | train 87.1% | val 86.55% | test 77.39% | best 86.55% (val) | FR 0.0823 | lr 9.38e-03 | 100.9s
+  seed 22 epoch  24/96 | train 88.8% | val 87.53% | test 83.70% | best 87.53% (val) | FR 0.0814 | lr 9.29e-03 | 100.6s
+  seed 22 epoch  25/96 | train 89.9% | val 83.13% | test 77.52% | best 87.53% (val) | FR 0.0821 | lr 9.20e-03 | 101.3s
+  seed 22 epoch  26/96 | train 88.1% | val 88.51% | test 82.29% | best 88.51% (val) | FR 0.0820 | lr 9.10e-03 | 101.0s
+  seed 22 epoch  27/96 | train 90.5% | val 91.69% | test 79.95% | best 91.69% (val) | FR 0.0817 | lr 8.99e-03 | 101.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  28/96 | train 90.9% | val 84.84% | test 80.43% | best 91.69% (val) | FR 0.0809 | lr 8.88e-03 | 102.7s
+  seed 22 epoch  29/96 | train 85.6% | val 87.53% | test 81.10% | best 91.69% (val) | FR 0.0801 | lr 8.76e-03 | 100.7s
+  seed 22 epoch  30/96 | train 90.0% | val 88.75% | test 82.64% | best 91.69% (val) | FR 0.0796 | lr 8.64e-03 | 100.1s
+  seed 22 epoch  31/96 | train 90.4% | val 89.24% | test 78.18% | best 91.69% (val) | FR 0.0796 | lr 8.52e-03 | 100.3s
+  seed 22 epoch  32/96 | train 92.5% | val 90.71% | test 75.80% | best 91.69% (val) | FR 0.0796 | lr 8.39e-03 | 100.0s
+  seed 22 epoch  33/96 | train 92.6% | val 92.42% | test 78.62% | best 92.42% (val) | FR 0.0797 | lr 8.25e-03 | 99.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  34/96 | train 92.5% | val 91.93% | test 77.56% | best 92.42% (val) | FR 0.0799 | lr 8.12e-03 | 101.1s
+  seed 22 epoch  35/96 | train 93.1% | val 87.29% | test 74.03% | best 92.42% (val) | FR 0.0794 | lr 7.97e-03 | 99.4s
+  seed 22 epoch  36/96 | train 91.2% | val 91.93% | test 78.18% | best 92.42% (val) | FR 0.0791 | lr 7.83e-03 | 99.5s
+  seed 22 epoch  37/96 | train 94.0% | val 91.93% | test 78.31% | best 92.42% (val) | FR 0.0791 | lr 7.68e-03 | 99.5s
+  seed 22 epoch  38/96 | train 93.7% | val 92.67% | test 81.32% | best 92.67% (val) | FR 0.0798 | lr 7.53e-03 | 99.8s
+  seed 22 epoch  39/96 | train 94.4% | val 91.44% | test 76.10% | best 92.67% (val) | FR 0.0793 | lr 7.37e-03 | 99.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  40/96 | train 94.0% | val 93.64% | test 80.21% | best 93.64% (val) | FR 0.0782 | lr 7.21e-03 | 100.8s
+  seed 22 epoch  41/96 | train 94.7% | val 88.75% | test 74.56% | best 93.64% (val) | FR 0.0787 | lr 7.05e-03 | 99.8s
+  seed 22 epoch  42/96 | train 88.8% | val 90.95% | test 82.60% | best 93.64% (val) | FR 0.0779 | lr 6.88e-03 | 99.5s
+  seed 22 epoch  43/96 | train 94.0% | val 93.64% | test 79.95% | best 93.64% (val) | FR 0.0779 | lr 6.71e-03 | 99.6s
+  seed 22 epoch  44/96 | train 93.2% | val 89.00% | test 75.31% | best 93.64% (val) | FR 0.0774 | lr 6.55e-03 | 99.8s
+  seed 22 epoch  45/96 | train 93.9% | val 93.40% | test 80.65% | best 93.64% (val) | FR 0.0774 | lr 6.37e-03 | 98.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  46/96 | train 95.0% | val 91.69% | test 77.65% | best 93.64% (val) | FR 0.0778 | lr 6.20e-03 | 100.5s
+  seed 22 epoch  47/96 | train 95.8% | val 93.15% | test 82.16% | best 93.64% (val) | FR 0.0779 | lr 6.03e-03 | 99.5s
+  seed 22 epoch  48/96 | train 95.8% | val 89.24% | test 79.15% | best 93.64% (val) | FR 0.0771 | lr 5.85e-03 | 99.7s
+  seed 22 epoch  49/96 | train 92.5% | val 93.40% | test 80.34% | best 93.64% (val) | FR 0.0768 | lr 5.67e-03 | 99.9s
+  seed 22 epoch  50/96 | train 95.3% | val 94.38% | test 79.99% | best 94.38% (val) | FR 0.0775 | lr 5.50e-03 | 99.6s
+  seed 22 epoch  51/96 | train 96.0% | val 94.38% | test 78.93% | best 94.38% (val) | FR 0.0768 | lr 5.32e-03 | 99.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  52/96 | train 96.4% | val 93.40% | test 82.46% | best 94.38% (val) | FR 0.0772 | lr 5.14e-03 | 101.3s
+  seed 22 epoch  53/96 | train 96.5% | val 93.89% | test 77.12% | best 94.38% (val) | FR 0.0767 | lr 4.96e-03 | 100.5s
+  seed 22 epoch  54/96 | train 96.7% | val 95.11% | test 81.63% | best 95.11% (val) | FR 0.0771 | lr 4.78e-03 | 100.0s
+  seed 22 epoch  55/96 | train 96.7% | val 94.38% | test 80.74% | best 95.11% (val) | FR 0.0773 | lr 4.60e-03 | 99.9s
+  seed 22 epoch  56/96 | train 96.8% | val 95.11% | test 82.69% | best 95.11% (val) | FR 0.0773 | lr 4.43e-03 | 100.1s
+  seed 22 epoch  57/96 | train 97.2% | val 93.64% | test 80.70% | best 95.11% (val) | FR 0.0771 | lr 4.25e-03 | 100.6s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  58/96 | train 94.8% | val 93.64% | test 76.99% | best 95.11% (val) | FR 0.0765 | lr 4.07e-03 | 103.2s
+  seed 22 epoch  59/96 | train 97.1% | val 94.87% | test 84.32% | best 95.11% (val) | FR 0.0768 | lr 3.90e-03 | 101.8s
+  seed 22 epoch  60/96 | train 97.4% | val 96.58% | test 82.24% | best 96.58% (val) | FR 0.0769 | lr 3.73e-03 | 101.3s
+  seed 22 epoch  61/96 | train 97.3% | val 96.33% | test 82.55% | best 96.58% (val) | FR 0.0774 | lr 3.55e-03 | 101.8s
+  seed 22 epoch  62/96 | train 97.7% | val 93.40% | test 79.55% | best 96.58% (val) | FR 0.0776 | lr 3.39e-03 | 101.6s
+  seed 22 epoch  63/96 | train 98.0% | val 96.33% | test 79.86% | best 96.58% (val) | FR 0.0775 | lr 3.22e-03 | 101.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  64/96 | train 98.0% | val 96.58% | test 81.71% | best 96.58% (val) | FR 0.0777 | lr 3.05e-03 | 102.6s
+  seed 22 epoch  65/96 | train 98.4% | val 96.82% | test 82.11% | best 96.82% (val) | FR 0.0778 | lr 2.89e-03 | 101.3s
+  seed 22 epoch  66/96 | train 98.3% | val 95.35% | test 79.81% | best 96.82% (val) | FR 0.0780 | lr 2.73e-03 | 100.4s
+  seed 22 epoch  67/96 | train 98.5% | val 95.60% | test 79.55% | best 96.82% (val) | FR 0.0782 | lr 2.58e-03 | 100.4s
+  seed 22 epoch  68/96 | train 98.8% | val 96.58% | test 81.45% | best 96.82% (val) | FR 0.0782 | lr 2.42e-03 | 100.8s
+  seed 22 epoch  69/96 | train 98.8% | val 95.11% | test 81.05% | best 96.82% (val) | FR 0.0779 | lr 2.27e-03 | 100.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  70/96 | train 98.5% | val 96.58% | test 79.42% | best 96.82% (val) | FR 0.0785 | lr 2.13e-03 | 102.0s
+  seed 22 epoch  71/96 | train 99.2% | val 97.31% | test 79.95% | best 97.31% (val) | FR 0.0784 | lr 1.98e-03 | 100.2s
+  seed 22 epoch  72/96 | train 99.0% | val 96.58% | test 80.87% | best 97.31% (val) | FR 0.0785 | lr 1.85e-03 | 100.3s
+  seed 22 epoch  73/96 | train 98.7% | val 96.82% | test 82.99% | best 97.31% (val) | FR 0.0783 | lr 1.71e-03 | 99.9s
+  seed 22 epoch  74/96 | train 99.2% | val 95.84% | test 81.23% | best 97.31% (val) | FR 0.0786 | lr 1.58e-03 | 100.2s
+  seed 22 epoch  75/96 | train 99.3% | val 96.33% | test 81.71% | best 97.31% (val) | FR 0.0787 | lr 1.46e-03 | 99.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  76/96 | train 99.3% | val 95.84% | test 81.36% | best 97.31% (val) | FR 0.0785 | lr 1.34e-03 | 101.4s
+  seed 22 epoch  77/96 | train 99.3% | val 96.33% | test 80.57% | best 97.31% (val) | FR 0.0788 | lr 1.22e-03 | 100.6s
+  seed 22 epoch  78/96 | train 99.3% | val 95.60% | test 81.54% | best 97.31% (val) | FR 0.0788 | lr 1.11e-03 | 100.4s
+  seed 22 epoch  79/96 | train 99.4% | val 97.56% | test 81.32% | best 97.56% (val) | FR 0.0789 | lr 1.00e-03 | 100.2s
+  seed 22 epoch  80/96 | train 99.3% | val 95.84% | test 81.10% | best 97.56% (val) | FR 0.0788 | lr 9.03e-04 | 99.8s
+  seed 22 epoch  81/96 | train 99.6% | val 96.82% | test 80.57% | best 97.56% (val) | FR 0.0789 | lr 8.09e-04 | 101.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  82/96 | train 99.6% | val 96.09% | test 81.32% | best 97.56% (val) | FR 0.0791 | lr 7.19e-04 | 102.6s
+  seed 22 epoch  83/96 | train 99.7% | val 97.07% | test 81.71% | best 97.56% (val) | FR 0.0790 | lr 6.35e-04 | 101.6s
+  seed 22 epoch  84/96 | train 99.6% | val 97.31% | test 82.29% | best 97.56% (val) | FR 0.0791 | lr 5.58e-04 | 101.6s
+  seed 22 epoch  85/96 | train 99.8% | val 97.07% | test 82.33% | best 97.56% (val) | FR 0.0791 | lr 4.85e-04 | 101.3s
+  seed 22 epoch  86/96 | train 99.6% | val 96.82% | test 81.18% | best 97.56% (val) | FR 0.0793 | lr 4.19e-04 | 99.3s
+  seed 22 epoch  87/96 | train 99.7% | val 96.58% | test 81.32% | best 97.56% (val) | FR 0.0793 | lr 3.59e-04 | 99.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  88/96 | train 99.9% | val 96.82% | test 81.98% | best 97.56% (val) | FR 0.0794 | lr 3.05e-04 | 101.5s
+  seed 22 epoch  89/96 | train 99.8% | val 97.31% | test 82.20% | best 97.56% (val) | FR 0.0794 | lr 2.57e-04 | 100.7s
+  seed 22 epoch  90/96 | train 99.7% | val 96.82% | test 81.71% | best 97.56% (val) | FR 0.0793 | lr 2.16e-04 | 100.7s
+  seed 22 epoch  91/96 | train 99.8% | val 97.56% | test 81.80% | best 97.56% (val) | FR 0.0793 | lr 1.80e-04 | 100.8s
+  seed 22 epoch  92/96 | train 99.8% | val 97.07% | test 82.20% | best 97.56% (val) | FR 0.0794 | lr 1.52e-04 | 100.5s
+  seed 22 epoch  93/96 | train 99.7% | val 96.82% | test 82.24% | best 97.56% (val) | FR 0.0794 | lr 1.29e-04 | 100.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 22 epoch  94/96 | train 99.8% | val 96.82% | test 82.29% | best 97.56% (val) | FR 0.0794 | lr 1.13e-04 | 102.7s
+  seed 22 epoch  95/96 | train 99.7% | val 97.31% | test 82.46% | best 97.56% (val) | FR 0.0794 | lr 1.03e-04 | 101.3s
+  seed 22 epoch  96/96 | train 99.8% | val 97.07% | test 82.20% | best 97.56% (val) | FR 0.0794 | lr 1.00e-04 | 101.2s
+  seed 22 FINAL | best(val) 97.56% (ep 79) | sel test 81.32% | raw_final 82.20% | ema 82.42% | ema+tta4 82.77% | int16(ema) 82.82% | FR 0.0792
+seed 33:
+  seed 33 epoch   1/96 | train 11.6% | val 8.56% | test 9.94% | best 8.56% (val) | FR 0.1334 | lr 1.25e-03 | 98.1s
+  seed 33 epoch   2/96 | train 20.7% | val 26.65% | test 28.53% | best 26.65% (val) | FR 0.1251 | lr 2.50e-03 | 99.6s
+  seed 33 epoch   3/96 | train 24.2% | val 27.63% | test 30.65% | best 27.63% (val) | FR 0.1454 | lr 3.75e-03 | 100.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch   4/96 | train 40.1% | val 50.86% | test 49.91% | best 50.86% (val) | FR 0.1489 | lr 5.00e-03 | 101.4s
+  seed 33 epoch   5/96 | train 51.7% | val 54.77% | test 57.55% | best 54.77% (val) | FR 0.1468 | lr 6.25e-03 | 100.2s
+  seed 33 epoch   6/96 | train 56.9% | val 59.41% | test 62.77% | best 59.41% (val) | FR 0.1441 | lr 7.50e-03 | 99.4s
+  seed 33 epoch   7/96 | train 62.9% | val 52.81% | test 57.64% | best 59.41% (val) | FR 0.1420 | lr 8.75e-03 | 99.4s
+  seed 33 epoch   8/96 | train 64.5% | val 58.44% | test 62.15% | best 59.41% (val) | FR 0.1390 | lr 1.00e-02 | 99.7s
+  seed 33 epoch   9/96 | train 67.9% | val 72.37% | test 67.54% | best 72.37% (val) | FR 0.1374 | lr 1.00e-02 | 100.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  10/96 | train 74.7% | val 54.52% | test 54.11% | best 72.37% (val) | FR 0.1364 | lr 1.00e-02 | 101.6s
+  seed 33 epoch  11/96 | train 74.9% | val 76.28% | test 76.68% | best 76.28% (val) | FR 0.1357 | lr 9.99e-03 | 100.6s
+  seed 33 epoch  12/96 | train 81.4% | val 76.53% | test 66.65% | best 76.53% (val) | FR 0.1357 | lr 9.97e-03 | 100.5s
+  seed 33 epoch  13/96 | train 80.9% | val 83.62% | test 77.69% | best 83.62% (val) | FR 0.1343 | lr 9.95e-03 | 101.5s
+  seed 33 epoch  14/96 | train 83.4% | val 79.71% | test 73.98% | best 83.62% (val) | FR 0.1341 | lr 9.92e-03 | 101.4s
+  seed 33 epoch  15/96 | train 84.4% | val 84.60% | test 78.89% | best 84.60% (val) | FR 0.1335 | lr 9.88e-03 | 101.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  16/96 | train 85.6% | val 83.62% | test 79.37% | best 84.60% (val) | FR 0.1333 | lr 9.84e-03 | 103.2s
+  seed 33 epoch  17/96 | train 85.0% | val 90.22% | test 83.61% | best 90.22% (val) | FR 0.1325 | lr 9.79e-03 | 102.0s
+  seed 33 epoch  18/96 | train 88.7% | val 82.15% | test 74.51% | best 90.22% (val) | FR 0.1320 | lr 9.74e-03 | 101.9s
+  seed 33 epoch  19/96 | train 86.9% | val 80.20% | test 76.46% | best 90.22% (val) | FR 0.1311 | lr 9.68e-03 | 101.9s
+  seed 33 epoch  20/96 | train 85.7% | val 89.73% | test 81.80% | best 90.22% (val) | FR 0.1295 | lr 9.61e-03 | 102.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  21/96 | train 89.6% | val 90.46% | test 83.88% | best 90.46% (val) | FR 0.1299 | lr 9.54e-03 | 103.8s
+  seed 33 epoch  22/96 | train 91.5% | val 82.15% | test 76.55% | best 90.46% (val) | FR 0.1296 | lr 9.46e-03 | 102.4s
+  seed 33 epoch  23/96 | train 87.9% | val 88.75% | test 79.64% | best 90.46% (val) | FR 0.1290 | lr 9.38e-03 | 102.4s
+  seed 33 epoch  24/96 | train 91.2% | val 90.46% | test 82.02% | best 90.46% (val) | FR 0.1288 | lr 9.29e-03 | 102.5s
+  seed 33 epoch  25/96 | train 91.8% | val 93.40% | test 84.76% | best 93.40% (val) | FR 0.1285 | lr 9.20e-03 | 102.6s
+  seed 33 epoch  26/96 | train 93.0% | val 84.84% | test 76.19% | best 93.40% (val) | FR 0.1289 | lr 9.10e-03 | 103.4s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  27/96 | train 91.6% | val 90.95% | test 84.54% | best 93.40% (val) | FR 0.1281 | lr 8.99e-03 | 104.3s
+  seed 33 epoch  28/96 | train 93.9% | val 93.40% | test 85.64% | best 93.40% (val) | FR 0.1281 | lr 8.88e-03 | 103.3s
+  seed 33 epoch  29/96 | train 93.2% | val 89.98% | test 82.82% | best 93.40% (val) | FR 0.1278 | lr 8.76e-03 | 102.8s
+  seed 33 epoch  30/96 | train 92.0% | val 89.98% | test 81.05% | best 93.40% (val) | FR 0.1267 | lr 8.64e-03 | 102.5s
+  seed 33 epoch  31/96 | train 93.9% | val 92.18% | test 82.86% | best 93.40% (val) | FR 0.1268 | lr 8.52e-03 | 102.6s
+  seed 33 epoch  32/96 | train 94.0% | val 92.67% | test 82.11% | best 93.40% (val) | FR 0.1269 | lr 8.39e-03 | 102.8s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  33/96 | train 93.8% | val 91.44% | test 86.84% | best 93.40% (val) | FR 0.1263 | lr 8.25e-03 | 103.8s
+  seed 33 epoch  34/96 | train 94.5% | val 93.40% | test 83.92% | best 93.40% (val) | FR 0.1265 | lr 8.12e-03 | 102.2s
+  seed 33 epoch  35/96 | train 94.0% | val 95.35% | test 86.04% | best 95.35% (val) | FR 0.1256 | lr 7.97e-03 | 102.0s
+  seed 33 epoch  36/96 | train 96.6% | val 91.44% | test 82.77% | best 95.35% (val) | FR 0.1252 | lr 7.83e-03 | 101.9s
+  seed 33 epoch  37/96 | train 91.0% | val 93.64% | test 86.26% | best 95.35% (val) | FR 0.1246 | lr 7.68e-03 | 102.2s
+  seed 33 epoch  38/96 | train 95.0% | val 94.38% | test 83.52% | best 95.35% (val) | FR 0.1246 | lr 7.53e-03 | 102.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  39/96 | train 96.4% | val 92.67% | test 81.58% | best 95.35% (val) | FR 0.1244 | lr 7.37e-03 | 103.5s
+  seed 33 epoch  40/96 | train 94.5% | val 93.15% | test 86.09% | best 95.35% (val) | FR 0.1243 | lr 7.21e-03 | 102.0s
+  seed 33 epoch  41/96 | train 96.2% | val 93.64% | test 84.01% | best 95.35% (val) | FR 0.1242 | lr 7.05e-03 | 101.8s
+  seed 33 epoch  42/96 | train 96.4% | val 94.87% | test 87.77% | best 95.35% (val) | FR 0.1242 | lr 6.88e-03 | 102.1s
+  seed 33 epoch  43/96 | train 95.8% | val 91.93% | test 85.42% | best 95.35% (val) | FR 0.1231 | lr 6.71e-03 | 102.0s
+  seed 33 epoch  44/96 | train 96.9% | val 91.44% | test 79.86% | best 95.35% (val) | FR 0.1237 | lr 6.55e-03 | 101.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  45/96 | train 94.2% | val 96.09% | test 84.41% | best 96.09% (val) | FR 0.1224 | lr 6.37e-03 | 103.3s
+  seed 33 epoch  46/96 | train 97.0% | val 96.58% | test 87.06% | best 96.58% (val) | FR 0.1226 | lr 6.20e-03 | 101.9s
+  seed 33 epoch  47/96 | train 96.9% | val 96.33% | test 85.16% | best 96.58% (val) | FR 0.1226 | lr 6.03e-03 | 102.4s
+  seed 33 epoch  48/96 | train 94.6% | val 95.35% | test 87.46% | best 96.58% (val) | FR 0.1218 | lr 5.85e-03 | 102.9s
+  seed 33 epoch  49/96 | train 97.5% | val 92.67% | test 83.75% | best 96.58% (val) | FR 0.1219 | lr 5.67e-03 | 102.8s
+  seed 33 epoch  50/96 | train 97.6% | val 93.89% | test 86.31% | best 96.58% (val) | FR 0.1221 | lr 5.50e-03 | 102.7s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  51/96 | train 98.0% | val 95.11% | test 86.48% | best 96.58% (val) | FR 0.1218 | lr 5.32e-03 | 103.3s
+  seed 33 epoch  52/96 | train 97.9% | val 95.35% | test 86.00% | best 96.58% (val) | FR 0.1219 | lr 5.14e-03 | 101.1s
+  seed 33 epoch  53/96 | train 97.8% | val 97.56% | test 85.29% | best 97.56% (val) | FR 0.1218 | lr 4.96e-03 | 101.5s
+  seed 33 epoch  54/96 | train 98.5% | val 96.58% | test 86.84% | best 97.56% (val) | FR 0.1220 | lr 4.78e-03 | 101.9s
+  seed 33 epoch  55/96 | train 97.9% | val 93.89% | test 83.83% | best 97.56% (val) | FR 0.1217 | lr 4.60e-03 | 101.7s
+  seed 33 epoch  56/96 | train 95.3% | val 96.33% | test 85.78% | best 97.56% (val) | FR 0.1207 | lr 4.43e-03 | 102.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  57/96 | train 98.1% | val 96.09% | test 87.28% | best 97.56% (val) | FR 0.1206 | lr 4.25e-03 | 103.4s
+  seed 33 epoch  58/96 | train 98.5% | val 96.58% | test 87.10% | best 97.56% (val) | FR 0.1209 | lr 4.07e-03 | 101.6s
+  seed 33 epoch  59/96 | train 98.4% | val 95.84% | test 86.40% | best 97.56% (val) | FR 0.1208 | lr 3.90e-03 | 101.8s
+  seed 33 epoch  60/96 | train 98.4% | val 96.33% | test 89.05% | best 97.56% (val) | FR 0.1212 | lr 3.73e-03 | 103.1s
+  seed 33 epoch  61/96 | train 98.8% | val 96.82% | test 87.19% | best 97.56% (val) | FR 0.1213 | lr 3.55e-03 | 102.7s
+  seed 33 epoch  62/96 | train 98.7% | val 97.07% | test 87.94% | best 97.56% (val) | FR 0.1213 | lr 3.39e-03 | 102.0s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  63/96 | train 98.9% | val 95.84% | test 86.62% | best 97.56% (val) | FR 0.1217 | lr 3.22e-03 | 103.6s
+  seed 33 epoch  64/96 | train 97.9% | val 95.35% | test 83.66% | best 97.56% (val) | FR 0.1212 | lr 3.05e-03 | 102.5s
+  seed 33 epoch  65/96 | train 98.8% | val 97.56% | test 86.48% | best 97.56% (val) | FR 0.1213 | lr 2.89e-03 | 103.0s
+  seed 33 epoch  66/96 | train 99.2% | val 95.35% | test 86.88% | best 97.56% (val) | FR 0.1213 | lr 2.73e-03 | 103.2s
+  seed 33 epoch  67/96 | train 99.0% | val 96.09% | test 87.77% | best 97.56% (val) | FR 0.1214 | lr 2.58e-03 | 103.2s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  68/96 | train 99.3% | val 96.58% | test 86.88% | best 97.56% (val) | FR 0.1215 | lr 2.42e-03 | 104.6s
+  seed 33 epoch  69/96 | train 99.4% | val 97.07% | test 87.94% | best 97.56% (val) | FR 0.1218 | lr 2.27e-03 | 102.5s
+  seed 33 epoch  70/96 | train 99.5% | val 97.31% | test 85.16% | best 97.56% (val) | FR 0.1216 | lr 2.13e-03 | 103.0s
+  seed 33 epoch  71/96 | train 99.7% | val 96.82% | test 88.03% | best 97.56% (val) | FR 0.1215 | lr 1.98e-03 | 101.2s
+  seed 33 epoch  72/96 | train 99.7% | val 96.33% | test 86.48% | best 97.56% (val) | FR 0.1217 | lr 1.85e-03 | 101.6s
+  seed 33 epoch  73/96 | train 99.7% | val 97.07% | test 85.87% | best 97.56% (val) | FR 0.1216 | lr 1.71e-03 | 101.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  74/96 | train 99.2% | val 96.82% | test 88.16% | best 97.56% (val) | FR 0.1213 | lr 1.58e-03 | 102.9s
+  seed 33 epoch  75/96 | train 99.7% | val 97.07% | test 88.12% | best 97.56% (val) | FR 0.1212 | lr 1.46e-03 | 101.6s
+  seed 33 epoch  76/96 | train 99.7% | val 97.07% | test 87.50% | best 97.56% (val) | FR 0.1214 | lr 1.34e-03 | 101.8s
+  seed 33 epoch  77/96 | train 99.8% | val 97.07% | test 86.40% | best 97.56% (val) | FR 0.1213 | lr 1.22e-03 | 101.8s
+  seed 33 epoch  78/96 | train 99.8% | val 96.58% | test 86.70% | best 97.56% (val) | FR 0.1214 | lr 1.11e-03 | 102.2s
+  seed 33 epoch  79/96 | train 99.7% | val 96.09% | test 86.17% | best 97.56% (val) | FR 0.1214 | lr 1.00e-03 | 102.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  80/96 | train 99.9% | val 96.82% | test 87.68% | best 97.56% (val) | FR 0.1214 | lr 9.03e-04 | 103.5s
+  seed 33 epoch  81/96 | train 99.7% | val 97.80% | test 87.41% | best 97.80% (val) | FR 0.1214 | lr 8.09e-04 | 102.5s
+  seed 33 epoch  82/96 | train 99.7% | val 97.56% | test 86.44% | best 97.80% (val) | FR 0.1215 | lr 7.19e-04 | 102.3s
+  seed 33 epoch  83/96 | train 99.9% | val 97.80% | test 86.26% | best 97.80% (val) | FR 0.1215 | lr 6.35e-04 | 102.1s
+  seed 33 epoch  84/96 | train 99.8% | val 97.56% | test 86.93% | best 97.80% (val) | FR 0.1217 | lr 5.58e-04 | 102.1s
+  seed 33 epoch  85/96 | train 99.9% | val 96.58% | test 87.50% | best 97.80% (val) | FR 0.1216 | lr 4.85e-04 | 102.1s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  86/96 | train 99.9% | val 97.80% | test 86.66% | best 97.80% (val) | FR 0.1216 | lr 4.19e-04 | 103.8s
+  seed 33 epoch  87/96 | train 100.0% | val 97.56% | test 87.54% | best 97.80% (val) | FR 0.1216 | lr 3.59e-04 | 103.5s
+  seed 33 epoch  88/96 | train 100.0% | val 98.29% | test 87.59% | best 98.29% (val) | FR 0.1217 | lr 3.05e-04 | 102.2s
+  seed 33 epoch  89/96 | train 100.0% | val 97.80% | test 87.46% | best 98.29% (val) | FR 0.1217 | lr 2.57e-04 | 102.1s
+  seed 33 epoch  90/96 | train 99.9% | val 98.04% | test 87.15% | best 98.29% (val) | FR 0.1217 | lr 2.16e-04 | 102.3s
+  seed 33 epoch  91/96 | train 100.0% | val 98.04% | test 87.54% | best 98.29% (val) | FR 0.1217 | lr 1.80e-04 | 102.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 33 epoch  92/96 | train 100.0% | val 98.53% | test 86.97% | best 98.53% (val) | FR 0.1217 | lr 1.52e-04 | 105.1s
+  seed 33 epoch  93/96 | train 100.0% | val 98.04% | test 87.19% | best 98.53% (val) | FR 0.1217 | lr 1.29e-04 | 103.7s
+  seed 33 epoch  94/96 | train 100.0% | val 98.04% | test 87.23% | best 98.53% (val) | FR 0.1217 | lr 1.13e-04 | 103.4s
+  seed 33 epoch  95/96 | train 99.9% | val 98.04% | test 87.15% | best 98.53% (val) | FR 0.1217 | lr 1.03e-04 | 103.6s
+  seed 33 epoch  96/96 | train 100.0% | val 98.04% | test 86.79% | best 98.53% (val) | FR 0.1217 | lr 1.00e-04 | 103.0s
+  seed 33 FINAL | best(val) 98.53% (ep 92) | sel test 86.97% | raw_final 86.79% | ema 87.15% | ema+tta4 88.07% | int16(ema) 87.01% | FR 0.1216
+seed 44:
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 44 epoch   1/96 | train 11.6% | val 11.25% | test 12.72% | best 11.25% (val) | FR 0.1353 | lr 1.25e-03 | 99.7s
+  seed 44 epoch   2/96 | train 21.4% | val 33.99% | test 35.47% | best 33.99% (val) | FR 0.1318 | lr 2.50e-03 | 99.6s
+  seed 44 epoch   3/96 | train 38.2% | val 31.78% | test 29.59% | best 33.99% (val) | FR 0.1288 | lr 3.75e-03 | 100.0s
+  seed 44 epoch   4/96 | train 54.5% | val 55.75% | test 59.28% | best 55.75% (val) | FR 0.1169 | lr 5.00e-03 | 100.0s
+  seed 44 epoch   5/96 | train 65.9% | val 75.79% | test 70.27% | best 75.79% (val) | FR 0.1127 | lr 6.25e-03 | 100.6s
+  seed 44 epoch   6/96 | train 73.2% | val 66.26% | test 70.14% | best 75.79% (val) | FR 0.1010 | lr 7.50e-03 | 100.5s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 44 epoch   7/96 | train 77.5% | val 72.62% | test 75.62% | best 75.79% (val) | FR 0.0965 | lr 8.75e-03 | 101.4s
+  seed 44 epoch   8/96 | train 82.4% | val 82.89% | test 81.40% | best 82.89% (val) | FR 0.0920 | lr 1.00e-02 | 100.5s
+  seed 44 epoch   9/96 | train 85.7% | val 87.53% | test 78.40% | best 87.53% (val) | FR 0.0893 | lr 1.00e-02 | 100.9s
+  seed 44 epoch  10/96 | train 89.4% | val 92.42% | test 75.93% | best 92.42% (val) | FR 0.0859 | lr 1.00e-02 | 100.6s
+  seed 44 epoch  11/96 | train 88.8% | val 88.26% | test 78.80% | best 92.42% (val) | FR 0.0810 | lr 9.99e-03 | 100.2s
+  seed 44 epoch  12/96 | train 91.2% | val 87.04% | test 79.99% | best 92.42% (val) | FR 0.0811 | lr 9.97e-03 | 100.3s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 44 epoch  13/96 | train 90.0% | val 90.71% | test 83.30% | best 92.42% (val) | FR 0.0778 | lr 9.95e-03 | 118.7s
+  seed 44 epoch  14/96 | train 94.4% | val 93.15% | test 83.52% | best 93.15% (val) | FR 0.0762 | lr 9.92e-03 | 98.7s
+  seed 44 epoch  15/96 | train 93.7% | val 92.91% | test 85.07% | best 93.15% (val) | FR 0.0741 | lr 9.88e-03 | 98.7s
+  seed 44 epoch  16/96 | train 93.4% | val 91.93% | test 77.08% | best 93.15% (val) | FR 0.0698 | lr 9.84e-03 | 98.7s
+  seed 44 epoch  17/96 | train 91.4% | val 91.20% | test 77.47% | best 93.15% (val) | FR 0.0669 | lr 9.79e-03 | 98.9s
+  seed 44 epoch  18/96 | train 96.1% | val 91.93% | test 79.42% | best 93.15% (val) | FR 0.0670 | lr 9.74e-03 | 99.9s
+upload: tmp/shd_heartbeat.log to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_console.log
+upload: tmp/shd_results_latest.zip to s3://esfa-shd-runs-969739653654/shd/20260921-031928/shd_results_latest.zip
+  seed 44 epoch  19/96 | train 89.5% | val 93.89% | test 82.77% | best 93.89% (val) | FR 0.0595 | lr 9.68e-03 | 102.1s
+  seed 44 epoch  20/96 | train 95.6% | val 94.13% | test 85.20% | best 94.13% (val) | FR 0.0595 | lr 9.61e-03 | 100.3s
+  seed 44 epoch  21/96 | train 95.8% | val 94.87% | test 83.52% | best 94.87% (val) | FR 0.0569 | lr 9.54e-03 | 100.4s
+  seed 44 epoch  22/96 | train 95.0% | val 93.89% | test 82.51% | best 94.87% (val) | FR 0.0606 | lr 9.46e-03 | 100.6s
+  seed 44 epoch  23/96 | train 97.5% | val 96.09% | test 83.17% | best 96.09% (val) | FR 0.0560 | lr 9.38e-03 | 100.6s
+  seed 44 epoch  24/96 | train 97.1% | val 95.35% | test 86.00% | best 96.09% (val) | FR 0.0550 | lr 9.29e-03 | 99.0s

@@ -1,0 +1,146 @@
+{
+ "20261202-050933-esfa-small": {
+  "last_out_write_utc": "2026-12-02T10:42:20Z",
+  "n_out_objects": 1
+ },
+ "20261202-051115-esfa-small": {
+  "last_out_write_utc": "2026-12-02T10:42:35Z",
+  "n_out_objects": 1
+ },
+ "20261202-051402-esfa-small": {
+  "last_out_write_utc": "2026-12-02T10:50:34Z",
+  "n_out_objects": 45
+ },
+ "20261202-051428-esfa-small": {
+  "last_out_write_utc": "2026-12-02T10:47:57Z",
+  "n_out_objects": 45
+ },
+ "20261202-051848-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T11:14:23Z",
+  "n_out_objects": 55
+ },
+ "20261202-051910-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T10:54:10Z",
+  "n_out_objects": 41
+ },
+ "20261202-052222-esfa-small": {
+  "last_out_write_utc": "2026-12-02T11:53:52Z",
+  "n_out_objects": 53
+ },
+ "20261202-052641-esfa-small": {
+  "last_out_write_utc": null,
+  "n_out_objects": 0
+ },
+ "20261202-052759-esfa-small": {
+  "last_out_write_utc": "2026-12-02T12:23:01Z",
+  "n_out_objects": 80
+ },
+ "20261202-052831-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T11:04:10Z",
+  "n_out_objects": 8
+ },
+ "20261202-052851-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T11:04:12Z",
+  "n_out_objects": 8
+ },
+ "20261202-052912-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T11:04:20Z",
+  "n_out_objects": 7
+ },
+ "20261202-055041-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:00:26Z",
+  "n_out_objects": 31
+ },
+ "20261202-055101-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:37:43Z",
+  "n_out_objects": 39
+ },
+ "20261202-055128-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:13:12Z",
+  "n_out_objects": 30
+ },
+ "20261202-055148-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:10:20Z",
+  "n_out_objects": 33
+ },
+ "20261202-055207-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:37:39Z",
+  "n_out_objects": 47
+ },
+ "20261202-064300-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:00:17Z",
+  "n_out_objects": 23
+ },
+ "20261202-064609-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T12:24:22Z",
+  "n_out_objects": 11
+ },
+ "20261202-070901-esfa-small": {
+  "last_out_write_utc": "2026-12-02T13:02:52Z",
+  "n_out_objects": 29
+ },
+ "20261202-073630-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T16:02:23Z",
+  "n_out_objects": 31
+ },
+ "20261202-073652-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T13:16:47Z",
+  "n_out_objects": 11
+ },
+ "20261202-073655-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T16:01:02Z",
+  "n_out_objects": 31
+ },
+ "20261202-074658-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T14:47:01Z",
+  "n_out_objects": 23
+ },
+ "20261202-074755-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T15:14:35Z",
+  "n_out_objects": 31
+ },
+ "20261202-074927-esfa-small": {
+  "last_out_write_utc": "2026-12-02T15:59:09Z",
+  "n_out_objects": 136
+ },
+ "20261202-075300-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T14:30:38Z",
+  "n_out_objects": 19
+ },
+ "20261202-080717-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T14:18:34Z",
+  "n_out_objects": 31
+ },
+ "20261202-105750-esfa-small": {
+  "last_out_write_utc": "2026-12-02T16:55:51Z",
+  "n_out_objects": 29
+ },
+ "20261202-110100-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T17:47:33Z",
+  "n_out_objects": 22
+ },
+ "20261202-110121-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T18:01:20Z",
+  "n_out_objects": 22
+ },
+ "20261202-113600-esfa-small": {
+  "last_out_write_utc": "2026-12-02T20:20:46Z",
+  "n_out_objects": 136
+ },
+ "20261202-115328-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T19:26:07Z",
+  "n_out_objects": 31
+ },
+ "20261202-115349-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T19:25:44Z",
+  "n_out_objects": 31
+ },
+ "20261202-115410-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T19:21:49Z",
+  "n_out_objects": 31
+ },
+ "20261202-115705-esfa-sota": {
+  "last_out_write_utc": "2026-12-02T17:35:21Z",
+  "n_out_objects": 5
+ }
+}

@@ -9,14 +9,14 @@ every published clean result (93.5-93.8%). Results land in
 
 | Method | SHD test | Protocol | Key ingredients |
 |---|---|---|---|
-| SpikCommander (2025/26) | 96.41 | no validation set (test-selected) | spiking attention, 0.19M params |
-| Pfa-SNN, Sun et al. 2025 | 96.26 +/- 0.08 | unspecified | delays + parameter-free attention |
+| SpikCommander (AAAI 2026) | 95.88 +/- 0.39 over 5 seeds (96.41 is one seed) | no validation set | spiking attention, 0.19M params |
+| PfA-SNN, Sun et al., Neural Networks 2025 | 96.26 (secondary source only; primary text not checked) | unspecified | parameter-free attention (delays not confirmed) |
 | Event SSM, Schoene et al. 2024 | 95.9 +/- 0.9 | unspecified | state-space model, not an SNN |
-| SE-adLIF, Baronig et al. 2025 | 95.81 +/- 0.56 (test-selected); **93.79 +/- 0.76 clean** (SHD*, 20% of train held out, 20 seeds) | both reported | adaptive LIF with symplectic Euler, 2 recurrent layers, dropout 0.15, no augmentation |
-| DCLS delays, Hammouamri et al. 2024 | 95.07 +/- 0.24 | test used as validation | 140 channels (pool 5), 10 ms bins, 2 x 256 LIF (tau 1.005 steps), per-synapse Gaussian delay up to 250 ms with sigma annealed to 0.5, BN, dropout 0.4, softmax summed over time |
-| DelRec, 2025 | **93.73 +/- 0.69 clean** (20% of train held out, 10 seeds) | clean | recurrent axonal delays + DCLS feedforward delays, blend + shift augmentation, 150 epochs |
+| SE-adLIF, Baronig et al. 2025 | 95.81 +/- 0.56 (test-selected); **93.79 +/- 0.76 with held-out validation** (SHD*, random 20% of train held out, not speaker-disjoint, 20 seeds) | both reported | adaptive LIF with symplectic Euler, 2 recurrent layers, dropout 0.15, no augmentation |
+| DCLS delays, Hammouamri et al. 2024 | 95.07 (95% CI +/- 0.24) | test used as validation | 140 channels (pool 5), 10 ms bins, 2 x 256 LIF (tau 1.005 steps), per-synapse Gaussian delay up to 250 ms with sigma annealed to 0.5, BN, dropout 0.4, softmax summed over time |
+| DelRec, Queant et al. 2025 (arXiv 2509.24852 v2) | **93.73 +/- 0.69** (20% of train held out, 10 seeds) | clean | recurrent axonal delays + DCLS feedforward delays, blend + shift augmentation, 150 epochs |
 | EventProp + loss shaping, Nowotny et al. 2025 | **93.5 +/- 0.7 clean** (n = 8) | 10-fold leave-one-speaker-out CV; final models trained on the full train file, test read once | input delay line, channel shift +-40 of 700, same-class blend |
-| Ours, v17 RSFA (old) | 94.61 best seed (final epoch, not a mean), 92.67 val-picked | random 5% validation | recurrent RSFA, 2 x 512, T = 250 |
+| Ours, v17 RSFA (old, test-informed) | 92.56 +/- 1.10 over 8 seeds at the final epoch (max 94.61) | random 5% validation, recipe developed on test | recurrent RSFA, 2 x 512, T = 250 |
 
 Observations that shape the design:
 * 81% of the SHD test file comes from two speakers (4 and 5) that never occur
@@ -143,6 +143,14 @@ validation or test look. Every other setting is the f_r1 recipe, seeds
 The gain is claimed only if the test mean over 6 seeds exceeds f_r1 by more
 than the paired seed SD. The arms are reported side by side whatever the
 outcome.
+
+**Outcome (runs finished 2026-12-02, collected and evaluated 2026-12-21;
+`results/shd_sota/ablation/ablation_table.json`).** abl_place 95.44 +/- 0.88
+vs f_r1 95.55 +/- 0.54, paired -0.11 +/- 1.05: no gain by the rule above.
+abl_place_nowarp - abl_place = -1.14 +/- 0.81 and abl_dense_nowarp - f_r1 =
+-2.08 +/- 0.65: consequence (i) is refuted, the warp augmentation helps both
+models. Exploratory: abl_place_nowarp - abl_dense_nowarp = +0.83 +/- 0.75.
+Interpretation in `paper/main.tex`, Section 6.
 
 ## 6. Generality and scale (owner directive 2026-12-02): direction and costed ladder plan
 

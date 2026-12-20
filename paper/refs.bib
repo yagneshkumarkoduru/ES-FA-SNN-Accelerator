@@ -1,0 +1,267 @@
+% Bibliography of the ES-FA paper (main text). Entries shared with the SG-FA
+% appendix (SHD dataset, SE-adLIF, DCLS delays, EventProp loss shaping,
+% surrogate gradients, SpikCommander) are taken from sgfa_refs.bib under their
+% sgfa_ keys so that no work is listed twice. Every entry below was checked on
+% 2026-12-21 against the arXiv record, Crossref, DBLP, PMLR, OpenReview or the
+% publisher page (title, authors, venue, year, link).
+
+@article{yin2021srnn,
+  author  = {Bojian Yin and Federico Corradi and Sander M. Boht{\'e}},
+  title   = {Accurate and efficient time-domain classification with adaptive spiking recurrent neural networks},
+  journal = {Nature Machine Intelligence},
+  volume  = {3},
+  number  = {10},
+  pages   = {905--913},
+  year    = {2021},
+  doi     = {10.1038/s42256-021-00397-w},
+  note    = {arXiv:2103.12593}
+}
+
+@article{bittar2022baseline,
+  author  = {Alexandre Bittar and Philip N. Garner},
+  title   = {A surrogate gradient spiking baseline for speech command recognition},
+  journal = {Frontiers in Neuroscience},
+  volume  = {16},
+  pages   = {865897},
+  year    = {2022},
+  doi     = {10.3389/fnins.2022.865897}
+}
+
+@misc{queant2025delrec,
+  author       = {Alexandre Queant and Ulysse Ran{\c{c}}on and Benoit R. Cottereau and Timoth{\'e}e Masquelier},
+  title        = {{DelRec}: learning delays in recurrent spiking neural networks},
+  year         = {2025},
+  howpublished = {arXiv preprint arXiv:2509.24852 (version 2, 15 October 2025)},
+  url          = {https://arxiv.org/abs/2509.24852v2}
+}
+
+@article{meszaros2025eventdelay,
+  author  = {Bal{\'a}zs M{\'e}sz{\'a}ros and James C. Knight and Thomas Nowotny},
+  title   = {Efficient event-based delay learning in spiking neural networks},
+  journal = {Nature Communications},
+  volume  = {16},
+  pages   = {10422},
+  year    = {2025},
+  doi     = {10.1038/s41467-025-65394-8},
+  note    = {arXiv:2501.07331}
+}
+
+@article{deckers2024colearning,
+  author  = {Laura Deckers and Laurens Van Damme and Werner Van Leekwijck and Ing Jyh Tsang and Steven Latr{\'e}},
+  title   = {Co-learning synaptic delays, weights and adaptation in spiking neural networks},
+  journal = {Frontiers in Neuroscience},
+  volume  = {18},
+  pages   = {1360300},
+  year    = {2024},
+  doi     = {10.3389/fnins.2024.1360300}
+}
+
+@inproceedings{schoene2024eventssm,
+  author    = {Mark Sch{\"o}ne and Neeraj Mohan Sushma and Jingyue Zhuge and Christian Mayr and Anand Subramoney and David Kappel},
+  title     = {Scalable Event-by-event Processing of Neuromorphic Sensory Signals With Deep State-Space Models},
+  booktitle = {International Conference on Neuromorphic Systems (ICONS)},
+  pages     = {124--131},
+  year      = {2024},
+  note      = {arXiv:2404.18508},
+  url       = {https://arxiv.org/abs/2404.18508}
+}
+
+@misc{zebendo2026convdelay,
+  author       = {L{\'u}cio Folly Sanches Zebendo and Eleonora Cicciarella and Michele Rossi},
+  title        = {Combining Convolution and Delay Learning in Recurrent Spiking Neural Networks},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2604.15997},
+  url          = {https://arxiv.org/abs/2604.15997}
+}
+
+@inproceedings{khalfaoui2023dcls,
+  author    = {Ismail Khalfaoui-Hassani and Thomas Pellegrini and Timoth{\'e}e Masquelier},
+  title     = {Dilated convolution with learnable spacings},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  note      = {arXiv:2112.03740},
+  url       = {https://arxiv.org/abs/2112.03740}
+}
+
+@article{perez2021heterogeneity,
+  author  = {Nicolas Perez-Nieves and Vincent C. H. Leung and Pier Luigi Dragotti and Dan F. M. Goodman},
+  title   = {Neural heterogeneity promotes robust learning},
+  journal = {Nature Communications},
+  volume  = {12},
+  pages   = {5791},
+  year    = {2021},
+  doi     = {10.1038/s41467-021-26022-3}
+}
+
+@inproceedings{fang2021plif,
+  author    = {Wei Fang and Zhaofei Yu and Yanqi Chen and Timoth{\'e}e Masquelier and Tiejun Huang and Yonghong Tian},
+  title     = {Incorporating Learnable Membrane Time Constant to Enhance Learning of Spiking Neural Networks},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {2661--2671},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.00266}
+}
+
+@misc{hinton2015distilling,
+  author       = {Geoffrey Hinton and Oriol Vinyals and Jeff Dean},
+  title        = {Distilling the Knowledge in a Neural Network},
+  year         = {2015},
+  howpublished = {arXiv preprint arXiv:1503.02531 (NIPS 2014 Deep Learning Workshop)},
+  url          = {https://arxiv.org/abs/1503.02531}
+}
+
+@inproceedings{guo2017calibration,
+  author    = {Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger},
+  title     = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {70},
+  pages     = {1321--1330},
+  year      = {2017},
+  url       = {https://proceedings.mlr.press/v70/guo17a.html}
+}
+
+@inproceedings{caruana2004ensemble,
+  author    = {Rich Caruana and Alexandru Niculescu-Mizil and Geoff Crew and Alex Ksikes},
+  title     = {Ensemble selection from libraries of models},
+  booktitle = {Proceedings of the 21st International Conference on Machine Learning (ICML)},
+  year      = {2004},
+  doi       = {10.1145/1015330.1015432}
+}
+
+@misc{neculae2020ensembles,
+  author       = {Georgiana Neculae and Oliver Rhodes and Gavin Brown},
+  title        = {Ensembles of Spiking Neural Networks},
+  year         = {2020},
+  howpublished = {arXiv preprint arXiv:2010.14619},
+  url          = {https://arxiv.org/abs/2010.14619}
+}
+
+@inproceedings{zhang2018mixup,
+  author    = {Hongyi Zhang and Moustapha Cisse and Yann N. Dauphin and David Lopez-Paz},
+  title     = {mixup: Beyond Empirical Risk Minimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  note      = {arXiv:1710.09412},
+  url       = {https://arxiv.org/abs/1710.09412}
+}
+
+@inproceedings{jaitly2013vtlp,
+  author    = {Navdeep Jaitly and Geoffrey E. Hinton},
+  title     = {Vocal Tract Length Perturbation ({VTLP}) improves speech recognition},
+  booktitle = {ICML 2013 Workshop on Deep Learning for Audio, Speech and Language Processing},
+  year      = {2013},
+  url       = {http://www.cs.toronto.edu/~ndjaitly/jaitly-icml13.pdf}
+}
+
+@article{abdelhamid2014cnn,
+  author  = {Ossama Abdel-Hamid and Abdel-rahman Mohamed and Hui Jiang and Li Deng and Gerald Penn and Dong Yu},
+  title   = {Convolutional Neural Networks for Speech Recognition},
+  journal = {IEEE/ACM Transactions on Audio, Speech, and Language Processing},
+  volume  = {22},
+  number  = {10},
+  pages   = {1533--1545},
+  year    = {2014},
+  doi     = {10.1109/TASLP.2014.2339736}
+}
+
+@inproceedings{mertins2006warping,
+  author    = {Alfred Mertins and Jan Rademacher},
+  title     = {Frequency-Warping Invariant Features for Automatic Speech Recognition},
+  booktitle = {Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages     = {1025--1028},
+  year      = {2006}
+}
+
+@article{umesh1999scale,
+  author  = {S. Umesh and Leon Cohen and Nenad Marinovic and Douglas J. Nelson},
+  title   = {Scale transform in speech analysis},
+  journal = {IEEE Transactions on Speech and Audio Processing},
+  volume  = {7},
+  number  = {1},
+  pages   = {40--45},
+  year    = {1999}
+}
+
+@article{anden2014scattering,
+  author  = {Joakim And{\'e}n and St{\'e}phane Mallat},
+  title   = {Deep Scattering Spectrum},
+  journal = {IEEE Transactions on Signal Processing},
+  volume  = {62},
+  number  = {16},
+  pages   = {4114--4128},
+  year    = {2014},
+  doi     = {10.1109/TSP.2014.2326991}
+}
+
+@article{sieroka2006cochlea,
+  author  = {Norman Sieroka and Hans G{\"u}nter Dosch and Andr{\'e} Rupp},
+  title   = {Semirealistic models of the cochlea},
+  journal = {The Journal of the Acoustical Society of America},
+  volume  = {120},
+  number  = {1},
+  pages   = {297--304},
+  year    = {2006},
+  doi     = {10.1121/1.2204438}
+}
+
+@inproceedings{ganin2015dann,
+  author    = {Yaroslav Ganin and Victor Lempitsky},
+  title     = {Unsupervised Domain Adaptation by Backpropagation},
+  booktitle = {Proceedings of the 32nd International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {37},
+  pages     = {1180--1189},
+  year      = {2015}
+}
+
+@inproceedings{frenkel2022reckon,
+  author    = {Charlotte Frenkel and Giacomo Indiveri},
+  title     = {{ReckOn}: A 28nm Sub-mm$^2$ Task-Agnostic Spiking Recurrent Neural Network Processor Enabling On-Chip Learning over Second-Long Timescales},
+  booktitle = {IEEE International Solid-State Circuits Conference (ISSCC)},
+  year      = {2022},
+  doi       = {10.1109/ISSCC42614.2022.9731734},
+  note      = {arXiv:2208.09759}
+}
+
+@misc{bos2024xylo,
+  author       = {Hannah Bos and Dylan R. Muir},
+  title        = {Micro-power spoken keyword spotting on {Xylo Audio 2}},
+  year         = {2024},
+  howpublished = {arXiv preprint arXiv:2406.15112},
+  url          = {https://arxiv.org/abs/2406.15112}
+}
+
+@misc{addy2026hyvox,
+  author       = {Snehasis Addy and Eduardo Calle Ortiz and Prashant Shenoy and Phuc Nguyen},
+  title        = {{HyVox}: Rethinking Low-Power Voice Intelligence towards Neuromorphic-von Neumann Edge Computing},
+  year         = {2026},
+  howpublished = {arXiv preprint arXiv:2611.03735},
+  url          = {https://arxiv.org/abs/2611.03735}
+}
+
+@inproceedings{ni2021wrapnet,
+  author    = {Renkun Ni and Hong-Min Chu and Oscar Casta{\~n}eda and Ping-yeh Chiang and Christoph Studer and Tom Goldstein},
+  title     = {{WrapNet}: Neural Net Inference with Ultra-Low-Precision Arithmetic},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2007.13242},
+  url       = {https://arxiv.org/abs/2007.13242}
+}
+
+@misc{lattice2025ice40up,
+  author       = {{Lattice Semiconductor}},
+  title        = {{iCE40 UltraPlus} Family Data Sheet},
+  year         = {2025},
+  howpublished = {Document FPGA-DS-02008, version 2.4},
+  url          = {https://www.latticesemi.com/Products/FPGAandCPLD/iCE40UltraPlus}
+}
+
+@inproceedings{shah2019nextpnr,
+  author    = {David Shah and Eddie Hung and Claire Wolf and Serge Bazanski and Dan Gisselquist and Miodrag Milanovi{\'c}},
+  title     = {Yosys+nextpnr: An Open Source Framework from {Verilog} to Bitstream for Commercial {FPGAs}},
+  booktitle = {IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)},
+  year      = {2019},
+  note      = {arXiv:1903.10407},
+  url       = {https://arxiv.org/abs/1903.10407}
+}

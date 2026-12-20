@@ -1,0 +1,6 @@
+abl_dense_nowarp_11	--tag abl_dense_nowarp --seed 11 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+abl_dense_nowarp_12	--tag abl_dense_nowarp --seed 12 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+abl_dense_nowarp_13	--tag abl_dense_nowarp --seed 13 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+abl_dense_nowarp_14	--tag abl_dense_nowarp --seed 14 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+abl_dense_nowarp_15	--tag abl_dense_nowarp --seed 15 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+abl_dense_nowarp_16	--tag abl_dense_nowarp --seed 16 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

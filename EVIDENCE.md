@@ -1,5 +1,114 @@
 # EVIDENCE.md - ES-FA-SNN-Accelerator
 
+## Current status (2026-12-21; supersedes every earlier headline below)
+
+Class: MEASURED (training and single test reads on the real SHD files, AWS
+L4 GPUs) unless marked. Protocol: validation = training speakers 6 and 7
+(speaker-disjoint), every choice on validation, one test read per final
+model. Paper: `paper/main.tex` / `paper/PAPER.md`.
+
+| Model | Test accuracy (mean +/- SD over seeds) | Selection | Source |
+|---|---|---|---|
+| Three delay-network recipes (split mode) | pool means 95.55 +/- 0.54 (LIF 512x2), 94.80 +/- 0.72 (adLIF 256x2), 94.31 +/- 0.36 (LIF 512x2 + mixup, the pool chosen by the pre-written validation rule); 6 seeds each | validation | `results/shd_sota/final/` |
+| Full-train LIF 512x2 | 95.56 +/- 0.25 (7 seeds) | fixed final-epoch rule | same |
+| Distilled students | 95.63 +/- 0.18 (split, 3 seeds); 95.82 +/- 0.23 (full-train, 3 seeds) | recipe fixed before test | same |
+| Committees (24-model split pool) | 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | members, temperatures, rule on validation | `results/shd_sota/final/committee_pool24.json` |
+| Place-tied first layer (ours), pre-registered ablation | 95.44 +/- 0.88 vs dense 95.55 +/- 0.54; paired -0.11 +/- 1.05 (6 seeds, p = 1.0): **no gain**; 373x fewer layer-1 synaptic parameters | validation | `results/shd_sota/ablation/ablation_table.json` |
+| Small integer model, 37,396 params (branch research/esfa-clean) | 91.34 +/- 1.80 (5 seeds, bit-exact integer) | speaker-fold CV | that branch, `results/shd_clean_small/final2/` |
+| iCE40UP5K core (branch research/esfa-silicon) | no accuracy (random weights); 4,454 / 5,280 LC, 20 MHz, 2,264 / 2,264 test inputs bit-exact vs integer reference | SIMULATION | that branch, `results/silicon/` |
+
+Target 96.5% (owner, single models and committees): **not met** (best
+single-model pool 95.63 / 95.82, best committee 96.02).
+
+### Place-tied delay ablation (runs 20261202-115328, -115349, -115410; collected from S3 2026-12-21)
+
+The three arms pre-stated in `docs/SOTA_PUSH.md` section 5 finished on
+2026-12-02 after the last write-up and were collected read-only on
+2026-12-21 (`results/shd_sota/ablation/`, per-seed JSONs, logs, summaries;
+probabilities and checkpoints left in S3). Seeds 11-16, split protocol,
+TTA warpshift5, test read once per seed.
+
+| Arm | Params | Test | Val (TTA) |
+|---|---:|---|---:|
+| f_r1: dense layer 1, warp on | 690,176 | 95.55 +/- 0.54 | 84.90 |
+| abl_place: place-tied layer 1 (F 16, K 12, s 4), warp on | 595,360 | 95.44 +/- 0.88 | 85.72 |
+| abl_dense_nowarp | 690,176 | 93.47 +/- 0.68 | 82.07 |
+| abl_place_nowarp | 595,360 | 94.30 +/- 0.41 | 84.81 |
+
+| Comparison | Paired test diff (6 seeds) | Exact sign-flip p |
+|---|---|---:|
+| abl_place - f_r1 (pre-stated; the contribution) | -0.11 +/- 1.05 | 1.00 |
+| abl_place_nowarp - abl_place (pre-stated) | -1.14 +/- 0.81 | 0.063 |
+| abl_dense_nowarp - f_r1 (pre-stated) | -2.08 +/- 0.65 | 0.031 |
+| abl_place_nowarp - abl_dense_nowarp (exploratory, not pre-stated) | +0.83 +/- 0.75 | 0.063 |
+
+Verdict by the pre-stated rule (gain only if the mean exceeds f_r1 by more
+than the paired SD): **no accuracy gain**. The layer matches the dense layer
+within seed noise with 384 instead of 143,360 layer-1 synaptic parameters
+(weights + delays) and 48 instead of 512 units reached per input event.
+Prediction (i) of the derivation (linear channel warp is mis-specified and
+redundant) is **refuted**: removing warp costs 2.08 points (dense) and 1.14
+points (place-tied). This contradicts the expectation written in
+`docs/SOTA_PUSH.md` section 5. Analysis script:
+`experiments/shd_sota/ablation_table.py`.
+
+### Novelty statement (updated 2026-12-21)
+
+- The 94.3-96.0% results are a re-tuned baseline (DCLS-style delays, LIF and
+  SE-adLIF neurons, EventProp-style shift and blend augmentation, VTLP-style
+  warp, mixup, TTA, greedy temperature-scaled committees, distillation).
+- Place-tied delay synapses: the closest prior work is frequency-axis
+  convolution in speech CNNs motivated by vocal-tract-length shifts
+  (Abdel-Hamid et al., IEEE/ACM TASLP 22(10), 2014), VTL as a log-frequency
+  translation (Umesh et al. 1999; Mertins and Rademacher, ICASSP 2006), and a
+  spiking model with a shared kernel along the channel index in its recurrent
+  weights plus learnable recurrent delays (Zebendo, Cicciarella, Rossi, arXiv
+  2604.15997, 2026). No prior work found that derives the translation from
+  the SHD cochlea model or ties learnable spiking delays across place in the
+  input layer. Verdict: **incremental**; the ablation shows parity, not a
+  gain, so the defensible claim is the memory and fan-out reduction at equal
+  accuracy plus the derivation and its partly failed prediction.
+- Integer model and iCE40 core: engineering (bit-shift adLIF and
+  quantisation-aware training are published; see the esfa-clean ledger).
+
+### Old September/October runs re-checked (2026-12-21)
+
+All 63 runs under `shd/<run-id>/` in S3 were indexed from their console logs
+and the JSON members of their results zips (`results/shd_legacy/`). Nothing
+reaches 95% under a fixed rule. Fixed-rule final-epoch EMA+TTA8 readings of
+the v17 recipe: 512x2 400 ep 92.56 +/- 1.10 (n = 8, max 94.61); 1024x2
+400 ep 93.12 +/- 0.73 (n = 5, max 93.95); SE-adLIF 1024x2 400 ep 92.49 +/-
+0.57 (n = 2). The 94.61% that the main-branch README draft called the "best
+single model" is the maximum of 8 seeds of a recipe developed on the test
+file, not a result. Pitfalls confirmed: `best_sel_acc` / `val_acc` are a
+random 5% split of training speakers (99-100%), `elapsed_s` is seconds per
+epoch, the 95.14% of run 20261001-182007 is a per-epoch test peak, and the
+96.14% figure belongs to a GTSRB model (`shd/staging/`, another project).
+
+### Spend
+
+| Period | Basis | USD |
+|---|---|---|
+| 2026-12-02, all 37 ES-FA cloud runs (esfa-sota 25.27, esfa-small 7.56) | run ledger launch/end times x recorded spot or on-demand list price (MODEL) | 32.83 (41.3 instance-hours) |
+| 2026-09-16 to 2026-10-11, 57 runs with a device record | first-to-last S3 write per run x on-demand c6i.8xlarge 1.36 or g5.xlarge 1.006 USD/h (upper-bound MODEL; earlier per-campaign notes below sum to about 380 USD for the runs they cover) | at most 1,103 |
+
+Sources: `results/spend_2026-12.json`, `results/spend_2026-09_10_legacy.json`
+(`python experiments/spend_table.py`). No AWS resources were created on
+2026-12-21; S3 reads only.
+
+### Corrections to published reference points (2026-12-21)
+
+SRNN (Yin et al. 2021) reports 90.4% on SHD (92.45% was quoted here in
+error); DCLS (Hammouamri et al. 2024) 95.07% carries a 95% CI of +/-0.24 and
+used the test set as validation; SE-adLIF SHD* 93.79 +/- 0.76 holds out a
+random 20% of the training file (not speaker-disjoint); SpikCommander is
+95.88 +/- 0.39 over 5 seeds without a validation split (96.41% is one seed);
+DelRec 93.73 +/- 0.69 is from arXiv v2.
+
+---
+
+## Historical record (2026-09 to 2026-12-02, kept unchanged except marked corrections)
+
 Verified: 2026-09-21. Every headline number below maps to an exact source file.
 Classes: MEASURED = board/hardware run. MODEL = C engine / estimator output.
 SIMULATION = Python training or replay simulation. PUBLISHED = from cited paper.
@@ -20,7 +129,7 @@ Source: `experiments/benchmark_shd_rplif.py`, `results/shd_rplif_v2/aggregate.js
 | RPLIF SOP reduction | 89.4% | SIMULATION | same |
 | RPLIF vs PLIF delta | +3.61pp (recurrence helps) | SIMULATION | both aggregates |
 | RPLIF vs snntorch Leaky | +7.85pp | SIMULATION | both aggregates |
-| Gap to SRNN (Yin et al. 2021) | -14.58pp (92.45% - 77.87%) | gap analysis | SRNN: PUBLISHED |
+| Gap to SRNN (Yin et al. 2021) | -12.5pp (90.4% - 77.87%; corrected 2026-12-21: the paper reports 90.4% for its SRNN, the 92.4% in its table is the CNN baseline of Cramer et al., and 92.45% appears nowhere) | gap analysis | SRNN: PUBLISHED |
 
 **Honest assessment of gap to SRNN:**
 The -14.58pp gap has three known root causes:
@@ -60,10 +169,10 @@ Source: `experiments/benchmark_shd_esfa.py`, `results/shd_esfa_v2/aggregate.json
 
 | System | SHD Accuracy | Paper |
 |---|---|---|
-| DECOLLE + learned delays | 95.00% | Hammouamri et al., ICLR 2024 |
+| DCLS learned delays (corrected 2026-12-21; earlier miscited as "DECOLLE + learned delays, 95.00%") | 95.07% (95% CI +/-0.24, test set used as validation) | Hammouamri et al., ICLR 2024 |
 | LSTM (ANN baseline) | 94.17% | Cramer et al., IEEE TNNLS 2022 |
 | PLIF (128->128->20) | 92.66% | Fang et al., ICCV 2021 |
-| SRNN (rec-LIF 128->128->20) | 92.45% ±0.46% (5 seeds) | Yin et al., Nature MI 2021 |
+| SRNN (rec-LIF 128->128->20) | 90.4% (corrected 2026-12-21 from 92.45%) | Yin et al., Nature MI 2021 |
 | SpyTorch LIF | 83.20% | Zenke & Neftci, Proc. IEEE 2021 |
 | **ES-FA PLIF (this work)** | **74.26% ±0.53% (3 seeds)** | this repo 2026-09-12 |
 | snntorch Leaky (our baseline) | 70.02% ±2.10% (3 seeds) | this repo 2026-09-12 |
@@ -525,7 +634,7 @@ Interpretation (honest): the three-seed reproduction of the reference recipe
 implementation's single reported seed (90.72%). The ES-FA additions
 (deterministic evaluation, EMA deployment, quality-gated committee) raise the
 headline to 92.07% +/- 0.17pp, above the released reference checkpoint and
-numerically comparable to the published SRNN paper number (92.45% +/- 0.46,
+above the published SRNN paper number (90.4%; the 92.45% +/- 0.46 quoted here before 2026-12-21 is not in the paper,
 single model). The committee is a three-model ensemble, so any parity claim
 against published single-model results must state that.
 
@@ -647,7 +756,7 @@ results/cloud_v21_20260929-052312/ (final zips and console logs); earlier
 version artifacts under results/ per run id; all cloud copies under
 s3://<private-bucket>/shd/<run-id>/.
 
-## Committee campaign (2026-10-01 through 2026-10-08): 95.19 percent
+## Committee campaign (2026-10-01 through 2026-10-08): 95.19 percent (TEST-SELECTED, not a result)
 
 Class: SIMULATION (cloud runs; committee evaluation on g5.xlarge CUDA).
 
@@ -713,7 +822,7 @@ Findings:
 - Cost: about USD 330 for the campaign (v23 wave 64, CPU wave 174, seed 5+11
   66, eval instance 26).
 
-## Mixed-width committee campaign (2026-11-13/14): 95.27 percent
+## Mixed-width committee campaign (2026-11-13/14): 95.27 percent (TEST-SELECTED, not a result)
 
 Class: SIMULATION (local CUDA evaluation, RTX 4060; members from cloud runs).
 
@@ -990,17 +1099,12 @@ across agents and limited parallelism).
 
 ## Known issues
 
-1. **SHD accuracy (updated 2026-11-14, mixed-width committee campaign):**
-   best measured single member is seed 271 (RSFA + HPI + CSMR, 400 epochs,
-   1024x2) at 93.90% EMA / 93.95% EMA+TTA8. Best committee is the selected
-   mixed-width top-5 (seeds 42, 271, 2026 at 1024x2 plus seeds 271, 777 at
-   512x2) with temporal-warp TTA at **95.27%** single draw and **95.16%
-   +/- 0.07pp** over 10 plain-committee draws; the conservative no-selection
-   11-member committee gives 94.91% +/- 0.08. Committee results are
-   ensembles and the selected subset carries a test-informed selection bias;
-   single-model parity with the 95-96% published frontier is not claimed.
-   See the mixed-width committee campaign section above for the full table
-   and caveats.
+1. **SHD accuracy (updated 2026-12-21):** the reference numbers are the
+   speaker-disjoint results in the section "SHD 96.5 push, clean protocol"
+   and the 2026-12-21 sections at the top of this file. Everything from the
+   2026-09/10 campaigns (v12-v23, committees up to 95.27%) was obtained while
+   reading the test file and is not a result; fixed-rule final-epoch
+   readings of those runs are indexed in `results/shd_legacy/`.
 2. exp5 adaptive mode is WORSE than exp1 on MNIST (879.68% higher energy proxy). Do not
    present exp5 as an improvement.
 3. All energy figures are MODEL estimates (C-engine 4.43 pJ/SOP). Board power on hardware

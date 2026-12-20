@@ -1,0 +1,1676 @@
+{
+ "class": "SIMULATION (training on real SHD; test file read every epoch during recipe development: not a clean protocol)",
+ "source": "s3 bucket prefix shd/<run-id>/ (console logs and JSON members of results zips; checkpoints not downloaded)",
+ "runs": [
+  {
+   "run_id": "20260916-232658",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260917-002256",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260917-054542",
+   "version": "v5",
+   "header": "ES-FA SHD v5 | hidden=512 | dt=4.0ms | T=250 | epochs=160 | seeds=[42, 123] | governor=True | dual_readout=True | device=cpu",
+   "hidden": 512,
+   "layers": null,
+   "epochs_planned": 160,
+   "seeds": [
+    {
+     "tag": "shd_v5_innovation",
+     "seed": 42,
+     "epochs_logged": 160,
+     "n_params": 631338,
+     "final_test_acc": 0.8034,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.7986,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 92,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8034,
+     "firing_rate": null,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v5_innovation",
+     "seed": 123,
+     "epochs_logged": 160,
+     "n_params": 631338,
+     "final_test_acc": 0.8127,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.814,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 80,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8127,
+     "firing_rate": null,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260917-144342",
+   "version": "v6",
+   "header": "ES-FA SHD v6 | hidden=256 | layers=2 | dt=4.0ms | T=250 | epochs=200 | seeds=[42, 123, 999] | governor=True/hinge eta=3.0 | dual_readout=True | device=cpu",
+   "hidden": 256,
+   "layers": 2,
+   "epochs_planned": 200,
+   "seeds": []
+  },
+  {
+   "run_id": "20260917-165146",
+   "version": "v7",
+   "header": "ES-FA SHD v7 | hidden=320 | layers=2 | dt=4.0ms | T=250 | epochs=160 | seeds=[42, 123, 999] | BN on hidden currents | dropout=0.1 | warmup=5 | governor=True/hinge eta=2.0 | dual_readout=True | device=cpu",
+   "hidden": 320,
+   "layers": 2,
+   "epochs_planned": 160,
+   "seeds": []
+  },
+  {
+   "run_id": "20260917-175004",
+   "version": "v8",
+   "header": "ES-FA SHD v8 | hidden=320 | layers=2 | dt=4.0ms | T=250 | epochs=160 | seeds=[42, 123, 999] | LN on hidden currents | dropout=0.1 | warmup=5 | governor=True/hinge eta=2.0 | dual_readout=True | device=cpu",
+   "hidden": 320,
+   "layers": 2,
+   "epochs_planned": 160,
+   "seeds": []
+  },
+  {
+   "run_id": "20260917-182205",
+   "version": "v9",
+   "header": "ES-FA SHD v9 | hidden=512 | layers=1 | dt=4.0ms | T=250 | epochs=200 | seeds=[42, 123, 999] | dropout=0.15 | warmup=5 | governor=True/hinge eta=2.0 | dual_readout=True | device=cpu",
+   "hidden": 512,
+   "layers": 1,
+   "epochs_planned": 200,
+   "seeds": [
+    {
+     "tag": "shd_v9_innovation",
+     "seed": 42,
+     "epochs_logged": 200,
+     "n_params": 631338,
+     "final_test_acc": 0.8074,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.8065,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 98,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8074,
+     "firing_rate": null,
+     "source": "shd_results_latest.zip (partial)"
+    }
+   ]
+  },
+  {
+   "run_id": "20260917-205308",
+   "version": "v10",
+   "header": "ES-FA SHD v10 | SRNN-ALIF faithful port | hidden=128 | layers=2 | T=250 @ 4.0ms | epochs=19 | seeds=[42, 123, 999] | batch=64 | lr=0.01 eps=1e-05 | step=10x0.5 | beta=1.8 b0=0.01 | sum_start=11 | device=cpu",
+   "hidden": 128,
+   "layers": 2,
+   "epochs_planned": 19,
+   "seeds": [
+    {
+     "tag": "shd_v10_srnn",
+     "seed": 42,
+     "epochs_logged": 19,
+     "n_params": 142376,
+     "final_test_acc": 0.8675,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.8653,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 18,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.871,
+     "firing_rate": 0.0818,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v10_srnn",
+     "seed": 123,
+     "epochs_logged": 19,
+     "n_params": 142376,
+     "final_test_acc": 0.0574,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.0592,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 14,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.0592,
+     "firing_rate": 0.002,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v10_srnn",
+     "seed": 999,
+     "epochs_logged": 19,
+     "n_params": 142376,
+     "final_test_acc": 0.864,
+     "ema_test_acc": null,
+     "tta_test_acc": null,
+     "int16_test_acc": 0.8635,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 15,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8666,
+     "firing_rate": 0.0894,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260917-212045",
+   "version": "v11",
+   "header": "ES-FA SHD v11 | ALIF backbone + ES-FA improvements | hidden=128 | layers=2 | T=250 @ 4.0ms | epochs=80 (warmup 5) | seeds=[42, 123, 999] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | device=cpu",
+   "hidden": 128,
+   "layers": 2,
+   "epochs_planned": 80,
+   "seeds": [
+    {
+     "tag": "shd_v11_esfa",
+     "seed": 42,
+     "epochs_logged": 80,
+     "n_params": 142376,
+     "final_test_acc": 0.8494,
+     "ema_test_acc": 0.8503,
+     "tta_test_acc": 0.8445,
+     "int16_test_acc": 0.8445,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 20,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8587,
+     "firing_rate": 0.0723,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v11_esfa",
+     "seed": 123,
+     "epochs_logged": 80,
+     "n_params": 142376,
+     "final_test_acc": 0.042,
+     "ema_test_acc": 0.0398,
+     "tta_test_acc": 0.049,
+     "int16_test_acc": 0.0539,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 57,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.0632,
+     "firing_rate": 0.0018,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v11_esfa",
+     "seed": 999,
+     "epochs_logged": 80,
+     "n_params": 142376,
+     "final_test_acc": 0.8693,
+     "ema_test_acc": 0.8693,
+     "tta_test_acc": 0.8679,
+     "int16_test_acc": 0.8706,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 61,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8781,
+     "firing_rate": 0.0968,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260918-031418",
+   "version": "v12",
+   "header": "ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=160 | layers=2 | T=250 @ 4.0ms | epochs=64 (warmup 5) | seeds=[42, 123, 999] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | device=cpu",
+   "hidden": 160,
+   "layers": 2,
+   "epochs_planned": 64,
+   "seeds": [
+    {
+     "tag": "shd_v12_bounded",
+     "seed": 42,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8794,
+     "ema_test_acc": 0.8803,
+     "tta_test_acc": 0.8803,
+     "int16_test_acc": 0.8781,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 60,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.883,
+     "firing_rate": 0.1142,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_bounded",
+     "seed": 123,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.9046,
+     "ema_test_acc": 0.9015,
+     "tta_test_acc": 0.9055,
+     "int16_test_acc": 0.9024,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 51,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9086,
+     "firing_rate": 0.0807,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_bounded",
+     "seed": 999,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8874,
+     "ema_test_acc": 0.8852,
+     "tta_test_acc": 0.8949,
+     "int16_test_acc": 0.8865,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 49,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8984,
+     "firing_rate": 0.1211,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260918-135329",
+   "version": "v12",
+   "header": "ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=160 | layers=2 | T=250 @ 4.0ms | epochs=64 (warmup 5) | seeds=[7, 2026, 314, 271] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | device=cpu",
+   "hidden": 160,
+   "layers": 2,
+   "epochs_planned": 64,
+   "seeds": [
+    {
+     "tag": "shd_v12_committee",
+     "seed": 7,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8419,
+     "ema_test_acc": 0.8472,
+     "tta_test_acc": 0.8498,
+     "int16_test_acc": 0.8454,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 31,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8564,
+     "firing_rate": 0.1158,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_committee",
+     "seed": 271,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8807,
+     "ema_test_acc": 0.886,
+     "tta_test_acc": 0.8843,
+     "int16_test_acc": 0.8869,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 37,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9068,
+     "firing_rate": 0.1317,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_committee",
+     "seed": 314,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8746,
+     "ema_test_acc": 0.8772,
+     "tta_test_acc": 0.8772,
+     "int16_test_acc": 0.8785,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 25,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8856,
+     "firing_rate": 0.0857,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_committee",
+     "seed": 2026,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8286,
+     "ema_test_acc": 0.8273,
+     "tta_test_acc": 0.833,
+     "int16_test_acc": 0.8264,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 46,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8463,
+     "firing_rate": 0.1051,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260919-040352",
+   "version": "v12",
+   "header": "ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=192 | layers=2 | T=250 @ 4.0ms | epochs=64 (warmup 5) | seeds=[5, 777, 4096] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | device=cpu",
+   "hidden": 192,
+   "layers": 2,
+   "epochs_planned": 64,
+   "seeds": [
+    {
+     "tag": "shd_v12_w192",
+     "seed": 5,
+     "epochs_logged": 64,
+     "n_params": 250408,
+     "final_test_acc": 0.8768,
+     "ema_test_acc": 0.8781,
+     "tta_test_acc": 0.8768,
+     "int16_test_acc": 0.879,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 52,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8807,
+     "firing_rate": 0.1247,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_w192",
+     "seed": 777,
+     "epochs_logged": 64,
+     "n_params": 250408,
+     "final_test_acc": 0.8922,
+     "ema_test_acc": 0.898,
+     "tta_test_acc": 0.9037,
+     "int16_test_acc": 0.8989,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 47,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.905,
+     "firing_rate": 0.0801,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_w192",
+     "seed": 4096,
+     "epochs_logged": 64,
+     "n_params": 250408,
+     "final_test_acc": 0.8467,
+     "ema_test_acc": 0.8507,
+     "tta_test_acc": 0.8542,
+     "int16_test_acc": 0.8489,
+     "val_selected_test_acc": null,
+     "selection": null,
+     "best_epoch": 58,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8573,
+     "firing_rate": 0.05,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260920-222241",
+   "version": "v12",
+   "header": "ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=160 | layers=2 | T=250 @ 4.0ms | epochs=64 (warmup 5) | seeds=[11, 22, 33, 44] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 160,
+   "layers": 2,
+   "epochs_planned": 64,
+   "seeds": [
+    {
+     "tag": "shd_v12_valclean",
+     "seed": 11,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8308,
+     "ema_test_acc": 0.8264,
+     "tta_test_acc": 0.8375,
+     "int16_test_acc": 0.8251,
+     "val_selected_test_acc": 0.8286,
+     "selection": "val",
+     "best_epoch": 56,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8392,
+     "firing_rate": 0.1552,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_valclean",
+     "seed": 22,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8962,
+     "ema_test_acc": 0.9002,
+     "tta_test_acc": 0.9042,
+     "int16_test_acc": 0.8997,
+     "val_selected_test_acc": 0.9019,
+     "selection": "val",
+     "best_epoch": 55,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.909,
+     "firing_rate": 0.0706,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_valclean",
+     "seed": 33,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.8785,
+     "ema_test_acc": 0.8803,
+     "tta_test_acc": 0.8803,
+     "int16_test_acc": 0.8807,
+     "val_selected_test_acc": 0.8816,
+     "selection": "val",
+     "best_epoch": 46,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8953,
+     "firing_rate": 0.0687,
+     "source": "shd_results.zip"
+    },
+    {
+     "tag": "shd_v12_valclean",
+     "seed": 44,
+     "epochs_logged": 64,
+     "n_params": 193320,
+     "final_test_acc": 0.7549,
+     "ema_test_acc": 0.7496,
+     "tta_test_acc": 0.7469,
+     "int16_test_acc": 0.7544,
+     "val_selected_test_acc": 0.7367,
+     "selection": "val",
+     "best_epoch": 57,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.7721,
+     "firing_rate": 0.2265,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260921-031928",
+   "version": "v12",
+   "header": "ES-FA SHD v12 | bounded ALIF backbone + ES-FA improvements | hidden=192 | layers=2 | T=250 @ 4.0ms | epochs=96 (warmup 8) | seeds=[11, 22, 33, 44, 55] | batch=64 | lr=0.01->0.0001 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 192,
+   "layers": 2,
+   "epochs_planned": 96,
+   "seeds": [
+    {
+     "tag": "shd_v12_deeper",
+     "seed": 11,
+     "epochs_logged": 96,
+     "n_params": 250408,
+     "final_test_acc": 0.8816,
+     "ema_test_acc": 0.8737,
+     "tta_test_acc": 0.8807,
+     "int16_test_acc": 0.8759,
+     "val_selected_test_acc": 0.8785,
+     "selection": "val",
+     "best_epoch": 87,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9033,
+     "firing_rate": 0.0774,
+     "source": "shd_results_latest.zip (partial)"
+    },
+    {
+     "tag": "shd_v12_deeper",
+     "seed": 22,
+     "epochs_logged": 96,
+     "n_params": 250408,
+     "final_test_acc": 0.822,
+     "ema_test_acc": 0.8242,
+     "tta_test_acc": 0.8277,
+     "int16_test_acc": 0.8282,
+     "val_selected_test_acc": 0.8132,
+     "selection": "val",
+     "best_epoch": 79,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8432,
+     "firing_rate": 0.0792,
+     "source": "shd_results_latest.zip (partial)"
+    },
+    {
+     "tag": "shd_v12_deeper",
+     "seed": 33,
+     "epochs_logged": 96,
+     "n_params": 250408,
+     "final_test_acc": 0.8679,
+     "ema_test_acc": 0.8715,
+     "tta_test_acc": 0.8807,
+     "int16_test_acc": 0.8701,
+     "val_selected_test_acc": 0.8697,
+     "selection": "val",
+     "best_epoch": 92,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.8905,
+     "firing_rate": 0.1216,
+     "source": "shd_results_latest.zip (partial)"
+    }
+   ]
+  },
+  {
+   "run_id": "20260922-172621",
+   "version": "v13",
+   "header": "ES-FA SHD v13 | RSFA (resonant) | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=200 (warmup 10) | seeds=[42, 123, 999, 7, 314, 2026, 271] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 200,
+   "seeds": []
+  },
+  {
+   "run_id": "20260922-172704",
+   "version": "v13",
+   "header": "ES-FA SHD v13 | SE-adLIF (baseline) | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=200 (warmup 10) | seeds=[42, 123, 999, 7, 314, 2026, 271] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 200,
+   "seeds": []
+  },
+  {
+   "run_id": "20260923-085538",
+   "version": "v13",
+   "header": "ES-FA SHD v13 | RSFA (resonant) | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 300,
+   "seeds": []
+  },
+  {
+   "run_id": "20260923-160305",
+   "version": "v13",
+   "header": "ES-FA SHD v13 | RSFA (resonant) | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=4 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 300,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-044436",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-045618",
+   "version": "v16",
+   "header": "ES-FA SHD v16 | RSFA (resonant) | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | train_drop=True | label_smooth=0.1 | weight_decay=0.0001 | grad_clip=1.0 | temporal_shift=5 | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 300,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-144335",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-184651",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-184804",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260924-185307",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v17_rsfa",
+     "seed": 42,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.936,
+     "ema_test_acc": 0.9302,
+     "tta_test_acc": 0.9346,
+     "int16_test_acc": 0.9324,
+     "val_selected_test_acc": 0.9095,
+     "selection": "val",
+     "best_epoch": 177,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9368,
+     "firing_rate": 0.0109,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260925-054004",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260927-085156",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260927-160854",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260927-201945",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260927-203821",
+   "version": "v19",
+   "header": "ES-FA SHD v19 | RSFA | HPI=True | CSMR=True | Warp=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260928-172449",
+   "version": "v20",
+   "header": "ES-FA SHD v20 | RSFA | HPI=True | CSMR=True | Delays=25.0ms | Warp=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42, 123, 999] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260928-203557",
+   "version": "v20",
+   "header": "ES-FA SHD v20 | RSFA | HPI=True | CSMR=True | Delays=25.0ms | Warp=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42, 123, 999] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20260929-051754",
+   "version": "v21",
+   "header": "ES-FA SHD v21 | RSFA | HPI=True | CSMR=True | MSI=(2, 5) | delays<=10 | attention=on | Warp=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=200 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 200,
+   "seeds": [
+    {
+     "tag": "shd_v21_rsfa",
+     "seed": 42,
+     "epochs_logged": 200,
+     "n_params": 4283129,
+     "final_test_acc": 0.9064,
+     "ema_test_acc": 0.9077,
+     "tta_test_acc": 0.9077,
+     "int16_test_acc": 0.9064,
+     "val_selected_test_acc": 0.9055,
+     "selection": "val",
+     "best_epoch": 185,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9276,
+     "firing_rate": 0.0794,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260929-051814",
+   "version": null,
+   "header": null,
+   "hidden": null,
+   "layers": null,
+   "epochs_planned": null,
+   "seeds": []
+  },
+  {
+   "run_id": "20260929-052312",
+   "version": "v21",
+   "header": "ES-FA SHD v21 | RSFA | HPI=True | CSMR=True | MSI=(2, 5) | delays<=10 | attention=on | Warp=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=200 (warmup 10) | seeds=[123] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 200,
+   "seeds": [
+    {
+     "tag": "shd_v21_rsfa",
+     "seed": 123,
+     "epochs_logged": 200,
+     "n_params": 4283129,
+     "final_test_acc": 0.8997,
+     "ema_test_acc": 0.9015,
+     "tta_test_acc": 0.8971,
+     "int16_test_acc": 0.9011,
+     "val_selected_test_acc": 0.894,
+     "selection": "val",
+     "best_epoch": 158,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9214,
+     "firing_rate": 0.0798,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260930-051857",
+   "version": "v22",
+   "header": "ES-FA SHD v22 | RSFA | HPI=True | CSMR=True | input_delays<=25 | ff_delays<=10 | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=250 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 250,
+   "seeds": [
+    {
+     "tag": "shd_v22_rsfa",
+     "seed": 42,
+     "epochs_logged": 250,
+     "n_params": 2773476,
+     "final_test_acc": 0.8958,
+     "ema_test_acc": 0.9015,
+     "tta_test_acc": 0.9002,
+     "int16_test_acc": 0.8989,
+     "val_selected_test_acc": 0.9046,
+     "selection": "val",
+     "best_epoch": 136,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9183,
+     "firing_rate": 0.0095,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20260930-051933",
+   "version": "v22",
+   "header": "ES-FA SHD v22 | RSFA | HPI=True | CSMR=True | input_delays<=25 | ff_delays<=10 | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=250 (warmup 10) | seeds=[123] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 3,
+   "epochs_planned": 250,
+   "seeds": [
+    {
+     "tag": "shd_v22_rsfa",
+     "seed": 123,
+     "epochs_logged": 250,
+     "n_params": 2773476,
+     "final_test_acc": 0.9205,
+     "ema_test_acc": 0.9209,
+     "tta_test_acc": 0.9236,
+     "int16_test_acc": 0.9196,
+     "val_selected_test_acc": 0.9196,
+     "selection": "val",
+     "best_epoch": 101,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9337,
+     "firing_rate": 0.0139,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261001-181945",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[123] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 123,
+     "epochs_logged": 700,
+     "n_params": 3917864,
+     "final_test_acc": 0.9236,
+     "ema_test_acc": 0.9223,
+     "tta_test_acc": 0.9236,
+     "int16_test_acc": 0.9236,
+     "val_selected_test_acc": 0.9192,
+     "selection": "val",
+     "best_epoch": 303,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9337,
+     "firing_rate": 0.0209,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261001-182007",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[999] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 999,
+     "epochs_logged": 700,
+     "n_params": 3917864,
+     "final_test_acc": 0.9267,
+     "ema_test_acc": 0.9245,
+     "tta_test_acc": 0.9267,
+     "int16_test_acc": 0.9258,
+     "val_selected_test_acc": 0.928,
+     "selection": "val",
+     "best_epoch": 618,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9514,
+     "firing_rate": 0.0179,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261002-082412",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[777] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": []
+  },
+  {
+   "run_id": "20261002-082522",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[2026] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": []
+  },
+  {
+   "run_id": "20261002-082615",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[314] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": []
+  },
+  {
+   "run_id": "20261002-082709",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[271] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": []
+  },
+  {
+   "run_id": "20261002-084558",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[777] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 777,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.9223,
+     "ema_test_acc": 0.9192,
+     "tta_test_acc": 0.9249,
+     "int16_test_acc": 0.9209,
+     "val_selected_test_acc": 0.9218,
+     "selection": "val",
+     "best_epoch": 327,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.939,
+     "firing_rate": 0.0122,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261002-084701",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[2026] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 2026,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.9346,
+     "ema_test_acc": 0.9368,
+     "tta_test_acc": 0.9346,
+     "int16_test_acc": 0.936,
+     "val_selected_test_acc": 0.909,
+     "selection": "val",
+     "best_epoch": 176,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9426,
+     "firing_rate": 0.0172,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261002-084746",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[314] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 314,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.924,
+     "ema_test_acc": 0.9249,
+     "tta_test_acc": 0.9223,
+     "int16_test_acc": 0.9258,
+     "val_selected_test_acc": 0.9148,
+     "selection": "val",
+     "best_epoch": 208,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9395,
+     "firing_rate": 0.0174,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261002-084838",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[271] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 271,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.9368,
+     "ema_test_acc": 0.939,
+     "tta_test_acc": 0.9395,
+     "int16_test_acc": 0.9368,
+     "val_selected_test_acc": 0.9072,
+     "selection": "val",
+     "best_epoch": 179,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9408,
+     "firing_rate": 0.014,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261004-205827",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=700 (warmup 10) | seeds=[5] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 700,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 5,
+     "epochs_logged": 700,
+     "n_params": 3917864,
+     "final_test_acc": 0.9377,
+     "ema_test_acc": 0.9382,
+     "tta_test_acc": 0.9368,
+     "int16_test_acc": 0.9351,
+     "val_selected_test_acc": 0.9059,
+     "selection": "val",
+     "best_epoch": 437,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9413,
+     "firing_rate": 0.0193,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261004-205850",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[11] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": []
+  },
+  {
+   "run_id": "20261008-155944",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=500 @ 2.0ms | epochs=250 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 250,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 42,
+     "epochs_logged": 250,
+     "n_params": 3917864,
+     "final_test_acc": 0.9231,
+     "ema_test_acc": 0.9201,
+     "tta_test_acc": 0.9245,
+     "int16_test_acc": 0.9201,
+     "val_selected_test_acc": 0.9214,
+     "selection": "val",
+     "best_epoch": 210,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9307,
+     "firing_rate": 0.0035,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-160131",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1536 | layers=2 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 1536,
+   "layers": 2,
+   "epochs_planned": 300,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 42,
+     "epochs_logged": 300,
+     "n_params": 8236072,
+     "final_test_acc": 0.9293,
+     "ema_test_acc": 0.9298,
+     "tta_test_acc": 0.9311,
+     "int16_test_acc": 0.9311,
+     "val_selected_test_acc": 0.9289,
+     "selection": "val",
+     "best_epoch": 271,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9351,
+     "firing_rate": 0.0104,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-160333",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | SE-adLIF | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_sealif",
+     "seed": 42,
+     "epochs_logged": 400,
+     "n_params": 3915816,
+     "final_test_acc": 0.9192,
+     "ema_test_acc": 0.9214,
+     "tta_test_acc": 0.9209,
+     "int16_test_acc": 0.9214,
+     "val_selected_test_acc": 0.9077,
+     "selection": "val",
+     "best_epoch": 207,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9496,
+     "firing_rate": 0.0071,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-160420",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=3 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 3,
+   "epochs_planned": 300,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 42,
+     "epochs_logged": 300,
+     "n_params": 1700392,
+     "final_test_acc": 0.9307,
+     "ema_test_acc": 0.9293,
+     "tta_test_acc": 0.9329,
+     "int16_test_acc": 0.9302,
+     "val_selected_test_acc": 0.9262,
+     "selection": "val",
+     "best_epoch": 195,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9443,
+     "firing_rate": 0.0169,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-160558",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=3 | T=250 @ 4.0ms | epochs=300 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 3,
+   "epochs_planned": 300,
+   "seeds": []
+  },
+  {
+   "run_id": "20261008-160721",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 42,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9439,
+     "ema_test_acc": 0.9421,
+     "tta_test_acc": 0.9461,
+     "int16_test_acc": 0.9417,
+     "val_selected_test_acc": 0.9267,
+     "selection": "val",
+     "best_epoch": 284,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9457,
+     "firing_rate": 0.015,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-160822",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | SE-adLIF | HPI=True | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[123] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_sealif",
+     "seed": 123,
+     "epochs_logged": 400,
+     "n_params": 3915816,
+     "final_test_acc": 0.9298,
+     "ema_test_acc": 0.9298,
+     "tta_test_acc": 0.9289,
+     "int16_test_acc": 0.9298,
+     "val_selected_test_acc": 0.9011,
+     "selection": "val",
+     "best_epoch": 275,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9368,
+     "firing_rate": 0.009,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261008-163201",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=False | CSMR=True | hidden=1024 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cpu",
+   "hidden": 1024,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 42,
+     "epochs_logged": 400,
+     "n_params": 3917864,
+     "final_test_acc": 0.9152,
+     "ema_test_acc": 0.9134,
+     "tta_test_acc": 0.9187,
+     "int16_test_acc": 0.9139,
+     "val_selected_test_acc": 0.9028,
+     "selection": "val",
+     "best_epoch": 181,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9209,
+     "firing_rate": 0.0057,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030237",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[123] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 123,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9315,
+     "ema_test_acc": 0.9329,
+     "tta_test_acc": 0.932,
+     "int16_test_acc": 0.9302,
+     "val_selected_test_acc": 0.928,
+     "selection": "val",
+     "best_epoch": 349,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9399,
+     "firing_rate": 0.0151,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030339",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[999] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 999,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9152,
+     "ema_test_acc": 0.9143,
+     "tta_test_acc": 0.9161,
+     "int16_test_acc": 0.9156,
+     "val_selected_test_acc": 0.8794,
+     "selection": "val",
+     "best_epoch": 116,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9324,
+     "firing_rate": 0.0139,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030511",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[271] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 271,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9254,
+     "ema_test_acc": 0.9227,
+     "tta_test_acc": 0.9258,
+     "int16_test_acc": 0.9218,
+     "val_selected_test_acc": 0.9059,
+     "selection": "val",
+     "best_epoch": 278,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9386,
+     "firing_rate": 0.0138,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030537",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[2026] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 2026,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9125,
+     "ema_test_acc": 0.9117,
+     "tta_test_acc": 0.9165,
+     "int16_test_acc": 0.9103,
+     "val_selected_test_acc": 0.9112,
+     "selection": "val",
+     "best_epoch": 204,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9293,
+     "firing_rate": 0.0129,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030750",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[5] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 5,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9121,
+     "ema_test_acc": 0.9108,
+     "tta_test_acc": 0.9121,
+     "int16_test_acc": 0.9112,
+     "val_selected_test_acc": 0.9117,
+     "selection": "val",
+     "best_epoch": 215,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9333,
+     "firing_rate": 0.0156,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030759",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[777] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 777,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9227,
+     "ema_test_acc": 0.9214,
+     "tta_test_acc": 0.9307,
+     "int16_test_acc": 0.9227,
+     "val_selected_test_acc": 0.9059,
+     "selection": "val",
+     "best_epoch": 246,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9382,
+     "firing_rate": 0.0141,
+     "source": "shd_results.zip"
+    }
+   ]
+  },
+  {
+   "run_id": "20261011-030809",
+   "version": "v17",
+   "header": "ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=512 | layers=2 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[314] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda",
+   "hidden": 512,
+   "layers": 2,
+   "epochs_planned": 400,
+   "seeds": [
+    {
+     "tag": "shd_v23_rsfa",
+     "seed": 314,
+     "epochs_logged": 400,
+     "n_params": 1172520,
+     "final_test_acc": 0.9254,
+     "ema_test_acc": 0.9245,
+     "tta_test_acc": 0.9258,
+     "int16_test_acc": 0.9236,
+     "val_selected_test_acc": 0.9196,
+     "selection": "val",
+     "best_epoch": 289,
+     "per_epoch_test_peak_NOT_A_RESULT": 0.9293,
+     "firing_rate": 0.0136,
+     "source": "shd_results.zip"
+    }
+   ]
+  }
+ ],
+ "v17_fixed_rule_pools": {
+  "v17 RSFA HPI=False CSMR=True 1024x2 400 ep": {
+   "n": 1,
+   "members": [
+    [
+     "20261008-163201",
+     42,
+     0.9187,
+     0.9134,
+     0.9028
+    ]
+   ],
+   "ema_tta8_final_mean": 91.87,
+   "ema_tta8_final_sd": null,
+   "ema_tta8_final_max": 91.87,
+   "ema_final_mean": 91.34,
+   "val_selected_mean": 90.28
+  },
+  "v17 RSFA HPI=True CSMR=True 1024x2 250 ep": {
+   "n": 1,
+   "members": [
+    [
+     "20261008-155944",
+     42,
+     0.9245,
+     0.9201,
+     0.9214
+    ]
+   ],
+   "ema_tta8_final_mean": 92.45,
+   "ema_tta8_final_sd": null,
+   "ema_tta8_final_max": 92.45,
+   "ema_final_mean": 92.01,
+   "val_selected_mean": 92.14
+  },
+  "v17 RSFA HPI=True CSMR=True 1024x2 400 ep": {
+   "n": 5,
+   "members": [
+    [
+     "20260924-185307",
+     42,
+     0.9346,
+     0.9302,
+     0.9095
+    ],
+    [
+     "20261002-084558",
+     777,
+     0.9249,
+     0.9192,
+     0.9218
+    ],
+    [
+     "20261002-084701",
+     2026,
+     0.9346,
+     0.9368,
+     0.909
+    ],
+    [
+     "20261002-084746",
+     314,
+     0.9223,
+     0.9249,
+     0.9148
+    ],
+    [
+     "20261002-084838",
+     271,
+     0.9395,
+     0.939,
+     0.9072
+    ]
+   ],
+   "ema_tta8_final_mean": 93.12,
+   "ema_tta8_final_sd": 0.73,
+   "ema_tta8_final_max": 93.95,
+   "ema_final_mean": 93.0,
+   "val_selected_mean": 91.25
+  },
+  "v17 RSFA HPI=True CSMR=True 1024x2 700 ep": {
+   "n": 3,
+   "members": [
+    [
+     "20261001-181945",
+     123,
+     0.9236,
+     0.9223,
+     0.9192
+    ],
+    [
+     "20261001-182007",
+     999,
+     0.9267,
+     0.9245,
+     0.928
+    ],
+    [
+     "20261004-205827",
+     5,
+     0.9368,
+     0.9382,
+     0.9059
+    ]
+   ],
+   "ema_tta8_final_mean": 92.9,
+   "ema_tta8_final_sd": 0.69,
+   "ema_tta8_final_max": 93.68,
+   "ema_final_mean": 92.83,
+   "val_selected_mean": 91.77
+  },
+  "v17 RSFA HPI=True CSMR=True 1536x2 300 ep": {
+   "n": 1,
+   "members": [
+    [
+     "20261008-160131",
+     42,
+     0.9311,
+     0.9298,
+     0.9289
+    ]
+   ],
+   "ema_tta8_final_mean": 93.11,
+   "ema_tta8_final_sd": null,
+   "ema_tta8_final_max": 93.11,
+   "ema_final_mean": 92.98,
+   "val_selected_mean": 92.89
+  },
+  "v17 RSFA HPI=True CSMR=True 512x2 400 ep": {
+   "n": 8,
+   "members": [
+    [
+     "20261008-160721",
+     42,
+     0.9461,
+     0.9421,
+     0.9267
+    ],
+    [
+     "20261011-030237",
+     123,
+     0.932,
+     0.9329,
+     0.928
+    ],
+    [
+     "20261011-030339",
+     999,
+     0.9161,
+     0.9143,
+     0.8794
+    ],
+    [
+     "20261011-030511",
+     271,
+     0.9258,
+     0.9227,
+     0.9059
+    ],
+    [
+     "20261011-030537",
+     2026,
+     0.9165,
+     0.9117,
+     0.9112
+    ],
+    [
+     "20261011-030750",
+     5,
+     0.9121,
+     0.9108,
+     0.9117
+    ],
+    [
+     "20261011-030759",
+     777,
+     0.9307,
+     0.9214,
+     0.9059
+    ],
+    [
+     "20261011-030809",
+     314,
+     0.9258,
+     0.9245,
+     0.9196
+    ]
+   ],
+   "ema_tta8_final_mean": 92.56,
+   "ema_tta8_final_sd": 1.1,
+   "ema_tta8_final_max": 94.61,
+   "ema_final_mean": 92.25,
+   "val_selected_mean": 91.11
+  },
+  "v17 RSFA HPI=True CSMR=True 512x3 300 ep": {
+   "n": 1,
+   "members": [
+    [
+     "20261008-160420",
+     42,
+     0.9329,
+     0.9293,
+     0.9262
+    ]
+   ],
+   "ema_tta8_final_mean": 93.29,
+   "ema_tta8_final_sd": null,
+   "ema_tta8_final_max": 93.29,
+   "ema_final_mean": 92.93,
+   "val_selected_mean": 92.62
+  },
+  "v17 SE-adLIF HPI=True CSMR=True 1024x2 400 ep": {
+   "n": 2,
+   "members": [
+    [
+     "20261008-160333",
+     42,
+     0.9209,
+     0.9214,
+     0.9077
+    ],
+    [
+     "20261008-160822",
+     123,
+     0.9289,
+     0.9298,
+     0.9011
+    ]
+   ],
+   "ema_tta8_final_mean": 92.49,
+   "ema_tta8_final_sd": 0.57,
+   "ema_tta8_final_max": 92.89,
+   "ema_final_mean": 92.56,
+   "val_selected_mean": 90.44
+  }
+ }
+}

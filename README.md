@@ -6,7 +6,7 @@
 [![C99 Engine](https://img.shields.io/badge/C99-Cycle--Accurate%20Engine-d97706.svg)](implementations/v2_c99_cycle_accurate_engine/)
 [![.NET 9 HAL & SD-FA](https://img.shields.io/badge/.NET%209-HAL%20%26%20SD--FlashAttention-512bd4.svg)](implementations/v3_csharp_net9_hal_sd_flashattention/)
 [![Theory](https://img.shields.io/badge/Theory-LIF%20%26%20STDP%20Derivations-0284c7.svg)](docs/LIF_DYNAMICS_AND_STDP_THEORY.md)
-[![Paper](https://img.shields.io/badge/Manuscript-IEEE%20TVLSI%20%2F%20TCAS--I-7c3aed.svg)](docs/paper/RESEARCH_PAPER.md)
+[![Paper](https://img.shields.io/badge/Preprint-SHD%20speaker--disjoint-7c3aed.svg)](paper/main.pdf)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Author:** [Koduru Yagnesh Kumar](https://github.com/yagneshkumarkoduru)  
@@ -103,7 +103,7 @@ The accelerator features three implementation targets providing unified function
 │ • 4-stage LIF PE array  │ • Bit-exact fixed-point     │ • Zero-allocation buffer pool  │
 │ • Banked BRAM arbiter   │ • Gate toggle energy model  │ • Lock-free concurrent DMA     │
 │ • On-chip STDP engine   │ • 4.43 pJ/SOP (model)       │ • Packet streaming + telemetry │
-│ • 0.42 pJ/SOP (ASIC est)│ • Memory contention counters│ • Multiplier-free attention    │
+│ • no ASIC energy figure │ • Memory contention counters│ • Multiplier-free attention    │
 │ 📁 implementations/v1_  │ 📁 implementations/v2_      │ 📁 implementations/v3_         │
 └─────────────────────────┴─────────────────────────────┴────────────────────────────────┘
 ```
@@ -112,7 +112,7 @@ The accelerator features three implementation targets providing unified function
 
 | Implementation | Target Substrate | Algorithmic Formulation | Precision Mode | Primary Performance Metric | Source Code |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| **Synthesizable RTL** | ASIC (28nm/16nm) & FPGA (vendor-neutral) | 4-Stage Pipelined LIF + STDP Plasticity | INT16 State, INT8 Weight | **$0.42\text{ pJ/SOP}$** (ASIC model), $250\text{ MHz}$ | [`implementations/v1_synthesizable_rtl_verilog/`](implementations/v1_synthesizable_rtl_verilog/) |
+| **Synthesizable RTL** | ASIC (28nm/16nm) & FPGA (vendor-neutral) | 4-Stage Pipelined LIF + STDP Plasticity | INT16 State, INT8 Weight | no ASIC measurement (an earlier 0.42 pJ/SOP, 250 MHz estimate has no ledger entry and is withdrawn); ECP5 routed estimate 132.29 MHz | [`implementations/v1_synthesizable_rtl_verilog/`](implementations/v1_synthesizable_rtl_verilog/) |
 | **C99 Cycle-Accurate Engine** | High-Performance Simulation & SIL | Bit-Exact Fixed-Point + BRAM Profiler | INT16 State, INT8 Weight | **$4.43\text{ pJ/SOP}$** (model) | [`implementations/v2_c99_cycle_accurate_engine/`](implementations/v2_c99_cycle_accurate_engine/) |
 | **.NET 9 HAL & SD-FlashAttention** | Modern Edge Host & Edge Inference | Lock-free DMA Pipe + SD-FlashAttention | Zero-Alloc Span, Ternary Attention | **$8.97\text{ Mpps}$**, **$55.7\text{ ns}$** dispatch (measured 2026-09-16, host-dependent) | [`implementations/v3_csharp_net9_hal_sd_flashattention/`](implementations/v3_csharp_net9_hal_sd_flashattention/) |
 
@@ -154,106 +154,53 @@ measurement, no power measurement).
 
 ## 5. Quantitative Experimental Results
 
-### 5.1 SHD (Spiking Heidelberg Digits) - Standard Neuromorphic Benchmark
+### 5.1 SHD (Spiking Heidelberg Digits) keyword spotting, speaker-disjoint protocol
 
-Evaluated on the **Spiking Heidelberg Digits (SHD)** test set (2,264 samples, 20 classes).
-Unless noted, all runs: T=140 time bins @ 10 ms = 1400 ms signal window,
-3 seeds, batch=64. The 2026-09-17 and 2026-09-18 cloud rows use the
-protocol-corrected recipe (T=250 @ 4 ms = 1000 ms; v5: 256 batch, 160 epochs,
-2 seeds; v12: 64 batch, 64 epochs, 10 seeds at hidden 160/192).
-Dataset: Cramer et al., IEEE TNNLS 2022. See [`EVIDENCE.md`](EVIDENCE.md) for full provenance.
+Preprint: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`,
+markdown `paper/PAPER.md`, reproduction map `paper/REPRODUCE.md`). Full
+ledger: [`EVIDENCE.md`](EVIDENCE.md), section "Current status (2026-12-21)".
 
-#### 5.1.1 Accuracy vs Published SOTA
+Protocol: validation = whole training speakers 6 and 7, every choice made on
+validation (or speaker-fold cross-validation for the small model), one test
+read per final model. All numbers MEASURED on the official SHD test file
+(2,264 samples), mean +/- SD over seeds.
 
-| System | SHD Accuracy | Architecture | Class |
-|:---|:---:|:---|:---:|
-| DECOLLE + learned delays | 95.00% | Spiking conv + delays | PUBLISHED (Hammouamri et al., ICLR 2024) |
-| LSTM baseline (ANN) | 94.17% | LSTM 256→20 | PUBLISHED (Cramer et al., TNNLS 2022) |
-| PLIF | 92.66% | PLIF 128→128→20 | PUBLISHED (Fang et al., ICCV 2021) |
-| SRNN (rec. LIF) | 92.45% ±0.46% | rec-LIF 128→128→20 | PUBLISHED (Yin et al., Nature MI 2021) |
-| SpyTorch LIF | 83.20% | LIF 256→128→20 | PUBLISHED (Zenke & Neftci, 2021) |
-| **ES-FA DA-SNN, clean protocol (reference)** | pool means over 6-7 seeds each: f_r1 95.55 ±0.54, f_full 95.56 ±0.25 (secondary full-train protocol), f_r3 94.80 ±0.72, f_r2 94.31 ±0.36 (validation-chosen pool), SSA 92.75 ±0.31; validation-selected committees 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | delays + LIF 140→512→512→20 (690k params) and others, see `EVIDENCE.md` | MEASURED (2026-12-02; validation = speakers 6, 7; test read once per model) |
-| ES-FA mixed-width committee (test-selected, not a result) | 95.27% (members and subsets chosen on test accuracy) | RSFA + HPI + CSMR, 1024x2 and 512x2, 5-member ensemble | TEST-SELECTED (2026-11-13/14) |
-| **ES-FA v12 (this work)** | 92.73% ±0.14% (mixed-width committee of 7 of 10; 92.98% with TTA4; best single 90.86%) | bounded ALIF 700→160/192→160/192→20 | CLOUD (10 seeds, 2026-09-19) |
-| **ES-FA v5 (this work)** | 80.80% ±0.66% (max 81.27%) | rec-LIF 700→512→20, dual-timescale readout | CLOUD (2 seeds, 2026-09-17) |
-| **ES-FA RPLIF (this work)** | **77.87% ±1.10%** | **RPLIF 700→256→128→20** | **SIMULATION (3 seeds, 2026-09-12)** |
-| **ES-FA PLIF (this work)** | **74.26% ±0.53%** | **PLIF 700→256→128→20** | **SIMULATION (3 seeds, 2026-09-12)** |
-| snntorch Leaky (our baseline) | 70.02% ±2.10% | Leaky 700→256→128→20 | SIMULATION (3 seeds, 2026-09-12) |
+| Model | Test accuracy | Notes |
+|---|---|---|
+| Delay networks, three split recipes | 95.55 +/- 0.54 / 94.80 +/- 0.72 / 94.31 +/- 0.36 (6 seeds each) | re-tuned published components; the pre-written validation rule chose the 94.31 recipe |
+| Full-train LIF 512x2 | 95.56 +/- 0.25 (7 seeds) | final-epoch rule fixed in advance |
+| Distilled single model | 95.63 +/- 0.18 (split), 95.82 +/- 0.23 (full-train), 3 seeds | recipe fixed before the test read |
+| Validation-chosen committees | 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | temperature scaling fitted on validation |
+| Place-tied first layer (our contribution) | 95.44 +/- 0.88 vs 95.55 +/- 0.54 dense (paired -0.11 +/- 1.05) | no accuracy gain; 373x fewer first-layer synaptic parameters |
+| Small integer model, 37,396 parameters (branch `research/esfa-clean`) | 91.34 +/- 1.80 (5 seeds) | bit-exact integer inference |
+| iCE40UP5K event-driven core (branch `research/esfa-silicon`) | no accuracy claimed (random weights) | 4,454 / 5,280 LC at 20 MHz; RTL bit-exact vs integer reference on all 2,264 test inputs (SIMULATION) |
 
-**Reference SHD numbers (clean protocol, 2026-12-02):** validation is
-training speakers 6 and 7, every choice is made on validation and each final
-model reads test once. No single pool was designated as the headline before
-the test reads, so the pool means are reported side by side: 95.55 ±0.54
-(LIF 512x2), 94.80 ±0.72 (adLIF 256x2), 94.31 ±0.36 (validation-chosen
-recipe), 92.75 ±0.31 (spiking self-attention), and 95.56 ±0.25 for the
-secondary full-train protocol. Validation-selected committees reach 95.85 /
-96.02 / 95.76 (3 / 5 / 7 members). These results are a re-tuned baseline
-built from published methods (learnable delays, EventProp-style augmentation,
-committees); the novelty statement is in `EVIDENCE.md`.
-**The earlier 95.27% mixed-width committee is test-selected (members and
-subsets were chosen on observed test accuracy) and is not a result.**
-**Earlier ES-FA v12 (bounded ALIF) reached 92.73% ±0.14pp with a
-seven-member committee; best single seed 90.86%; mean hidden event rate
-0.105.**
-**ES-FA v5 (protocol-corrected recipe) reaches 80.80% mean / 81.27% max with
-83.2% hidden sparsity; int16 deployment costs 0.17 pp (80.63% mean).**
-**ES-FA RPLIF beats snntorch Leaky baseline by +7.85pp** on identical architecture.
-**ES-FA PLIF beats snntorch Leaky by +4.24pp** from learnable decay (PLIF).
-**ES-FA RPLIF beats PLIF by +3.61pp** from recurrent connections.
-Comparison with published clean results: the clean-protocol pool means (94.3-95.6) are above the published clean SHD state of the art (93.5-93.8, SE-adLIF and EventProp with speaker cross-validation). The RPLIF-era gap was -14.58pp.
+The project target of 96.5% is not met by any model type.
 
-#### 5.1.2 Recent published results (compiled 2026-09-16)
+Published reference points, with their protocols (numbers as printed in the
+papers): SpikCommander 95.88 +/- 0.39 (no validation split); SE-adLIF 95.81
++/- 0.56 (test-selected) and 93.79 +/- 0.76 (random 20% validation split);
+DCLS delays 95.07 (95% CI +/- 0.24, test used as validation); DelRec 93.73
++/- 0.69 (20% validation, arXiv v2); EventProp 93.5 +/- 0.7
+(leave-one-speaker-out CV). Citations in `paper/refs.bib`.
 
-The table above is not exhaustive; recent software results are higher
-still. Compiled from the public record (arXiv:2605.16114 Table 1 and the
-referenced papers):
+Novelty: everything behind the 94.3-96.0% numbers is published (learned
+delays, LIF / SE-adLIF neurons, shift / blend / warp augmentation, mixup,
+TTA, committees, distillation) and is reported as a re-tuned baseline. The
+place-tied delay layer is ours; its pre-registered ablation shows parity, not
+a gain, and the derivation's prediction that channel warping is redundant
+failed (removing warp costs 2.08 +/- 0.65 points).
 
-| System | SHD Accuracy | Class |
-| :--- | :---: | :--- |
-| Sun et al. 2025 (software SNN, ~0.2M params) | 96.26% | PUBLISHED |
-| Schone et al. 2024 (software SNN, ~0.4M params) | 95.90% | PUBLISHED |
-| Baronig et al. 2024 (state-space model, ~0.45M params) | 95.81% +- 0.56% | PUBLISHED |
-| Hammouamri et al. 2023 (learned delays, ~0.2M params) | 95.07% +- 0.24% | PUBLISHED |
-| Catalyst community benchmark (adLIF, int16) | 91.0% (90.8%) | PUBLISHED (external) |
-| Matinizadeh et al. 2025 (FPGA event-graph, quantized) | 92.3% | PUBLISHED |
-| Cramer et al. 2022 (dataset-paper SNN baseline) | 83.2% +- 1.3% | PUBLISHED |
-| Biswas et al. 2024 (small LSM, 30k params) | 77.8% | PUBLISHED |
-| Carpegna et al. 2025 (FPGA SNN) | 72.99% | PUBLISHED |
+Withdrawn or not results: the 2026-09/10 campaign numbers (single models up
+to 93.95%, committees 94.48-95.27%) were obtained while reading the test file
+and with test-selected committee members; they are indexed in
+`results/shd_legacy/` and are not results. Earlier RPLIF / PLIF / snntorch
+comparisons (77.87 / 74.26 / 70.02%) remain in `EVIDENCE.md` as history.
 
-**What the 92-96% numbers are:** software state-of-the-art SNNs trained in
-FP32 for hundreds of epochs, several with learned synaptic delays or
-state-space parametrizations. They are not measured under ES-FA's protocol
-(INT8-aligned weights, 10 ms bins, 50-epoch training, sparsity
-regularization). A 98.43% figure in circulation is a multimodal
-N-MNIST + SHD task, not SHD alone. Several of these figures (for example 95.07%
-and 96.26%) selected on the test set; under a clean protocol the published
-band is 93.5-93.8%. ES-FA's clean-protocol pool means (94.3-95.6%) are
-listed in 5.1.1; the protocol differences and measurement plan are in
-`EVIDENCE.md`.
+#### 5.1.1 Hardware efficiency
 
-#### 5.1.3 Hardware Efficiency (Energy-Delay Product)
-
-All energy figures are **MODEL estimates** from the C-engine (4.43 pJ/SOP event-mode).
-Physical board measurement is FUTURE WORK. See [`EVIDENCE.md`](EVIDENCE.md).
-
-| System | pJ/SOP | Source | Class |
-|:---|:---:|:---|:---:|
-| Intel Loihi 2 | ~3.0 | Orchard et al., ISSCC 2022 | MEASURED (ASIC silicon) |
-| **ES-FA (this work)** | **4.43** | C-engine event mode | **MODEL (C99 cycle estimator)** |
-| TiC-SNN | ~5.0 | Peng et al., DAC 2023 | MEASURED (GPU) |
-| FireFly (FPGA) | ~8.2 | Li et al., IEEE TCAS-I 2023 | MEASURED (FPGA) |
-| Intel Loihi 1 | ~11.0 | Davies et al., IEEE Micro 2018 | MEASURED (ASIC silicon) |
-
-**ES-FA energy model (4.43 pJ/SOP) is between Loihi 2 and TiC-SNN** on the hardware
-efficiency table. Validation on real FPGA hardware would confirm this positioning.
-
-#### 5.1.4 Sparsity and SOP Reduction
-
-| Model | H1 Sparsity | H2 Sparsity | SOP Reduction vs Dense |
-|:---|:---:|:---:|:---:|
-| ES-FA RPLIF (this work) | 70.8% | 51.1% | **89.4%** |
-| ES-FA PLIF (this work) | 91.6% | 71.9% | **92.9%** |
-| snntorch Leaky (baseline) | ~90% | ~72% | ~92.5% |
+All energy figures in this repository are MODEL estimates (C engine,
+4.43 pJ/SOP); there is no board or silicon power measurement.
 
 ### 5.2 Comparative Benchmark Matrix (MNIST-era, retained for reference)
 

@@ -1,0 +1,42 @@
+{
+  "committee_members": 4,
+  "committee_plain": 0.9474,
+  "committee_repeats_mean": 0.9485,
+  "committee_repeats_std": 0.0003,
+  "committee_tta_both": 0.9474,
+  "committee_tta_drop": 0.9457,
+  "committee_tta_warp": 0.9501,
+  "members": [
+    {
+      "acc": 0.9377,
+      "fr": 0.014,
+      "label": "271:ema"
+    },
+    {
+      "acc": 0.9355,
+      "fr": 0.0172,
+      "label": "2026:ema"
+    },
+    {
+      "acc": 0.9302,
+      "fr": 0.011,
+      "label": "42:ema"
+    },
+    {
+      "acc": 0.9201,
+      "fr": 0.0209,
+      "label": "123:ema"
+    }
+  ],
+  "run_dirs": [
+    "/opt/shd/committee"
+  ],
+  "tta_copies": 8,
+  "warps": [
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1
+  ]
+}

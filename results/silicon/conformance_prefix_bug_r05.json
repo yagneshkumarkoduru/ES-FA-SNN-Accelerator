@@ -1,0 +1,14 @@
+{
+ "label": "SIMULATION (cycle-accurate RTL, Icarus Verilog, vs bit-exact Python integer reference; random untrained weights, 5% hidden-rate scaling)",
+ "rtl": "hardware/silicon/rtl/esfa_core.v as committed in d201d38 (before the S_FDRAIN fix)",
+ "runs": [
+  {"run": "full_r05 (2026-12-01, killed before completion)", "n_checked": 603, "accumulator_and_read_count_mismatch": 96, "class_mismatch": 0},
+  {"run": "recheck_r05 (2026-12-21, 420 s per shard, partial)", "n_checked": 659, "accumulator_and_read_count_mismatch": 105, "class_mismatch": 0}
+ ],
+ "mismatch_signature": "reference performs 3 or 6 more weight-memory reads than the RTL, i.e. the readout row (OW = 3 words) of one or two hidden spikes is skipped",
+ "root_cause": "in S_FDRAIN the spike-list push of the last FIRE word lands at the end of the same cycle in which lst_n is tested; if that word was the only one that fired in the step, lst_n read 0 and the controller skipped S_OSYN",
+ "fix": "S_FDRAIN also checks the stage-2 bypass (p_op == Q_FIRE && |lane_spk) and starts S_OSYN from p_addr/lane_spk when the list is still empty",
+ "after_fix": "results/silicon/conformance_fix_r05.json and conformance_fixicg_r0{2,5}.json, conformance_fixicg_r10.json: 2264/2264 bit-exact",
+ "note": "class agreement is uninformative with random weights (almost every input maps to one class); the accumulators are the test",
+ "date": "2026-12-21"
+}

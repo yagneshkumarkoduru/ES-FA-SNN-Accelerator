@@ -1,3 +1,9 @@
+"""CORRECTION (2026-12-21): the novelty claims below are withdrawn. Heterogeneous
+time-constant initialisation is published (Perez-Nieves et al., Nat. Commun. 12,
+5791, 2021), so "every prior SNN paper initialises all neurons ... the same" is
+false; CSMR (readout on spikes and tanh(membrane)) was never ablated; the numbers
+this script produced were read from the test file every epoch. See EVIDENCE.md.
+"""
 """ES-FA SHD v17: RSFA + HPI + CSMR.
 
 Two novel architectural contributions targeting 97%+ raw epoch test accuracy:

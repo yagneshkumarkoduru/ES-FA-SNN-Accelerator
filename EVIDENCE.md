@@ -822,3 +822,21 @@ Findings:
 - [ ] Real board power + latency (hardware_validation/fpga_board/README.md)
 - [ ] One reconciled throughput measurement (the previous peak figures remain
       withdrawn until a single verified run replaces them)
+
+## iCE40UP5K event-driven inference core (branch research/esfa-silicon, 2026-12-01 to 2026-12-21)
+
+Class: SIMULATION (open-source FPGA fit and cycle-accurate RTL simulation; no
+board, no power measurement). Details, commands and limits:
+`hardware/silicon/README.md`.
+
+| Claim | Value | Source |
+|---|---|---|
+| Fit, 140-128-20 network, P = 8, int8 weights in 4 SPRAM | 4,454 / 5,280 LC, 8 / 30 EBR, timing PASS at 20 MHz on 5 seeds (Fmax 21.77-22.47 MHz) | `results/silicon/ice40up5k_fit.json` |
+| RTL vs bit-exact integer reference, all 2,264 SHD test inputs, random weights, 2 / 5 / 10 % hidden rate | 2,264 / 2,264 bit-exact at each rate | `results/silicon/conformance_*.json` |
+| Bug found by the first full-test-set run and fixed (aea8618) | readout synapses skipped when the last FIRE word was the only one that fired; 96 / 603 inputs affected before the fix | `results/silicon/conformance_prefix_bug_r05.json` |
+
+Earlier statement corrected: the 2026-12-01 commit message reported the fit
+of the pre-fix RTL (4,431 LC, Fmax 21.9-23.4 MHz); the fixed RTL uses 23 more
+logic cells. No accuracy is claimed for the core (random weights; the
+trained small model uses a different neuron), and the SKY130 flow produced no
+result.

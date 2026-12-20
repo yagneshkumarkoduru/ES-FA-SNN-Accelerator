@@ -606,9 +606,8 @@ second auditory dataset.
 \label{sec:repro}
 SHD is available from \url{https://zenkelab.org/datasets/}. Code, per-seed
 result files, run records and the scripts that produce every table and figure
-are in the project repository: branch \path{research/esfa-sota}\ (large
-models, ablation, this paper), \path{research/esfa-clean} (small model) and
-\path{research/esfa-silicon} (core). \path{paper/REPRODUCE.md} maps each
+are in the project repository (branch \path{main}): large models, ablation
+and this paper, the small model, and the core. \path{paper/REPRODUCE.md} maps each
 table and figure to its result files and commands:
 \begin{itemize}
 \item Tables~\ref{tab:pools} and \ref{tab:committee}, Fig.~\ref{fig:pools}:
@@ -616,10 +615,8 @@ table and figure to its result files and commands:
 \item Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}:
 file \path{ablation_table.json} in \path{results/shd_sota/ablation/},
 produced by \path{experiments/shd_sota/ablation_table.py};
-\item Table~\ref{tab:small}: \path{results/shd_clean_small/final2/}
-(branch \path{research/esfa-clean});
-\item FPGA fit and conformance: \path{results/silicon/}
-(branch \path{research/esfa-silicon});
+\item Table~\ref{tab:small}: \path{results/shd_clean_small/final2/};
+\item FPGA fit and conformance: \path{results/silicon/};
 \item cost: \path{results/spend_2026-12.json}, produced by
 \path{experiments/spend_table.py};
 \item figures: \path{paper/make_figures.py}.

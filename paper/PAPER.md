@@ -495,9 +495,8 @@ dataset.
 
 SHD is available from https://zenkelab.org/datasets/. Code, per-seed result
 files, run records and the scripts that produce every table and figure are in
-the project repository: branch `research/esfa-sota` (large models, ablation,
-this paper), `research/esfa-clean` (small model) and `research/esfa-silicon`
-(core). `paper/REPRODUCE.md` maps each table and figure to its result files
+the project repository (branch `main`): large models, ablation, this paper,
+the small model and the core. `paper/REPRODUCE.md` maps each table and figure to its result files
 and commands.
 
 ## Appendix A: additional figure and the excluded earlier phase

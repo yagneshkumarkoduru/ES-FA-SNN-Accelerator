@@ -64,6 +64,7 @@ module snn_top #(
     // ------------------------------------------------------------------------
     // Schedulers
     // ------------------------------------------------------------------------
+    wire sched_ready;   // same-neuron read-after-write interlock (assigned below)
     wire b_valid;
     wire [NEURON_ID_W-1:0] b_id;
     wire [TS_WIDTH-1:0] b_ts;
@@ -79,7 +80,7 @@ module snn_top #(
         .enable(!mode_advanced),
         .in_valid(r_valid),
         .in_timestamp(r_ts),
-        .pe_ready(1'b1),
+        .pe_ready(sched_ready),
         .out_valid(b_valid),
         .out_neuron_id(b_id),
         .out_timestamp(b_ts),
@@ -106,7 +107,7 @@ module snn_top #(
         .in_event_neuron_id(r_id),
         .in_event_timestamp(r_ts),
         .in_event_ready(a_in_ready),
-        .pe_ready(1'b1),
+        .pe_ready(sched_ready),
         .out_valid(a_valid),
         .out_neuron_id(a_id),
         .out_timestamp(a_ts),
@@ -145,6 +146,55 @@ module snn_top #(
     wire [TS_WIDTH-1:0] pe_out_ts;
     wire signed [STATE_WIDTH-1:0] pe_out_mem;
     wire pe_out_spike;
+
+    // ------------------------------------------------------------------------
+    // Same-neuron read-after-write interlock (shift register)
+    // ------------------------------------------------------------------------
+    // A same-neuron event issued while a previous event for the same neuron
+    // is still in the 6-stage PE pipeline will read a stale membrane value.
+    // We hold the scheduler for 12 cycles after issuing an event for neuron N
+    // if the next event is also for N. This is conservative and guarantees
+    // the write-back has landed.
+    localparam integer PIPELINE_DEPTH = 12;
+    reg [PIPELINE_DEPTH-1:0] inflight_valid;
+    reg [NEURON_ID_W-1:0]    inflight_id [0:PIPELINE_DEPTH-1];
+
+    integer k;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            inflight_valid <= {PIPELINE_DEPTH{1'b0}};
+            for (k = 0; k < PIPELINE_DEPTH; k = k + 1) begin
+                inflight_id[k] <= {NEURON_ID_W{1'b0}};
+            end
+        end else begin
+            // Shift pipeline (oldest falls off)
+            inflight_valid <= {inflight_valid[PIPELINE_DEPTH-2:0], 1'b0};
+            for (k = PIPELINE_DEPTH-1; k >= 1; k = k - 1) begin
+                inflight_id[k] <= inflight_id[k-1];
+            end
+            // Load new event only when we actually issue it
+            if (sched_valid && sched_ready) begin
+                inflight_valid[0] <= 1'b1;
+                inflight_id[0]    <= sched_id;
+            end
+        end
+    end
+
+    wire same_neuron_inflight =
+        (inflight_valid[0] && inflight_id[0] == sched_id) ||
+        (inflight_valid[1] && inflight_id[1] == sched_id) ||
+        (inflight_valid[2] && inflight_id[2] == sched_id) ||
+        (inflight_valid[3] && inflight_id[3] == sched_id) ||
+        (inflight_valid[4] && inflight_id[4] == sched_id) ||
+        (inflight_valid[5] && inflight_id[5] == sched_id) ||
+        (inflight_valid[6] && inflight_id[6] == sched_id) ||
+        (inflight_valid[7] && inflight_id[7] == sched_id) ||
+        (inflight_valid[8] && inflight_id[8] == sched_id) ||
+        (inflight_valid[9] && inflight_id[9] == sched_id) ||
+        (inflight_valid[10] && inflight_id[10] == sched_id) ||
+        (inflight_valid[11] && inflight_id[11] == sched_id);
+
+    assign sched_ready = mode_advanced ? !same_neuron_inflight : 1'b1;
 
     neuron_bram #(
         .DATA_WIDTH(STATE_WIDTH),
@@ -219,7 +269,7 @@ module snn_top #(
             pe_in_syn     <= {STATE_WIDTH{1'b0}};
             pe_op_count   <= 32'd0;
         end else begin
-            sched_valid_d <= sched_valid;
+            sched_valid_d <= sched_valid && sched_ready;
             sched_id_d    <= sched_id;
             sched_ts_d    <= sched_ts;
 

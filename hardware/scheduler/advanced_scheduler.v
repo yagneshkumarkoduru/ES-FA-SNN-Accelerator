@@ -28,10 +28,13 @@ module advanced_scheduler #(
 );
     wire q_push_valid = enable && in_event_valid;
     wire q_push_ready;
-    wire q_pop_req = enable && pe_ready;
     wire q_pop_valid;
     wire [NEURON_ID_W-1:0] q_pop_id;
     wire [TS_WIDTH-1:0] q_pop_ts;
+    // Do not replace an output while it is still asserted. The consumer may
+    // apply backpressure after seeing q_pop_valid, such as for a same-neuron
+    // read-after-write interlock.
+    wire q_pop_req = enable && pe_ready && !q_pop_valid;
 
     event_queue #(
         .DEPTH(QUEUE_DEPTH),

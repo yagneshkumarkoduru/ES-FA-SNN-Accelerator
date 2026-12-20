@@ -1,0 +1,223 @@
+{
+ "batch": "cloud/jobs/final_pool_b.tsv",
+ "commit": "e73a917528ca34776e5eb5587d66cc82111646c7",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "f_r2/seed_11": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 22.585,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 239,
+     "val_acc": 0.8406
+    },
+    "epoch": 191,
+    "raw_best": {
+     "epoch": 191,
+     "val_acc": 0.8562
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8562,
+    "val_nll": 2.2212,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8578,
+    "eval_hard": false,
+    "nll": 2.223,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.943,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.1602,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_r2/seed_12": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 22.57,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 267,
+     "val_acc": 0.8414
+    },
+    "epoch": 260,
+    "raw_best": {
+     "epoch": 260,
+     "val_acc": 0.8488
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8488,
+    "val_nll": 2.2624,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8505,
+    "eval_hard": false,
+    "nll": 2.2648,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.939,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.1969,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_r2/seed_13": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 22.59,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 246,
+     "val_acc": 0.8348
+    },
+    "epoch": 160,
+    "raw_best": {
+     "epoch": 160,
+     "val_acc": 0.8513
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8513,
+    "val_nll": 2.1322,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8513,
+    "eval_hard": false,
+    "nll": 2.1349,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9435,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.0756,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_r3/seed_11": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch_median": 11.015,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 200,
+     "val_acc": 0.8422
+    },
+    "epoch": 176,
+    "raw_best": {
+     "epoch": 176,
+     "val_acc": 0.8587
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8587,
+    "val_nll": 2.1383,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8546,
+    "eval_hard": false,
+    "nll": 2.1412,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.947,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.0765,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_r3/seed_12": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch_median": 11.24,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 263,
+     "val_acc": 0.8389
+    },
+    "epoch": 249,
+    "raw_best": {
+     "epoch": 249,
+     "val_acc": 0.8578
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8578,
+    "val_nll": 2.1107,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8537,
+    "eval_hard": false,
+    "nll": 2.1139,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9527,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.0344,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  },
+  "f_r3/seed_13": {
+   "status": "done",
+   "params": 216064,
+   "sec_per_epoch_median": 11.18,
+   "epochs_done": 300,
+   "selected": {
+    "ema_best": {
+     "epoch": 283,
+     "val_acc": 0.8578
+    },
+    "epoch": 236,
+    "raw_best": {
+     "epoch": 236,
+     "val_acc": 0.8652
+    },
+    "rule": "best validation accuracy over epochs >= 150, raw or EMA",
+    "val_acc": 0.8652,
+    "val_nll": 2.12,
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8611,
+    "eval_hard": false,
+    "nll": 2.123,
+    "tta": "warpshift5"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.947,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 2.0683,
+    "tta": "warpshift5",
+    "weights": "raw"
+   }
+  }
+ }
+}

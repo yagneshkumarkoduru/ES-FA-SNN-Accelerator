@@ -1,0 +1,3 @@
+f_full_35	--tag f_full --seed 35 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --full-train --final-weights ema
+f_full_36	--tag f_full --seed 36 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --full-train --final-weights ema
+f_full_37	--tag f_full --seed 37 --tta warpshift5 --neuron lif --hidden 512,512 --epochs 150 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --full-train --final-weights ema

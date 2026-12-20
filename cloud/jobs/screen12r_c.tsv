@@ -1,0 +1,9 @@
+s2_d8_lifadv_2	--tag s2_d8_lifadv --seed 2 --epochs 150 --no-test --screen-policies --neuron lif --adv 0.3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d8_lifadv_1	--tag s2_d8_lifadv --seed 1 --epochs 150 --no-test --screen-policies --neuron lif --adv 0.3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a3_mixup_1	--tag s1_a3_mixup --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --mixup 0.5
+s2_d3_binary_1	--tag s2_d3_binary --seed 1 --epochs 150 --no-test --screen-policies --binary --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c5_lr5e-3_1	--tag s1_c5_lr5e-3 --seed 1 --epochs 150 --no-test --screen-policies --lr 5e-3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c4_delay40_2	--tag s1_c4_delay40 --seed 2 --epochs 150 --no-test --screen-policies --max-delay 40 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_b1_lif_2	--tag s1_b1_lif --seed 2 --epochs 150 --no-test --screen-policies --neuron lif --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a1_shiftblend_1	--tag s1_a1_shiftblend --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5
+s2_d3_binary_2	--tag s2_d3_binary --seed 2 --epochs 150 --no-test --screen-policies --binary --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

@@ -1,0 +1,91 @@
+{
+ "batch": "cloud/jobs/final_full_a.tsv",
+ "commit": "7be1fadb6cd9fcc76571919b0ee36d5ca21da570",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "f_full/seed_31": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.23,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9523,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.5427,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  },
+  "f_full/seed_32": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.23,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.958,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.5417,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  },
+  "f_full/seed_33": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.22,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9558,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.5366,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  },
+  "f_full/seed_34": {
+   "status": "done",
+   "params": 690176,
+   "sec_per_epoch_median": 35.254999999999995,
+   "epochs_done": 150,
+   "selected": {
+    "epoch": 150,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "ema"
+   },
+   "val_final_policy": null,
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9594,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 1.5259,
+    "tta": "warpshift5",
+    "weights": "ema"
+   }
+  }
+ }
+}

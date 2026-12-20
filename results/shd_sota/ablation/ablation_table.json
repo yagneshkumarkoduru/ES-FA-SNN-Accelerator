@@ -1,0 +1,400 @@
+{
+ "protocol": "SHD official test file read once per seed; checkpoint = best speaker-disjoint validation accuracy (speakers 6 and 7) over epochs >= 75, raw or EMA; TTA warpshift5 fixed on validation; seeds 11-16; all arms share every other setting of f_r1",
+ "class": "MEASURED",
+ "arms": {
+  "f_r1": {
+   "description": "dense layer 1, channel warp on (reference)",
+   "source": "results/shd_sota/final/20261202-074755/summary.json",
+   "code_commit": "7be1fadb6cd9fcc76571919b0ee36d5ca21da570",
+   "params": 690176,
+   "per_seed": {
+    "11": {
+     "test": 95.76,
+     "val_selected": 84.06,
+     "val_tta": 83.98,
+     "epoch": 139,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.3,
+     "tta": "warpshift5"
+    },
+    "12": {
+     "test": 95.85,
+     "val_selected": 85.37,
+     "val_tta": 85.54,
+     "epoch": 80,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.244999999999997,
+     "tta": "warpshift5"
+    },
+    "13": {
+     "test": 94.48,
+     "val_selected": 84.22,
+     "val_tta": 84.39,
+     "epoch": 76,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.27,
+     "tta": "warpshift5"
+    },
+    "14": {
+     "test": 95.58,
+     "val_selected": 83.16,
+     "val_tta": 83.24,
+     "epoch": 126,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.29,
+     "tta": "warpshift5"
+    },
+    "15": {
+     "test": 95.94,
+     "val_selected": 85.78,
+     "val_tta": 86.36,
+     "epoch": 94,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.5,
+     "tta": "warpshift5"
+    },
+    "16": {
+     "test": 95.67,
+     "val_selected": 85.54,
+     "val_tta": 85.87,
+     "epoch": 103,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.3,
+     "tta": "warpshift5"
+    }
+   },
+   "test_mean": 95.55,
+   "test_sd": 0.54,
+   "val_tta_mean": 84.9,
+   "n": 6
+  },
+  "abl_place": {
+   "description": "place-tied layer 1, channel warp on",
+   "source": "results/shd_sota/ablation/20261202-115328/summary.json",
+   "code_commit": "f2312268eba17ab481fbdd255afa161e516c8423",
+   "params": 595360,
+   "per_seed": {
+    "11": {
+     "test": 96.2,
+     "val_selected": 85.37,
+     "val_tta": 85.54,
+     "epoch": 113,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.33,
+     "tta": "warpshift5"
+    },
+    "12": {
+     "test": 93.73,
+     "val_selected": 85.29,
+     "val_tta": 85.95,
+     "epoch": 76,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.35,
+     "tta": "warpshift5"
+    },
+    "13": {
+     "test": 95.41,
+     "val_selected": 85.78,
+     "val_tta": 85.37,
+     "epoch": 96,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.32,
+     "tta": "warpshift5"
+    },
+    "14": {
+     "test": 95.58,
+     "val_selected": 85.95,
+     "val_tta": 86.03,
+     "epoch": 106,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.32,
+     "tta": "warpshift5"
+    },
+    "15": {
+     "test": 96.02,
+     "val_selected": 85.87,
+     "val_tta": 85.21,
+     "epoch": 111,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.345,
+     "tta": "warpshift5"
+    },
+    "16": {
+     "test": 95.67,
+     "val_selected": 85.95,
+     "val_tta": 86.2,
+     "epoch": 84,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.44,
+     "tta": "warpshift5"
+    }
+   },
+   "test_mean": 95.44,
+   "test_sd": 0.88,
+   "val_tta_mean": 85.72,
+   "n": 6
+  },
+  "abl_place_nowarp": {
+   "description": "place-tied layer 1, channel warp off",
+   "source": "results/shd_sota/ablation/20261202-115349/summary.json",
+   "code_commit": "f2312268eba17ab481fbdd255afa161e516c8423",
+   "params": 595360,
+   "per_seed": {
+    "11": {
+     "test": 94.79,
+     "val_selected": 82.83,
+     "val_tta": 82.66,
+     "epoch": 115,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.27,
+     "tta": "warpshift5"
+    },
+    "12": {
+     "test": 94.17,
+     "val_selected": 85.46,
+     "val_tta": 85.05,
+     "epoch": 81,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.28,
+     "tta": "warpshift5"
+    },
+    "13": {
+     "test": 93.6,
+     "val_selected": 84.39,
+     "val_tta": 84.72,
+     "epoch": 91,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.255000000000003,
+     "tta": "warpshift5"
+    },
+    "14": {
+     "test": 94.3,
+     "val_selected": 82.99,
+     "val_tta": 83.98,
+     "epoch": 109,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.4,
+     "tta": "warpshift5"
+    },
+    "15": {
+     "test": 94.35,
+     "val_selected": 85.7,
+     "val_tta": 85.78,
+     "epoch": 126,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.295,
+     "tta": "warpshift5"
+    },
+    "16": {
+     "test": 94.57,
+     "val_selected": 86.2,
+     "val_tta": 86.69,
+     "epoch": 93,
+     "weights": "raw",
+     "params": 595360,
+     "sec_per_epoch": 23.45,
+     "tta": "warpshift5"
+    }
+   },
+   "test_mean": 94.3,
+   "test_sd": 0.41,
+   "val_tta_mean": 84.81,
+   "n": 6
+  },
+  "abl_dense_nowarp": {
+   "description": "dense layer 1, channel warp off",
+   "source": "results/shd_sota/ablation/20261202-115410/summary.json",
+   "code_commit": "f2312268eba17ab481fbdd255afa161e516c8423",
+   "params": 690176,
+   "per_seed": {
+    "11": {
+     "test": 93.64,
+     "val_selected": 81.68,
+     "val_tta": 82.42,
+     "epoch": 96,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.75,
+     "tta": "warpshift5"
+    },
+    "12": {
+     "test": 94.57,
+     "val_selected": 82.91,
+     "val_tta": 83.07,
+     "epoch": 80,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.51,
+     "tta": "warpshift5"
+    },
+    "13": {
+     "test": 93.07,
+     "val_selected": 80.69,
+     "val_tta": 81.51,
+     "epoch": 77,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.51,
+     "tta": "warpshift5"
+    },
+    "14": {
+     "test": 92.54,
+     "val_selected": 79.79,
+     "val_tta": 80.77,
+     "epoch": 76,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.52,
+     "tta": "warpshift5"
+    },
+    "15": {
+     "test": 93.68,
+     "val_selected": 81.43,
+     "val_tta": 82.0,
+     "epoch": 77,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.5,
+     "tta": "warpshift5"
+    },
+    "16": {
+     "test": 93.29,
+     "val_selected": 82.33,
+     "val_tta": 82.66,
+     "epoch": 84,
+     "weights": "raw",
+     "params": 690176,
+     "sec_per_epoch": 22.53,
+     "tta": "warpshift5"
+    }
+   },
+   "test_mean": 93.47,
+   "test_sd": 0.68,
+   "val_tta_mean": 82.07,
+   "n": 6
+  }
+ },
+ "comparisons": [
+  {
+   "arm": "abl_place",
+   "reference": "f_r1",
+   "pre_stated": true,
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "test_diff_per_seed": [
+    0.44,
+    -2.12,
+    0.93,
+    0.0,
+    0.08,
+    0.0
+   ],
+   "test_diff_mean": -0.11,
+   "test_diff_sd": 1.05,
+   "signflip_p_two_sided": 1.0,
+   "val_diff_mean": 0.82,
+   "gain_by_prestated_rule": false
+  },
+  {
+   "arm": "abl_place_nowarp",
+   "reference": "abl_place",
+   "pre_stated": true,
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "test_diff_per_seed": [
+    -1.41,
+    0.44,
+    -1.81,
+    -1.28,
+    -1.67,
+    -1.1
+   ],
+   "test_diff_mean": -1.14,
+   "test_diff_sd": 0.81,
+   "signflip_p_two_sided": 0.0625,
+   "val_diff_mean": -0.9,
+   "gain_by_prestated_rule": null
+  },
+  {
+   "arm": "abl_dense_nowarp",
+   "reference": "f_r1",
+   "pre_stated": true,
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "test_diff_per_seed": [
+    -2.12,
+    -1.28,
+    -1.41,
+    -3.04,
+    -2.26,
+    -2.38
+   ],
+   "test_diff_mean": -2.08,
+   "test_diff_sd": 0.65,
+   "signflip_p_two_sided": 0.0312,
+   "val_diff_mean": -2.83,
+   "gain_by_prestated_rule": null
+  },
+  {
+   "arm": "abl_place_nowarp",
+   "reference": "abl_dense_nowarp",
+   "pre_stated": false,
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "test_diff_per_seed": [
+    1.15,
+    -0.4,
+    0.53,
+    1.76,
+    0.67,
+    1.28
+   ],
+   "test_diff_mean": 0.83,
+   "test_diff_sd": 0.75,
+   "signflip_p_two_sided": 0.0625,
+   "val_diff_mean": 2.74,
+   "gain_by_prestated_rule": null
+  }
+ ]
+}

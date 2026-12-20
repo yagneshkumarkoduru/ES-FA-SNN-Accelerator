@@ -1,0 +1,163 @@
+{
+ "batch": "cloud/jobs/final_pool_ssa.tsv",
+ "commit": "4d063f6c90c5d7f824ab461b8eba18fd09a4c4ec",
+ "gpu": "name, memory.total [MiB], driver_version\nNVIDIA L4, 23034 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "f_ssa/seed_11": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 8.895,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8578,
+    "eval_hard": false,
+    "nll": 0.5358,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9289,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3273,
+    "tta": "none",
+    "weights": "raw"
+   }
+  },
+  "f_ssa/seed_12": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 8.84,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8406,
+    "eval_hard": false,
+    "nll": 0.5942,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9231,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3181,
+    "tta": "none",
+    "weights": "raw"
+   }
+  },
+  "f_ssa/seed_13": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 8.825,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8365,
+    "eval_hard": false,
+    "nll": 0.609,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9276,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3402,
+    "tta": "none",
+    "weights": "raw"
+   }
+  },
+  "f_ssa/seed_14": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 9.05,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8225,
+    "eval_hard": false,
+    "nll": 0.6488,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9271,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3244,
+    "tta": "none",
+    "weights": "raw"
+   }
+  },
+  "f_ssa/seed_15": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 8.79,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8463,
+    "eval_hard": false,
+    "nll": 0.5809,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9324,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3131,
+    "tta": "none",
+    "weights": "raw"
+   }
+  },
+  "f_ssa/seed_16": {
+   "status": "done",
+   "params": 155028,
+   "sec_per_epoch_median": 8.64,
+   "epochs_done": 120,
+   "selected": {
+    "epoch": 120,
+    "rule": "final epoch (fixed beforehand)",
+    "weights": "raw"
+   },
+   "val_final_policy": {
+    "acc": 0.8611,
+    "eval_hard": false,
+    "nll": 0.5604,
+    "tta": "none"
+   },
+   "val_policy_screen": null,
+   "test": {
+    "acc": 0.9262,
+    "eval_hard": false,
+    "evaluated_once": true,
+    "nll": 0.3368,
+    "tta": "none",
+    "weights": "raw"
+   }
+  }
+ }
+}

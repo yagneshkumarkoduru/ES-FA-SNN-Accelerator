@@ -1,0 +1,15 @@
+/opt/shd/experiments/committee_tta_eval_v17.py:62: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  payload = torch.load(path, map_location="cpu")
+member 271:ema: acc 93.77% FR 0.0140
+member 5:ema: acc 93.29% FR 0.0193
+member 2026:ema: acc 93.37% FR 0.0172
+healthy members: ['271:ema', '5:ema', '2026:ema']
+committee (no TTA): 94.92%
+committee draw 1/5: 94.83%
+committee draw 2/5: 94.83%
+committee draw 3/5: 94.92%
+committee draw 4/5: 94.83%
+committee draw 5/5: 94.79%
+committee over 5 draws: 94.84% +/- 0.05pp
+committee + event-drop TTA8: 95.01%
+committee + warp TTA[0.9, 0.95, 1.0, 1.05, 1.1]: 95.01%

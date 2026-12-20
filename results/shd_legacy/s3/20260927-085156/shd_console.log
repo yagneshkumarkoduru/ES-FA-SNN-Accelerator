@@ -1,0 +1,151 @@
+ES-FA SHD v5 cloud run 20260927-085156 starting 2026-09-27T03:23:02Z
+Shutdown scheduled for Mon 2026-09-28 03:23:02 UTC, use 'shutdown -c' to cancel.
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:5 https://download.docker.com/linux/ubuntu jammy InRelease [48.5 kB]
+Get:6 https://apt.corretto.aws stable InRelease [10.7 kB]
+Get:7 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy InRelease [3823 B]
+Get:8 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  InRelease [1477 B]
+Get:9 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease [1578 B]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [3859 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [570 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [6639 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1274 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1285 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [324 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [76.8 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [15.9 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [70.2 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [30.8 kB]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:27 https://download.docker.com/linux/ubuntu jammy/stable amd64 Packages [87.7 kB]
+Get:28 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3580 kB]
+Get:29 https://apt.corretto.aws stable/main amd64 Packages [29.4 kB]
+Get:30 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [501 kB]
+Get:31 http://security.ubuntu.com/ubuntu jammy-security/main amd64 c-n-f Metadata [14.7 kB]
+Get:32 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6390 kB]
+Get:33 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy/main amd64 Packages [33.4 kB]
+Get:34 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1229 kB]
+Get:35 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 c-n-f Metadata [600 B]
+Get:36 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1052 kB]
+Get:37 https://fsx-lustre-client-repo.s3.amazonaws.com/ubuntu jammy/main all Packages [3781 B]
+Get:38 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [236 kB]
+Get:39 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 c-n-f Metadata [23.2 kB]
+Get:40 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [69.4 kB]
+Get:41 http://security.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [12.9 kB]
+Get:42 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 c-n-f Metadata [544 B]
+Get:43 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  Packages [28.0 kB]
+Get:44 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  Packages [3037 kB]
+Fetched 31.0 MB in 4s (8120 kB/s)
+Reading package lists...
+W: Target Packages (Packages) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Translations (en) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Packages (Packages) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+W: Target Translations (en) is configured multiple times in /etc/apt/sources.list.d/archive_uri-https_developer_download_nvidia_com_compute_cuda_repos_ubuntu2204_x86_64_-jammy.list:1 and /etc/apt/sources.list.d/cuda-ubuntu2204-x86_64.list:1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-pip is already the newest version (22.0.2+dfsg-1ubuntu0.7).
+The following NEW packages will be installed:
+  zip
+The following packages will be upgraded:
+  ca-certificates curl gzip libcurl4
+4 upgraded, 1 newly installed, 0 to remove and 175 not upgraded.
+Need to get 899 kB of archives.
+After this operation, 493 kB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gzip amd64 1.10-4ubuntu4.2 [96.1 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates all 20260601~22.04.1 [141 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 curl amd64 7.81.0-1ubuntu1.29 [194 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl4 amd64 7.81.0-1ubuntu1.29 [292 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu jammy/main amd64 zip amd64 3.0-12build2 [176 kB]
+Preconfiguring packages ...
+Fetched 899 kB in 0s (28.2 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 96480 files and directories currently installed.)
+Preparing to unpack .../gzip_1.10-4ubuntu4.2_amd64.deb ...
+Unpacking gzip (1.10-4ubuntu4.2) over (1.10-4ubuntu4.1) ...
+Setting up gzip (1.10-4ubuntu4.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 96480 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_20260601~22.04.1_all.deb ...
+Unpacking ca-certificates (20260601~22.04.1) over (20240203~22.04.1) ...
+Preparing to unpack .../curl_7.81.0-1ubuntu1.29_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.29) over (7.81.0-1ubuntu1.23) ...
+Preparing to unpack .../libcurl4_7.81.0-1ubuntu1.29_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.29) over (7.81.0-1ubuntu1.23) ...
+Selecting previously unselected package zip.
+Preparing to unpack .../zip_3.0-12build2_amd64.deb ...
+Unpacking zip (3.0-12build2) ...
+Setting up ca-certificates (20260601~22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+14 added, 39 removed; done.
+Setting up zip (3.0-12build2) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.29) ...
+Setting up curl (7.81.0-1ubuntu1.29) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for install-info (6.8-4build1) ...
+Processing triggers for ca-certificates (20260601~22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+download: s3://esfa-shd-runs-969739653654/shd/20260927-085156/shd_bundle.tgz to ./bundle.tgz
+Code bundle extracted OK
+Downloading SHD dataset from S3
+download: s3://esfa-shd-runs-969739653654/data/shd_train.h5 to data/SHD/shd_train.h5
+download: s3://esfa-shd-runs-969739653654/data/shd_test.h5 to data/SHD/shd_test.h5
+SHD dataset ready: train=257M, test=76M
+GPU present (NVIDIA A10G)
+Installing CUDA torch...
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1.2'
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.1 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+imports OK: torch 2.5.1+cu121
+ES-FA SHD v17 | RSFA | HPI=True | CSMR=True | hidden=1024 | layers=3 | T=250 @ 4.0ms | epochs=400 (warmup 10) | seeds=[42] | batch=64 | lr=0.01->1e-05 cosine | ema=0.999 | tta=8 | grad_clip=1.0 | train_drop=True | val_fraction=0.05 | device=cuda
+  train batches=122 val batches=7 test batches=36
+seed 42:
+Traceback (most recent call last):
+  File "/opt/shd/experiments/benchmark_shd_v18.py", line 924, in <module>
+    raise SystemExit(main())
+  File "/opt/shd/experiments/benchmark_shd_v18.py", line 854, in main
+    result, ema_state = train_seed(seed, args, train_loader, val_loader, test_loader, device)
+  File "/opt/shd/experiments/benchmark_shd_v18.py", line 601, in train_seed
+    x = temporal_warp(x)
+  File "/opt/shd/experiments/benchmark_shd_v18.py", line 433, in temporal_warp
+    xw[b] = torch.stack([
+  File "/opt/shd/experiments/benchmark_shd_v18.py", line 434, in <listcomp>
+    torch.interp(grid, orig, x[b, :, i]) for i in range(F)
+  File "/usr/local/lib/python3.10/dist-packages/torch/__init__.py", line 2562, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'interp'
+WARNING: training driver exited nonzero

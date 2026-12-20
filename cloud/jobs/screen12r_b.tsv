@@ -1,0 +1,8 @@
+s1_b5_ad256rec_1	--tag s1_b5_ad256rec --seed 1 --epochs 150 --no-test --screen-policies --rec 1,1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d1_adv03_1	--tag s2_d1_adv03 --seed 1 --epochs 150 --no-test --screen-policies --adv 0.3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c5_lr5e-3_2	--tag s1_c5_lr5e-3 --seed 2 --epochs 150 --no-test --screen-policies --lr 5e-3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c2_logprob_ls_2	--tag s1_c2_logprob_ls --seed 2 --epochs 150 --no-test --screen-policies --loss logprob --label-smoothing 0.1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c2_logprob_ls_1	--tag s1_c2_logprob_ls --seed 1 --epochs 150 --no-test --screen-policies --loss logprob --label-smoothing 0.1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a4_masks_1	--tag s1_a4_masks --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --ch-mask 10 --t-mask 10
+s2_d9_base_newema_2	--tag s2_d9_base_newema --seed 2 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c3_drop25_2	--tag s1_c3_drop25 --seed 2 --epochs 150 --no-test --screen-policies --dropout 0.25 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

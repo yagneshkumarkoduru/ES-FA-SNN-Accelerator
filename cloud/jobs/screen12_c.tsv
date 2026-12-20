@@ -1,0 +1,10 @@
+s2_d10_dt5_1	--tag s2_d10_dt5 --seed 1 --epochs 150 --no-test --screen-policies --dt-ms 5 --max-delay 50 --t-shift 10 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --drop-bin 0.02
+s1_b3_ad512rec_1	--tag s1_b3_ad512rec --seed 1 --epochs 150 --no-test --screen-policies --hidden 512,512 --rec 0,1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d5_lif512_2	--tag s2_d5_lif512 --seed 2 --epochs 150 --no-test --screen-policies --neuron lif --hidden 512,512 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_b5_ad256rec_2	--tag s1_b5_ad256rec --seed 2 --epochs 150 --no-test --screen-policies --rec 1,1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a2_full_1	--tag s1_a2_full --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a4_masks_2	--tag s1_a4_masks --seed 2 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --ch-mask 10 --t-mask 10
+s1_c2_logprob_ls_1	--tag s1_c2_logprob_ls --seed 1 --epochs 150 --no-test --screen-policies --loss logprob --label-smoothing 0.1 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c4_delay40_2	--tag s1_c4_delay40 --seed 2 --epochs 150 --no-test --screen-policies --max-delay 40 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d2_adv1_1	--tag s2_d2_adv1 --seed 1 --epochs 150 --no-test --screen-policies --adv 1.0 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d7_reg_2	--tag s2_d7_reg --seed 2 --epochs 150 --no-test --screen-policies --dropout 0.5 --wd 1e-3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

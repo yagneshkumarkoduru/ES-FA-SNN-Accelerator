@@ -1,0 +1,9 @@
+s2_d2_adv1_2	--tag s2_d2_adv1 --seed 2 --epochs 150 --no-test --screen-policies --adv 1.0 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d2_adv1_1	--tag s2_d2_adv1 --seed 1 --epochs 150 --no-test --screen-policies --adv 1.0 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a5_strong_2	--tag s1_a5_strong --seed 2 --epochs 150 --no-test --screen-policies --ch-shift 12 --blend 0.5 --ch-warp 0.15 --t-stretch 0.15 --t-shift 8 --drop-bin 0.02
+s1_a2_full_2	--tag s1_a2_full --seed 2 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a2_full_1	--tag s1_a2_full --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s2_d7_reg_2	--tag s2_d7_reg --seed 2 --epochs 150 --no-test --screen-policies --dropout 0.5 --wd 1e-3 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_c4_delay40_1	--tag s1_c4_delay40 --seed 1 --epochs 150 --no-test --screen-policies --max-delay 40 --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02
+s1_a3_mixup_2	--tag s1_a3_mixup --seed 2 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02 --mixup 0.5
+s2_d9_base_newema_1	--tag s2_d9_base_newema --seed 1 --epochs 150 --no-test --screen-policies --ch-shift 8 --blend 0.5 --ch-warp 0.1 --t-stretch 0.1 --t-shift 5 --drop-bin 0.02

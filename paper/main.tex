@@ -1,0 +1,661 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\pmsd}[2]{#1\,$\pm$\,#2}
+
+\title{Spiking Keyword Spotting on SHD under Speaker-Disjoint Selection:\\
+Re-tuned Baselines, a Cochlea-Derived Place-Tied Delay Layer,\\
+and an Integer Path to a 5k-LUT FPGA}
+\author{Yagnesh Kumar Koduru\\Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many strong results on the Spiking Heidelberg Digits (SHD) benchmark select
+models on the test set, because the dataset has no validation split; results
+with held-out validation cluster at 93.2--93.8\%. We study spiking keyword
+spotting on SHD with whole training speakers held out for validation, every
+choice made on validation, and one test read per final model. Delay-network
+recipes assembled from published components (learnable synaptic delays,
+spiking neurons, speaker-variation and test-time augmentation) reach pool
+means of 94.31 to 95.56\% over 6--7 seeds, a distilled model \pmsd{95.63}{0.18}\% and a
+validation-chosen five-member committee 96.02\%. This is a re-tuned baseline,
+and the pre-specified rule picked the weakest delay-network recipe: validation and test
+ranks correlate at only 0.19. Our contribution is a first layer whose
+synaptic weights and delays depend only on the offset in cochlear place,
+motivated by a derivation from the SHD cochlea model that a vocal-tract
+length change translates the input along place. In a pre-registered
+six-seed ablation it matches the dense layer (\pmsd{$-0.11$}{1.05} points)
+with 373 times fewer first-layer synaptic parameters, but the derivation's
+prediction that channel warping is redundant is refuted (removing it costs
+\pmsd{2.08}{0.65} points). We also report a 37.4k-parameter bit-exact
+integer model (\pmsd{91.34}{1.80}\%), an event-driven core that fits an
+iCE40UP5K FPGA and matches its integer reference on all 2,264 test inputs,
+and, in an appendix, an exact gate between event-driven and delta execution
+of spiking attention, which saves 1.21--1.37 times the operations of the
+better fixed policy on SHD but only 1.01--1.08 times on released
+event-camera convolutional networks.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Spiking Heidelberg Digits dataset \citep{sgfa_cramer2022shd} is the most
+widely used benchmark for temporal processing in spiking neural networks
+(SNNs). It has a training file of 8,156 spoken digits from 10 speakers and a
+test file of 2,264 digits in which 81\% of the samples come from two speakers
+who never occur in training. Because no validation split is provided,
+several of the best published accuracies (95--96.4\%) select models or epochs
+on the test file, which their authors state openly
+\citep{sgfa_hammouamri2024delays,sgfa_baronig2025adaptation,schoene2024eventssm,sgfa_wang2026spikcommander}.
+Results that hold out part of the training file for validation are
+1.5--3 points lower: \pmsd{93.79}{0.76}\% for SE-adLIF with a random 20\%
+split \citep{sgfa_baronig2025adaptation}, \pmsd{93.73}{0.69}\% for DelRec
+\citep{queant2025delrec}, \pmsd{93.5}{0.7}\% for EventProp with leave-one-speaker-out
+cross-validation \citep{sgfa_nowotny2025loss} and \pmsd{93.24}{1.0}\% for
+event-based delay learning \citep{meszaros2025eventdelay}. A random split
+shares speakers with training, so it measures a different generalisation
+gap from the one the test file measures.
+
+This paper asks two questions under a protocol that reproduces the test
+condition: validation on whole held-out training speakers, selection only
+on validation, one test read per final model. First, how far do published
+components go when tuned this way? Second, does a first layer built from the
+physics of the SHD front end help? We answer the first with a re-tuned
+baseline that we do not claim as a method, and the second with a
+pre-registered ablation whose outcome is mixed. We also take the smallest
+useful model down to integer arithmetic and an FPGA datapath, because the
+motivation for SNNs on this task is low-power hardware.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Measurements under speaker-disjoint selection.} With
+validation on training speakers 6 and 7 and one test read per model,
+delay-network recipes built from re-tuned published components give pool
+means of 94.31--95.56\%, a distilled
+student \pmsd{95.63}{0.18}\% and a validation-chosen five-member committee
+96.02\% (Section~\ref{sec:results}). We report every pool, including the
+fact that the pre-written selection rule chose the weakest of the three
+delay-network recipes, and we
+quantify why: validation accuracy on two held-out speakers ranks 24 models
+with a Spearman correlation of 0.19 to their test accuracy.
+\item \textbf{Place-tied delay synapses.} From the basilar-membrane model
+used to generate SHD we derive that a uniform vocal-tract-length change
+translates the spike raster along cochlear place. We build a first layer
+whose weights and delays depend only on place offset and test it with three
+comparisons fixed before launch (Section~\ref{sec:ablation}). It matches the
+dense layer in accuracy at 373 times fewer first-layer synaptic parameters
+and a 10.7 times smaller fan-out per input event. The derivation's second
+prediction, that linear warping of the channel axis is redundant, is
+refuted; the place-tied layer reduces, but does not remove, the dependence
+on that augmentation.
+\item \textbf{An integer path.} A 37,396-parameter adaptive network trained
+with quantisation and selected by speaker-fold cross-validation reaches
+\pmsd{91.34}{1.80}\% as a bit-exact integer model; an event-driven
+inference core for a network of that size fits 84\% of the logic of an
+iCE40UP5K FPGA at 22\,MHz and matches its integer reference on all 2,264
+test inputs after a fix that this conformance test exposed
+(Section~\ref{sec:integer}). The trained model and the core do not yet
+implement the same neuron; we state the gap.
+\end{enumerate}
+Appendix~\ref{sec:sgfa} adds a separate, incremental result on executing a
+trained spiking-attention network exactly with fewer operations; the saving
+is task-dependent and largely vanishes on released event-camera networks.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{SNNs on SHD.} Surrogate-gradient training
+\citep{sgfa_neftci2019surrogate} of recurrent adaptive neurons
+\citep{yin2021srnn,bittar2022baseline,sgfa_baronig2025adaptation} and
+learnable synaptic delays \citep{sgfa_hammouamri2024delays,deckers2024colearning,queant2025delrec,meszaros2025eventdelay}
+are the main architectural ingredients of strong SHD models. DCLS delays
+\citep{khalfaoui2023dcls,sgfa_hammouamri2024delays} learn one real-valued delay per
+synapse through a Gaussian kernel whose width is annealed; our delay
+synapses re-implement this idea. Speaker-variation augmentation (channel
+shift and same-class blending) is what the cross-validated EventProp result
+relies on \citep{sgfa_nowotny2025loss}. Published protocols differ, and we
+quote each number with its protocol (Table~\ref{tab:published}).
+
+\paragraph{Vocal-tract length and frequency-axis invariance.} Under a
+uniform scaling model, a change of vocal-tract length scales formant
+frequencies and becomes a translation on a logarithmic frequency axis; this
+motivated the scale transform \citep{umesh1999scale}, warping-invariant
+features \citep{mertins2006warping}, scattering along log-frequency
+\citep{anden2014scattering} and, as augmentation, vocal tract length
+perturbation \citep{jaitly2013vtlp}. Convolution along the frequency axis in
+speech CNNs was motivated by exactly these shifts \citep{abdelhamid2014cnn}.
+In SNNs, a recent model replaces dense recurrent weights by a shared kernel
+along the channel index together with learnable recurrent delays, motivated
+by correlations between neighbouring channels and without an equivariance
+argument \citep{zebendo2026convdelay}. We found no prior work that derives the
+translation from the cochlea model used to generate SHD, or that ties
+learnable spiking delays across cochlear place in the input layer.
+
+\paragraph{Ensembles and distillation.} Greedy ensemble selection
+\citep{caruana2004ensemble}, temperature scaling \citep{guo2017calibration},
+ensembles of SNNs \citep{neculae2020ensembles} and knowledge distillation
+\citep{hinton2015distilling} are used here as published.
+
+\paragraph{Low-power hardware.} ReckOn \citep{frenkel2022reckon} and Xylo
+Audio \citep{bos2024xylo} are spiking recurrent processors with integer
+neuron state; bit-shift quantisation-aware training of integer LIF updates
+appears in recent work on Xylo \citep{addy2026hyvox}, and training through
+wrap-around arithmetic was studied for conventional networks
+\citep{ni2021wrapnet}. Our integer model and core are engineering in this
+tradition, not a new method.
+
+\begin{table}[t]
+\centering
+\caption{Published SHD reference points with the protocol under which each
+was obtained. ``Test-selected'' means the test set served as validation for
+epoch or model choice. Numbers as printed in the cited papers.}
+\label{tab:published}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Method & Test acc.\ (\%) & Params & Protocol \\
+\midrule
+SpikCommander \citep{sgfa_wang2026spikcommander} & \pmsd{95.88}{0.39} (5 seeds) & 0.19\,M & no validation split \\
+Event-SSM \citep{schoene2024eventssm} & 95.9 & 0.4\,M & test-selected \\
+SE-adLIF \citep{sgfa_baronig2025adaptation} & \pmsd{95.81}{0.56} & 0.45\,M & test-selected \\
+DCLS delays \citep{sgfa_hammouamri2024delays} & 95.07 (95\% CI $\pm$0.24) & 0.2\,M & test used as validation \\
+SE-adLIF, SHD$^\ast$ \citep{sgfa_baronig2025adaptation} & \pmsd{93.79}{0.76} & 0.45\,M & random 20\% of train held out \\
+DelRec \citep{queant2025delrec} & \pmsd{93.73}{0.69} & 0.24\,M & 20\% of train held out (v2) \\
+EventProp \citep{sgfa_nowotny2025loss} & \pmsd{93.5}{0.7} ($n=8$) & -- & leave-one-speaker-out CV \\
+Event delays \citep{meszaros2025eventdelay} & \pmsd{93.24}{1.0} & -- & leave-one-speaker-out CV \\
+SE-adLIF 1 layer, SHD$^\ast$ \citep{sgfa_baronig2025adaptation} & \pmsd{93.18}{0.74} & 37.5\,k & random 20\% of train held out \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Input and network}
+\label{sec:network}
+
+Spikes of the 700 cochlear channels are binned at 10\,ms over 1\,s
+($T=100$) and summed over groups of five adjacent channels, giving
+$C=140$ input channels with small integer counts. A synapse from input
+channel $c$ to unit $j$ has a weight $w_{jc}$ and a real delay
+$p_{jc}\in[0,D-1]$ steps, $D=25$ (up to 240\,ms). During training the delay
+acts through a normalised Gaussian kernel over the $D$ taps,
+\begin{equation}
+  I_j[t]=\sum_c w_{jc}\sum_{d=0}^{D-1} g_\sigma(d-p_{jc})\,x_c[t-d],
+  \qquad g_\sigma(u)\propto e^{-u^2/2\sigma^2},
+  \label{eq:delay}
+\end{equation}
+with $\sigma$ annealed from $D/2$ to 0.5 over the first half of training, as
+in DCLS \citep{sgfa_hammouamri2024delays}. Two hidden layers of 512 LIF
+neurons with batch normalisation and dropout 0.4 feed a readout of 20 leaky
+integrators through delayed synapses; the loss is cross-entropy on the
+time-summed per-step softmax \citep{bittar2022baseline}. Variants use
+adaptive LIF neurons with symplectic-Euler updates
+\citep{sgfa_baronig2025adaptation} (256 per layer) or a one-block spiking
+self-attention network (the SG-FA backbone of Appendix~\ref{sec:sgfa}).
+
+\subsection{Augmentation and test-time augmentation}
+
+Training batches are augmented with a random channel shift of up to
+$\pm8$ pooled channels (40 raw channels), same-class blending
+\citep{sgfa_nowotny2025loss}, a linear warp of the channel axis by a factor
+in $[0.9,1.1]$ around a random anchor (a vocal-tract-length perturbation
+analogue \citep{jaitly2013vtlp}), time stretch $\pm10\%$, time shift
+$\pm5$ bins and 2\% bin dropout; one recipe adds mixup
+\citep{zhang2018mixup}. At test time the class scores of five deterministic
+views are averaged: identity, time stretch by 0.92 and 1.08, and channel
+shift by $\pm1$ (``warpshift5''); this policy and the soft delay form were
+fixed on validation before any test read.
+
+\subsection{Place-tied delay synapses (ours)}
+\label{sec:place}
+
+\paragraph{Derivation.} SHD was generated with a hydrodynamic model of the
+basilar membrane \citep{sgfa_cramer2022shd} that follows
+\citet{sieroka2006cochlea}: stiffness $S(x)=C_0e^{-\alpha x}-a$ and constant
+effective mass $m$, with $C_0=10^9$\,g\,s$^{-2}$\,cm$^{-2}$,
+$\alpha=3.0$\,cm$^{-1}$, $m=0.05$\,g\,cm$^{-2}$ and $a=35$ (printed with unit
+kg\,s$^{-2}$\,cm$^{-2}$), evaluated at 700 equally spaced places on
+$(0,3.5\,\mathrm{cm}]$. The local resonance condition $m\omega^2=S(x)$ gives
+the place of best frequency
+\begin{equation}
+  x(\omega)=-\frac{1}{\alpha}\ln\frac{m\omega^2+a}{C_0}.
+  \label{eq:place}
+\end{equation}
+Under the uniform scaling model of vocal-tract length, a speaker change
+multiplies formant frequencies by $\lambda$, and
+\begin{equation}
+  x(\lambda\omega)-x(\omega)=-\frac{2}{\alpha}\ln\lambda+\epsilon(\omega),
+  \qquad |\epsilon(\omega)|\le\frac{a}{\alpha\,m\,\omega^2}.
+  \label{eq:shift}
+\end{equation}
+With $a$ read in g units as $3.5\times10^4$ (the kg unit taken literally),
+$\epsilon$ is 0.024\,cm at 500\,Hz and 0.006\,cm at 1\,kHz, about one raw
+channel; read as 35 in g units it is negligible above 100\,Hz. In both
+readings, a uniform vocal-tract-length change acts on this front end as a
+translation along place by $(2/\alpha)\ln\lambda$, the same at all but the
+lowest frequencies: a 10\% change moves the raster by 0.064\,cm, about 13
+raw or 2.5 pooled channels. Two predictions follow: (i) a translation-equivariant
+first layer represents speakers of different vocal-tract length with shifted
+copies of the same features; (ii) a linear stretch of the channel axis, as in
+our warp augmentation, does not correspond to any uniform vocal-tract change
+on this front end and should be redundant next to channel shift.
+
+\paragraph{Layer.} The place-tied layer has $F$ filters, each spanning $K$
+adjacent input channels, applied with stride $s$ along place. Filter $f$
+at place $q$ receives
+\begin{equation}
+  I_{f,q}[t]=\sum_{k=0}^{K-1} w_{fk}\sum_{d=0}^{D-1}
+  g_\sigma(d-p_{fk})\,x_{qs+k-\lfloor K/2\rfloor}[t-d],
+  \label{eq:placetied}
+\end{equation}
+so weight and delay depend only on the offset $k$, and batch normalisation
+statistics are shared per filter. The layer commutes with translations of
+the input by multiples of $s$ channels, up to the array ends. We fixed
+$F=16$, $K=12$, $s=4$ by hand before any run, which gives
+$F\lceil C/s\rceil=560$ first-layer units. The first-layer synaptic
+parameters drop from $2\cdot140\cdot512=143{,}360$ (weights and delays) to
+$2\cdot16\cdot12=384$, a factor of 373, and each input event reaches
+$F\,K/s=48$ units instead of 512. The rest of the network is the dense
+LIF~512 recipe, so the second layer grows from $512\times512$ to
+$560\times512$ synapses and the whole model shrinks by 13.7\% (690,176 to
+595,360 parameters).
+
+\subsection{Committees and distillation}
+
+Committees average member class probabilities, optionally after per-member
+temperature scaling fitted on validation negative log-likelihood
+\citep{guo2017calibration}. Members are added greedily by validation
+accuracy \citep{caruana2004ensemble}, and the combination rule per committee
+size is the one with the higher validation accuracy. Distilled students are
+trained with an added KL term (weight 0.5) toward a committee of teachers
+evaluated on the same augmented batch \citep{hinton2015distilling}.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Data.} SHD \citep{sgfa_cramer2022shd}, official train and test
+files (\url{https://zenkelab.org/datasets/}); SHA-256 of the test file
+\texttt{47d8621a\ldots5df3}.
+
+\paragraph{Protocol.} Validation uses training speakers 6 and 7 (1,217
+samples, 14.9\%), chosen by a fixed rule (the subset of at most two speakers
+whose share is closest to 15\%) before any run. Screening runs never evaluate
+the test file. In ``split'' runs the checkpoint is the best validation
+accuracy over raw and exponential-moving-average weights in the second half
+of training. ``Full'' runs train on the whole training file with schedule
+and weight choice (final epoch, EMA) fixed in advance from split runs, as in
+the EventProp protocol \citep{sgfa_nowotny2025loss}. Every final run reads
+the test file once and records the reading in its result file. The small
+integer model uses five speaker folds (two training speakers each) for
+cross-validation and deploys the EMA weights at the cross-validated epoch
+(Section~\ref{sec:integer}).
+
+\paragraph{What was fixed before testing, and what was not.} Before any
+test read we committed the protocol, the three split recipes, the full-train
+variant, the test-time augmentation policy, the distillation weight and
+temperature, and, for the ablation, the layer hyperparameters, arms and
+decision rule. We did not designate one split recipe as the headline in
+advance; the written rule (highest validation mean) selects the mixup recipe.
+The study also followed an earlier phase of this project (September to
+November 2026) whose recipes were developed while reading the test file;
+those results are excluded from this paper (Appendix~\ref{app:legacy}), but
+the experience gained there is not undone. Readers should treat the test file
+as lightly used rather than pristine.
+
+\paragraph{Training.} AdamW with learning rate $2\times10^{-3}$ (delays
+$5\times10^{-2}$, neuron parameters $10^{-2}$), 5-epoch warm-up and cosine
+decay to 1\%, batch 256, gradient clipping 1.0, EMA decay 0.999, 150 epochs
+(300 for mixup recipes). Seeds 11--16 for split pools and ablations, 31--37
+for full-train, 21--23 and 41--43 for distilled students.
+
+\paragraph{Hardware and cost.} NVIDIA L4 GPUs (AWS g6.xlarge), three jobs per
+GPU, 22--30\,s per epoch for the 690k-parameter model. All 37 cloud runs of
+this study (pilots, screens, finals, ablations, small model) took 41.3
+instance-hours, about USD 33 at the recorded spot and on-demand prices
+(estimate from the run ledger; Section~\ref{sec:repro}).
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_pools.pdf}
+\caption{Test accuracy of every final model (dots) with pool mean and
+standard deviation (bars). ``Split'' pools select checkpoints on held-out
+speakers; ``full'' pools train on all speakers with a fixed final-epoch rule.
+The orange pool is the one chosen by the pre-written validation rule. Dashed:
+best published results with held-out validation (Table~\ref{tab:published}).}
+\label{fig:pools}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Single models under the speaker-disjoint protocol (test read once
+per model). Mean $\pm$ sample standard deviation over seeds; validation is
+the mean accuracy on speakers 6 and 7 with test-time augmentation.}
+\label{tab:pools}
+\small
+\begin{tabular}{@{}llrcccc@{}}
+\toprule
+Pool & Recipe & Params & Seeds & Test (\%) & Best seed & Val.\ (\%) \\
+\midrule
+f\_r1 & LIF 512$\times$2, 150 ep & 690,176 & 6 & \pmsd{95.55}{0.54} & 95.94 & 84.90 \\
+f\_r2 & f\_r1 + mixup, 300 ep (rule-chosen) & 690,176 & 6 & \pmsd{94.31}{0.36} & 94.96 & 85.72 \\
+f\_r3 & adLIF 256$\times$2 + mixup, 300 ep & 216,064 & 6 & \pmsd{94.80}{0.72} & 95.36 & 85.24 \\
+f\_ssa & spiking self-attention, no TTA & 155,028 & 6 & \pmsd{92.75}{0.31} & 93.24 & 84.41 \\
+f\_kd & f\_r1 + distillation from a 3-committee & 690,176 & 3 & \pmsd{95.63}{0.18} & 95.80 & 85.81 \\
+\midrule
+f\_full & f\_r1 on all speakers, final EMA & 690,176 & 7 & \pmsd{95.56}{0.25} & 95.94 & -- \\
+f\_kdfull & f\_full + distillation & 690,176 & 3 & \pmsd{95.82}{0.23} & 96.07 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Single models.} Table~\ref{tab:pools} and Fig.~\ref{fig:pools}
+give every pool. The plain LIF recipe with delays and augmentation reaches
+\pmsd{95.55}{0.54}\% in split mode and \pmsd{95.56}{0.25}\% when trained on
+all speakers. These numbers exceed the published held-out-validation results
+of Table~\ref{tab:published} by about 1.8 points under a stricter validation
+split, but they are not the headline the protocol selects: the pre-written
+rule chooses the mixup recipe, whose test mean is \pmsd{94.31}{0.36}\%. The
+distilled student f\_kd, whose recipe was fixed before its test read and
+whose teachers were chosen on validation, is the cleanest single-model
+number at \pmsd{95.63}{0.18}\% (3 seeds). On validation, augmentation is
+the largest lever: a 256$\times$2 adaptive model rises from 79.2\% without
+augmentation to 84.4\% with it (screening, two seeds; artifact in
+Section~\ref{sec:repro}). Every component of these recipes is published;
+we call them re-tuned baselines.
+
+\paragraph{Validation does not rank models.} Over the 24 split-mode models,
+validation and test accuracy have a Spearman rank correlation of 0.19
+(Pearson 0.25; Fig.~\ref{fig:valtest} in Appendix~\ref{app:extra}). The
+single best validation model scores 94.30\% on test. Two held-out speakers
+are too few to resolve differences of about one point; the small-model study
+therefore switched to five-fold speaker cross-validation.
+
+\begin{table}[t]
+\centering
+\caption{Committees of the 24 split-mode models; members, temperatures and
+the combination rule chosen on validation only. Full-train committees have no
+validation and use the first $N$ seeds; the mean over all $N$-subsets is
+given for reference.}
+\label{tab:committee}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Size & Rule & Test (\%) & Val.\ (\%) & Test, mean over subsets (\%) & Full-train, first $N$ (\%) \\
+\midrule
+3 & temperature & 95.85 & 88.74 & \pmsd{95.41}{0.70} (2,024) & 95.94 \\
+5 & temperature & 96.02 & 88.66 & -- & 95.89 \\
+7 & temperature & 95.76 & 88.66 & -- & 95.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Committees.} Table~\ref{tab:committee}: the validation-chosen
+committees reach 95.85, 96.02 and 95.76\% for 3, 5 and 7 members. Plain
+probability averaging gives 93.60\% at seven members, because the
+self-attention members produce sharp outputs (maximum probability about 0.8)
+while the delay networks' time-averaged softmax is nearly flat (0.11--0.21)
+and the sharp members dominate the average; temperature scaling fitted on
+validation removes this. Distillation transfers most of a committee into one
+model: f\_kd reaches 95.63\% against its teacher committee's 95.85\%.
+
+\paragraph{Against the target.} The project set 96.5\% for single models
+and committees. It is not met: the best clean single-model pool is
+\pmsd{95.63}{0.18}\% (split) or \pmsd{95.82}{0.23}\% (full-train), the best
+committee 96.02\%.
+
+\section{Ablation of the place-tied layer}
+\label{sec:ablation}
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered ablation (seeds 11--16, split protocol, test read
+once per seed). Paired differences are per-seed test differences; $p$ is the
+exact two-sided sign-flip test over 6 pairs (smallest attainable 0.031).}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Arm & Params & Test (\%) & Val.\ (\%) \\
+\midrule
+Dense layer 1, warp on (f\_r1) & 690,176 & \pmsd{95.55}{0.54} & 84.90 \\
+Place-tied layer 1, warp on & 595,360 & \pmsd{95.44}{0.88} & 85.72 \\
+Dense layer 1, warp off & 690,176 & \pmsd{93.47}{0.68} & 82.07 \\
+Place-tied layer 1, warp off & 595,360 & \pmsd{94.30}{0.41} & 84.81 \\
+\midrule
+Comparison & & Paired test diff. & $p$ \\
+\midrule
+Place-tied $-$ dense (warp on), pre-stated & & \pmsd{$-0.11$}{1.05} & 1.00 \\
+Warp off $-$ on (place-tied), pre-stated & & \pmsd{$-1.14$}{0.81} & 0.063 \\
+Warp off $-$ on (dense), pre-stated & & \pmsd{$-2.08$}{0.65} & 0.031 \\
+Place-tied $-$ dense (warp off), exploratory & & \pmsd{$+0.83$}{0.75} & 0.063 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three comparisons and the decision rule were written down before
+launch: the place-tied layer is credited with a gain only if its six-seed
+test mean exceeds the dense reference by more than the standard deviation of
+the paired differences. Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}
+give the outcome.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_ablation.pdf}
+\caption{Per-seed test accuracy of the four ablation arms; grey lines join
+the same seed. Orange: place-tied first layer.}
+\label{fig:ablation}
+\end{figure}
+
+\paragraph{Accuracy.} The place-tied layer does not improve accuracy
+(\pmsd{$-0.11$}{1.05} points, $p=1.0$); by the pre-stated rule there is no
+gain. It is also not worse beyond seed noise, and one seed (12) accounts for
+the deficit. Its validation mean is 0.8 points higher.
+
+\paragraph{Memory and fan-out.} At equal accuracy the first layer stores
+384 instead of 143,360 synaptic parameters and each input event updates 48
+instead of 512 units. Training cost per epoch is similar (23.3 against
+22.3\,s on one L4, three jobs per GPU).
+
+\paragraph{The warp prediction fails.} Prediction (ii) of
+Section~\ref{sec:place} says the linear channel warp should be redundant.
+Removing it costs \pmsd{2.08}{0.65} points for the dense model and
+\pmsd{1.14}{0.81} for the place-tied model, so the prediction is refuted for
+both. The equivariant layer absorbs part of the warp's effect: without warp
+it is 0.83 points better than the dense layer (an exploratory comparison,
+$p=0.063$). We read this as follows. The derivation is exact only for
+uniform formant scaling, while real speaker differences are not uniform
+across formants, and the channel-shift augmentation already supplies
+uniform translations of up to 40 raw channels. A warp around a random anchor
+produces place-dependent shifts, which neither the shift augmentation nor a
+translation-equivariant layer covers. In addition, our layer is equivariant
+only to shifts by multiples of the stride (4 pooled channels, 0.1\,cm), while
+a 10\% vocal-tract change moves the raster by about 2.5 pooled channels.
+
+\section{Integer model and FPGA datapath}
+\label{sec:integer}
+
+\paragraph{Integer model.} The small model is one recurrent layer of 128
+adaptive neurons on the 140 pooled inputs, without delays (37,396
+parameters, 8-bit weights). Its state update is integer:
+\begin{align}
+  v' &= \mathrm{wrap}_{16}\big(v-(v\gg k_v)+i-u\big), \qquad z=[v'\ge64],
+  \qquad v\leftarrow v'(1-z),\\
+  u &\leftarrow \mathrm{wrap}_{16}\big(u-(u\gg k_u)+((a\,v)\gg8)+b\,z\big),
+\end{align}
+with per-neuron shifts $k_v,k_u$ and integers $a,b$ learned through a
+continuous relaxation and straight-through rounding during
+quantisation-aware training; the readout is the argmax of summed leaky
+integer accumulators. This is an integer, bit-shift form of adaptive LIF
+\citep{bittar2022baseline,sgfa_baronig2025adaptation}; learnable shift leaks
+under quantisation are published \citep{addy2026hyvox}, so we claim no
+method here. Selection used five speaker folds: every configuration was
+trained once per fold without test reads, and the configuration and epoch
+$E^\ast$ with the best fold-averaged EMA validation curve were deployed.
+
+\begin{table}[t]
+\centering
+\caption{Small model, final runs (one test read per seed). Seed $s$ holds
+out speaker fold $s-1$ during training. The deployed model is integer; the
+PyTorch integer mode and an independent NumPy integer path agree on every
+test sample.}
+\label{tab:small}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& Seed 1 & Seed 2 & Seed 3 & Seed 4 & Seed 5 & Mean $\pm$ SD \\
+\midrule
+Held-out speakers & 2, 6 & 3, 11 & 0, 7 & 1, 10 & 8, 9 & \\
+Test, integer-exact (\%) & 92.45 & 88.16 & 91.87 & 91.83 & 92.40 & \pmsd{91.34}{1.80} \\
+Hidden spikes per neuron and step & 0.400 & 0.381 & 0.398 & 0.403 & 0.400 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:small} gives the result: \pmsd{91.34}{1.80}\%, 1.8 points
+below the one-layer SE-adLIF model of the same size
+(\pmsd{93.18}{0.74}\%, random 20\% validation split,
+\citealp{sgfa_baronig2025adaptation}). The seed that holds out the hardest
+fold (speakers 3 and 11) is the outlier. On the five-fold validation the
+borrowed softmax-sum readout loss recovers the 2.3 points that quantisation
+costs; a rate penalty cuts hidden spikes 2.7 times for 0.2 points; an 18-bit
+state does not help, so the 16-bit wrap-around (75k--186k wraps over the test
+set) does not limit accuracy. A later screen chose a 2$\times$96 model
+(43,796 parameters) by the same rule, but its final runs were not made, so
+it has no test result.
+
+\paragraph{Event-driven core.} The core processes input events, recurrent
+spikes of the previous step and readout updates in a time-multiplexed
+datapath with $P=8$ lanes, 8-bit weights, 16-bit saturating membranes with
+leak $v-(v\gg3)$ and subtractive reset, and a list of the words of hidden
+neurons that fired, so recurrent and readout work scale with the number of
+spikes. On an iCE40UP5K \citep{lattice2025ice40up} the 37,376 weights of a
+140--128--20 network sit in the four 256-kbit single-port RAMs. Synthesis and
+place-and-route with Yosys and nextpnr \citep{shah2019nextpnr} use 4,454 of
+5,280 logic cells, 8 of 30 block RAMs and all 4 single-port RAMs, and close
+timing at 20\,MHz on 5 placement seeds (maximum frequency 21.8--22.5\,MHz).
+
+\paragraph{Conformance.} A Python integer reference with the same
+arithmetic and event order generates the expected class and all 20 readout
+accumulators for every SHD test input; the testbench compares them with the
+cycle-accurate RTL. With random weights scaled for 5\% hidden spikes, the
+first full-test-set run found 105 of 659 completed inputs with mismatching
+accumulators: when the only hidden word that fired in a step was the last one
+read, its spikes were pushed into the list in the same cycle in which the
+controller checked whether the list was empty, and their readout synapses were
+skipped. After a one-state fix (a bypass of the pipeline register), the RTL
+matches the reference on all 2,264 test inputs, at 55,800 $\pm$ 15,400
+cycles per input (2.8\,ms at 20\,MHz for 1\,s of audio).
+
+\paragraph{The remaining gap.} The trained model and the core differ: the
+model learns per-neuron leak shifts, carries an adaptation state, resets to
+zero and wraps, while the core uses one fixed shift, no adaptation, a
+subtractive reset and saturation. The core has run only random weights, so
+no accuracy is claimed for it. No board, power or ASIC measurement was made.
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+The main finding is about the benchmark rather than a mechanism: under
+speaker-disjoint selection, published components tuned with care exceed the
+published held-out-validation results by about 1.8 points, and committees
+and distillation add a few tenths more. That gap is large relative to seed
+noise, but three caveats bound it. The recipes benefited from an earlier,
+test-informed phase of this project; validation on two speakers could not
+choose among recipes, so the numbers above the rule-chosen pool are
+reported side by side rather than selected; and the comparison with other
+papers mixes protocols (Table~\ref{tab:published}). The place-tied layer is
+an honest null on accuracy with a large reduction in first-layer memory and
+fan-out; for hardware this matters only where the first layer dominates
+memory, which is not the case for our second layer. Its motivating
+derivation made one correct qualitative prediction (equivariance helps when
+warp augmentation is absent, exploratory) and one wrong one (warp is
+redundant). Everything was measured on one dataset; SSC and other front ends
+were not tested. Spread is reported over 3--7 seeds; a sign-flip test on 6
+pairs cannot reach $p<0.031$.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Measured with whole held-out speakers and single test reads, re-tuned
+spiking networks reach \pmsd{95.6}{0.2}\% (distilled single model) and
+96.0\% (five-member committee) on SHD, short of the project's 96.5\% target.
+A first layer tied across cochlear place, derived from the dataset's cochlea
+model, matches the dense layer with 373 times fewer first-layer synaptic
+parameters but does not improve accuracy, and the derivation's prediction
+about warp augmentation does not hold. The next steps are the two small-model
+finals that remain unrun (about USD 1.5 of GPU time), training the integer
+model with the core's exact arithmetic, and testing the place-tied layer on a
+second auditory dataset.
+
+\section*{Data and code availability}
+\label{sec:repro}
+SHD is available from \url{https://zenkelab.org/datasets/}. Code, per-seed
+result files, run records and the scripts that produce every table and figure
+are in the project repository: branch \path{research/esfa-sota}\ (large
+models, ablation, this paper), \path{research/esfa-clean} (small model) and
+\path{research/esfa-silicon} (core). \path{paper/REPRODUCE.md} maps each
+table and figure to its result files and commands:
+\begin{itemize}
+\item Tables~\ref{tab:pools} and \ref{tab:committee}, Fig.~\ref{fig:pools}:
+\path{results/shd_sota/final/};
+\item Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}:
+file \path{ablation_table.json} in \path{results/shd_sota/ablation/},
+produced by \path{experiments/shd_sota/ablation_table.py};
+\item Table~\ref{tab:small}: \path{results/shd_clean_small/final2/}
+(branch \path{research/esfa-clean});
+\item FPGA fit and conformance: \path{results/silicon/}
+(branch \path{research/esfa-silicon});
+\item cost: \path{results/spend_2026-12.json}, produced by
+\path{experiments/spend_table.py};
+\item figures: \path{paper/make_figures.py}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs,sgfa_refs}
+
+\appendix
+
+\section{Additional figure and the excluded earlier phase}
+\label{app:extra}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_valtest.pdf}
+\caption{Validation (speakers 6 and 7) against test accuracy for every
+split-mode model of Tables~\ref{tab:pools} and \ref{tab:ablation}. Spearman
+correlation 0.19 over the 24 pool models, 0.41 over all 45 split-mode
+models including the ablation arms.}
+\label{fig:valtest}
+\end{figure}
+
+\paragraph{Earlier phase (September to November 2026).}
+\label{app:legacy}
+Before the protocol above, 63 cloud runs trained recurrent adaptive networks
+of 128--1,536 neurons per layer for up to 700 epochs, reading the test file
+after every epoch, with a 5\% validation split drawn from training speakers
+(it saturates at 99--100\%) and committees whose members were chosen on test
+accuracy. Their fixed-rule final-epoch readings (EMA weights with event-drop
+test-time augmentation) are \pmsd{92.56}{1.10}\% for a 512$\times$2 recipe
+(8 seeds, maximum 94.61) and \pmsd{93.12}{0.73}\% for 1024$\times$2 (5 seeds);
+committees reported at the time (up to 95.27\%) were selected on test. These
+numbers are indexed in \texttt{results/shd\_legacy/} for completeness and are
+not results of this paper.
+
+\input{sgfa_section}
+
+\end{document}

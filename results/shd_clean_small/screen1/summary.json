@@ -1,0 +1,196 @@
+{
+ "stage": "screen1",
+ "commit": "e19a54c276802cf58f1bc1ca24e23d2e80158ec5",
+ "runs": {
+  "s1_A_1x128/seed_101.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.7,
+   "selected": {
+    "epoch": 109,
+    "val_acc": 0.8406,
+    "val_acc_recheck": 0.8406,
+    "val_loss": 0.7349,
+    "val_rate": 0.4011,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8389482333607231
+  },
+  "s1_A_1x128/seed_102.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.7,
+   "selected": {
+    "epoch": 34,
+    "val_acc": 0.8381,
+    "val_acc_recheck": 0.8381,
+    "val_loss": 0.6453,
+    "val_rate": 0.4265,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8348397699260477
+  },
+  "s1_B_1x112_delay/seed_101.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 227,
+    "val_acc": 0.7962,
+    "val_acc_recheck": 0.7962,
+    "val_loss": 1.4147,
+    "val_rate": 0.366,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7608874281018899
+  },
+  "s1_B_1x112_delay/seed_102.json": {
+   "status": "done",
+   "params": 46612,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 191,
+    "val_acc": 0.7888,
+    "val_acc_recheck": 0.7888,
+    "val_loss": 1.2955,
+    "val_rate": 0.3675,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7641741988496302
+  },
+  "s1_C_2x96/seed_101.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.6,
+   "selected": {
+    "epoch": 80,
+    "val_acc": 0.8513,
+    "val_acc_recheck": 0.8513,
+    "val_loss": 0.6358,
+    "val_rate": 0.3401,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8159408381265407
+  },
+  "s1_C_2x96/seed_102.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.0,
+   "selected": {
+    "epoch": 168,
+    "val_acc": 0.8414,
+    "val_acc_recheck": 0.8414,
+    "val_loss": 0.7735,
+    "val_rate": 0.3461,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8200493015612161
+  },
+  "s1_D_2x72_delay/seed_101.json": {
+   "status": "done",
+   "params": 42932,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 5.0,
+   "selected": {
+    "epoch": 232,
+    "val_acc": 0.7749,
+    "val_acc_recheck": 0.7749,
+    "val_loss": 1.0127,
+    "val_rate": 0.3596,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7608874281018899
+  },
+  "s1_D_2x72_delay/seed_102.json": {
+   "status": "done",
+   "params": 42932,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.9,
+   "selected": {
+    "epoch": 266,
+    "val_acc": 0.7913,
+    "val_acc_recheck": 0.7913,
+    "val_loss": 1.5275,
+    "val_rate": 0.3827,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7822514379622021
+  },
+  "s1_E_1x150/seed_101.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.8,
+   "selected": {
+    "epoch": 212,
+    "val_acc": 0.8546,
+    "val_acc_recheck": 0.8546,
+    "val_loss": 0.9891,
+    "val_rate": 0.4093,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8397699260476582
+  },
+  "s1_E_1x150/seed_102.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.0,
+   "selected": {
+    "epoch": 83,
+    "val_acc": 0.8439,
+    "val_acc_recheck": 0.8439,
+    "val_loss": 0.6944,
+    "val_rate": 0.3991,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7756778964667215
+  }
+ }
+}

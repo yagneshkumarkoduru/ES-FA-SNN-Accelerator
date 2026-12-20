@@ -1,0 +1,63 @@
+run 20261202-113600-esfa-small start 2026-12-02T11:36:52Z
+Shutdown scheduled for Wed 2026-12-02 16:36:52 UTC, use 'shutdown -c' to cancel.
+GPU 0: NVIDIA L4 (UUID: GPU-e164f42f-ff5e-3955-7e72-83c9e10bcec6)
+3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Linux-7.0.0-1018-aws-x86_64-with-glibc2.39
+commit 1b2f076ba073bae6cb6bb172d63ddec75ff863dd
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 595.112.07
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2.12.1+cu130 13.0
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+train (8156, 100, 140)
+test (2264, 100, 140)
+[start 0] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 1] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 2] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 3] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 4] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 5] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 6] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 7] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 8] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 9] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 10] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 11] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 12] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 13] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 14] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 15] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 16] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 17] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 18] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 19] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 20] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 21] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 22] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 23] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 24] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 25] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 26] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 27] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 28] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[start 29] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --out /opt/run/out/results --ckpt-dir /opt/run/out/ckpt --no-test --c
+[queue] done
+s4_G1_2x96_sm                      n=5 params=   43796 val 81.05+-7.3 test None+-None int None
+s4_G2_1x150_sm                     n=5 params=   47120 val 80.53+-6.48 test None+-None int None
+s4_G3_1x128_sm_rate                n=5 params=   37396 val 79.9+-6.21 test None+-None int None
+s4_G4_2x96_sm_rate                 n=5 params=   43796 val 80.46+-7.36 test None+-None int None
+s4_G5_1x150_sm_rate                n=5 params=   47120 val 79.31+-6.56 test None+-None int None
+s4_G6_1x128_sm_18bit               n=5 params=   37396 val 78.78+-6.5 test None+-None int None
+/opt/run/code/experiments/shd_clean/cv_select.py:42: RuntimeWarning: Mean of empty slice
+  mean = np.nanmean(curves, axis=0)
+s4_G1_2x96_sm                        params  43796 score  79.25 E* 276 last  78.83 rate 0.342
+s4_G2_1x150_sm                       params  47120 score  79.06 E* 274 last  78.87 rate 0.385
+s4_G3_1x128_sm_rate                  params  37396 score  77.79 E* 300 last  77.88 rate 0.150
+s4_G4_2x96_sm_rate                   params  43796 score  78.17 E* 269 last  77.31 rate 0.147
+s4_G5_1x150_sm_rate                  params  47120 score  77.93 E* 300 last  78.08 rate 0.151
+s4_G6_1x128_sm_18bit                 params  37396 score  77.60 E* 278 last  77.54 rate 0.405
+chosen: {'tag': 's4_G1_2x96_sm', 'e_star': 276}
+entry exit code 0
+final sync 2026-12-02T14:50:43Z (end)

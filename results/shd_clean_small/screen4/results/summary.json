@@ -1,0 +1,155 @@
+{
+ "generated": "2026-12-02T14:50:43+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "1b2f076ba073bae6cb6bb172d63ddec75ff863dd",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rows": [
+  {
+   "n_seeds": 5,
+   "params_inference": 43796,
+   "tag": "s4_G1_2x96_sm",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 89.36,
+    "mean": 81.05,
+    "min": 69.48,
+    "n": 5,
+    "std": 7.3
+   },
+   "weight_memory_kib": 42.55
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 47120,
+   "tag": "s4_G2_1x150_sm",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 87.12,
+    "mean": 80.53,
+    "min": 69.77,
+    "n": 5,
+    "std": 6.48
+   },
+   "weight_memory_kib": 45.84
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s4_G3_1x128_sm_rate",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 89.01,
+    "mean": 79.9,
+    "min": 72.62,
+    "n": 5,
+    "std": 6.21
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 43796,
+   "tag": "s4_G4_2x96_sm_rate",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 89.13,
+    "mean": 80.46,
+    "min": 70.81,
+    "n": 5,
+    "std": 7.36
+   },
+   "weight_memory_kib": 42.55
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 47120,
+   "tag": "s4_G5_1x150_sm_rate",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 89.07,
+    "mean": 79.31,
+    "min": 71.05,
+    "n": 5,
+    "std": 6.56
+   },
+   "weight_memory_kib": 45.84
+  },
+  {
+   "n_seeds": 5,
+   "params_inference": 37396,
+   "tag": "s4_G6_1x128_sm_18bit",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 87.83,
+    "mean": 78.78,
+    "min": 69.65,
+    "n": 5,
+    "std": 6.5
+   },
+   "weight_memory_kib": 36.37
+  }
+ ]
+}

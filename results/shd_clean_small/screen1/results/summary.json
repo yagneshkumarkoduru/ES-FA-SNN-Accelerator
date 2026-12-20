@@ -1,0 +1,131 @@
+{
+ "generated": "2026-12-02T06:23:47+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "e19a54c276802cf58f1bc1ca24e23d2e80158ec5",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rows": [
+  {
+   "n_seeds": 2,
+   "params_inference": 37396,
+   "tag": "s1_A_1x128",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 84.06,
+    "mean": 83.94,
+    "min": 83.81,
+    "n": 2,
+    "std": 0.18
+   },
+   "weight_memory_kib": 36.37
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 46612,
+   "tag": "s1_B_1x112_delay",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 79.62,
+    "mean": 79.25,
+    "min": 78.88,
+    "n": 2,
+    "std": 0.52
+   },
+   "weight_memory_kib": 39.64
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 43796,
+   "tag": "s1_C_2x96",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 85.13,
+    "mean": 84.63,
+    "min": 84.14,
+    "n": 2,
+    "std": 0.7
+   },
+   "weight_memory_kib": 42.55
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 42932,
+   "tag": "s1_D_2x72_delay",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 79.13,
+    "mean": 78.31,
+    "min": 77.49,
+    "n": 2,
+    "std": 1.16
+   },
+   "weight_memory_kib": 36.17
+  },
+  {
+   "n_seeds": 2,
+   "params_inference": 47120,
+   "tag": "s1_E_1x150",
+   "test_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_int_exact_acc": {
+    "mean": null,
+    "n": 0,
+    "std": null
+   },
+   "test_mode": null,
+   "val_acc_selected": {
+    "max": 85.46,
+    "mean": 84.93,
+    "min": 84.39,
+    "n": 2,
+    "std": 0.76
+   },
+   "weight_memory_kib": 45.84
+  }
+ ]
+}

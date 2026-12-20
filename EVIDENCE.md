@@ -884,3 +884,277 @@ of the pre-fix RTL (4,431 LC, Fmax 21.9-23.4 MHz); the fixed RTL uses 23 more
 logic cells. No accuracy is claimed for the core (random weights; the
 trained small model uses a different neuron), and the SKY130 flow produced no
 result.
+
+## Small clean-protocol SHD model (<= 50k parameters), 2026-12-02: pilot
+
+Class: MEASURED (cloud runs on real SHD data; throughput and short screening
+runs only, --no-test, the test file was never evaluated). Code: commit
+3a27dca (train.py EMA option, entry `cloud/entry_small_pilot.sh`).
+Artifacts: `results/shd_clean_small/pilot/<run-id>/`.
+
+| Arch (pool 5, 140 inputs) | Params | T4 s/epoch | L4 s/epoch |
+|---|---:|---:|---:|
+| 1 x 128 rec, no delays | 37,396 | 2.3 | 1.1 |
+| 1 x 112 rec + per-synapse delays | 46,612 | 9.2 | 1.3 |
+| 2 x 96 rec, no delays | 43,796 | 3.9 | 2.0 |
+| 2 x 72 rec + delays | 42,932 | 12.9 | 2.2 |
+| 4 concurrent 2 x 96 jobs (each) | 43,796 | 13.3 | 6.0 |
+
+Cost per epoch: T4 spot (0.2031/h) is cheaper for no-delay models, L4 is
+about 2x cheaper for delay models (T4 conv1d is slow); concurrency gives only
+1.2-1.3x. Spend: runs 20261202-050933 and -051115 died in bootstrap (DLAMI
+activate under set -u, fixed in cloud-runner b7957d7, terminated by hand),
+-051402 (g4dn spot) and -051428 (g6 on-demand 0.8048/h, AWS pricing API;
+spot capacity unavailable): about USD 0.11 total, estimated from launch and
+end times. Screen 1 (run 20261202-052222, g6 on-demand, 2 h hard stop, max
+about USD 1.6) launched; results pending.
+
+Screen 2 (regularisation, validation only, `cloud/entry_small_screen2.sh`,
+commit d59dfae): first launch 20261202-052641 used `--hours 2.5`; the
+bootstrap's integer arithmetic aborted before any trap, so the instance had
+no hard stop and wrote no logs. Terminated by hand within about 2 minutes
+(about USD 0.03 on-demand); cloud-runner 960513d now rejects fractional hours.
+Rerun 20261202-052759 (g6.xlarge on-demand, spot refused, 3 h hard stop, max
+about USD 2.4) launched; results pending.
+
+### Screens 1 and 2 (validation only, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; selected-checkpoint accuracy on
+the speaker-disjoint validation split, speakers 6 and 7, 1,217 samples).
+Screening seeds 101 and 102, 300 epochs, EMA 0.995, float deployment.
+Artifacts: `results/shd_clean_small/screen1/`, `results/shd_clean_small/screen2/`
+(per-seed JSONs, `aggregate.json` per tag, `aggregate.txt`).
+
+| Tag | Params | Val acc (mean +/- std, 2 seeds) |
+|---|---:|---|
+| s1 1x128 rec, weak aug | 37,396 | 83.94 +/- 0.18 |
+| s1 1x112 rec + delays, weak aug | 46,612 | 79.25 +/- 0.52 |
+| s1 2x96 rec, weak aug | 43,796 | 84.63 +/- 0.70 |
+| s1 2x72 rec + delays, weak aug | 42,932 | 78.31 +/- 1.16 |
+| s1 1x150 rec, weak aug | 47,120 | 84.93 +/- 0.76 |
+| s2 1x128, dropout 0.2 | 37,396 | 84.59 +/- 0.64 |
+| **s2 1x128, strong aug** | 37,396 | **86.28 +/- 1.05** (chosen) |
+| s2 1x128, strong aug + dropout 0.2 | 37,396 | 86.03 +/- 1.28 |
+| s2 1x128, strong aug + dropout + label smoothing | 37,396 | 82.83 +/- 0.70 |
+| s2 1x112 + delays, dropout 0.2 | 46,612 | 79.62 +/- 0.35 |
+| s2 1x112 + delays, strong aug | 46,612 | 82.42 +/- 1.05 |
+| s2 1x112 + delays, strong aug + dropout 0.2 | 46,612 | 83.48 +/- 0.58 |
+| s2 1x112 + delays, strong aug + dropout + label smoothing | 46,612 | 82.86 +/- 1.80 |
+
+Weak aug: channel shift 2, time stretch 0.1, channel drop 0.05. Strong aug:
+channel shift 4, time stretch 0.2, channel drop 0.1, time-bin drop 0.05.
+Findings (validation only): every model reaches 97-100% train accuracy, so
+the limit is the gap to unseen speakers; strong augmentation is the largest
+gain (+2.3 points on 1x128); per-synapse delays lose 3-6 points at this size
+(they double the feed-forward parameter count and overfit); label smoothing
+hurts. The integer-exact reading of the float-trained models is 1-8 points
+below the float reading, so integer deployment needs QAT (not yet screened).
+Strong augmentation was not crossed with the 2x96 or 1x150 architectures.
+
+Spend (g6.xlarge on-demand 0.8048/h, AWS pricing API; spot capacity refused
+on every attempt): screen 1 run 20261202-052222, 05:22:32-06:24 UTC, about
+USD 0.84; screen 2 run 20261202-052759, 05:28:10-06:53 UTC, about USD 1.15;
+failed launch 20261202-052641 about USD 0.03. Both instances confirmed
+terminated. Running total including the pilot: about USD 2.13.
+
+### Final 5-seed run (test read once per seed)
+
+Class: MEASURED (cloud training on real SHD, g6.xlarge L4, run
+20261202-070901-esfa-small, commit db65d32, entry `cloud/entry_small_final.sh`).
+Config chosen on validation only (screen 2, highest mean val_acc_selected):
+1 layer x 128 recurrent ShiftAdapt neurons, no delays, 140 pooled inputs,
+**37,396 parameters**, strong augmentation, EMA 0.995, 300 epochs, float
+deployment. Checkpoint per seed = best speaker-disjoint validation accuracy
+(raw or EMA); test evaluated once per seed at the end.
+Artifacts: `results/shd_clean_small/final/results/final_A_1x128_augS/`
+(`seed_1.json` ... `seed_5.json`, `aggregate.json`).
+
+| Seed | Selected epoch (weights) | Val acc | Test acc (float) | Test int-exact | Hidden rate |
+|---:|---|---:|---:|---:|---:|
+| 1 | 54 (EMA) | 84.88 | 91.30 | 89.49 | 0.433 |
+| 2 | 235 (raw) | 87.18 | 88.16 | 86.57 | 0.409 |
+| 3 | 252 (EMA) | 88.82 | 91.43 | 82.69 | 0.428 |
+| 4 | 113 (raw) | 86.03 | 89.75 | 87.10 | 0.390 |
+| 5 | 107 (EMA) | 88.00 | 90.64 | 88.47 | 0.396 |
+| **Mean +/- std** | | 86.98 +/- 1.56 | **90.26 +/- 1.35** | 86.86 +/- 2.60 | |
+
+Comparison: best published clean result at this size is 93.18% (SE-adLIF,
+1 layer, 37.5k parameters). This model is 2.9 points below it at the same
+parameter count; the >= 93.2 target is NOT met. The integer-exact path of the
+float-trained weights loses a further 3.4 points on average, so the iCE40
+design needs QAT before it uses these weights. Event-driven cost is about
+1.84 M synaptic operations per sample (hidden rate about 0.41, far denser
+than the published adaptive models).
+Selection note: per-seed validation accuracy barely tracks test accuracy
+(seed 1 has the lowest val and the second-highest test), so a 2-speaker
+validation set ranks checkpoints coarsely.
+
+Spend: g6.xlarge on-demand 0.8048/h (spot refused, on-demand first refused by
+the vCPU quota and retried after 5 minutes), 07:09:11-07:33 UTC, about USD
+0.33. Instance confirmed terminated. Total for this task: pilot 0.11 +
+screen 1 0.84 + screen 2 1.15 + failed launch 0.03 + final 0.33 = about
+USD 2.46 (estimated from launch and end times; plan estimate was USD 3-4).
+
+## Small clean-protocol SHD model, batch 2 (2026-12-02): speaker-fold CV
+
+The 90.26 +/- 1.35 entry above stands as recorded. Batch 2 changes the
+selection protocol (docs/CLEAN_PROTOCOL.md section 4, committed in 159fd2f
+before any batch-2 test read): 5 speaker folds of 2 training speakers each,
+configuration chosen on the 5-fold mean EMA validation curve
+(`experiments/shd_clean/cv_select.py`), checkpoint = EMA weights at the
+CV-chosen epoch E*, no per-run selection.
+
+### Screen 3 (validation only, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; run 20261202-074927-esfa-small,
+g6.xlarge, commit 159fd2f). Strong augmentation, EMA 0.995, 300 epochs, one
+run per fold (seeds 300-304). Artifacts: `results/shd_clean_small/screen3/`
+(`cv_selection.json`, per-fold JSONs).
+
+| Config | Params | CV score (5-fold mean EMA val, smoothed max) | E* | Per-fold EMA val at E* (folds 0-4) | Hidden rate |
+|---|---:|---:|---:|---|---:|
+| F0 1x128 float | 37,396 | 77.56 | 169 | 79.0 / 69.3 / 78.6 / 83.2 / 77.7 | 0.404 |
+| F1 1x128 QAT | 37,396 | 75.31 | 293 | 78.1 / 66.7 / 78.6 / 77.1 / 76.8 | 0.411 |
+| F2 1x150 QAT | 47,120 | 76.67 | 283 | 80.9 / 64.0 / 77.2 / 85.2 / 74.8 | 0.401 |
+| F3 2x96 QAT | 43,796 | 77.42 | 292 | 78.3 / 66.5 / 78.4 / 85.2 / 78.0 | 0.348 |
+| F4 1x128 QAT + rate penalty | 37,396 | 75.97 | 262 | 80.7 / 66.9 / 74.2 / 83.2 / 75.3 | 0.152 |
+| **F5 1x128 QAT + softmax-sum readout loss** | 37,396 | **78.01** (chosen) | 293 | 79.9 / 68.9 / 76.6 / 88.0 / 76.9 | 0.407 |
+
+Findings (validation only): accuracy on held-out training speakers varies
+from 64% to 88% across folds (fold 1, speakers 3 and 11, is hardest), which
+is why the single 2-speaker split (speakers 6 and 7) ranked checkpoints
+poorly. QAT (integer-exact deployment) costs about 2.3 points against the
+float model (F1 vs F0); the SE-adLIF-style softmax-sum readout loss recovers
+it (+2.7 over F1) at no parameter or inference cost (the deployed prediction
+is still the argmax of the integer membrane sum). A rate penalty cuts the
+hidden rate from 0.41 to 0.15 (about 2.7x fewer synaptic events) with a
+slightly higher CV score than plain QAT (+0.7). Width (1x150) and depth (2x96)
+help a little under QAT (+1.4, +2.1 over F1).
+Spend: g6.xlarge on-demand 0.8048/h (spot refused; on-demand first refused by
+the vCPU quota, retried after 5 minutes), 07:49:34-10:29 UTC, about USD 2.15.
+Instance confirmed terminated.
+
+### Final 2: 5 seeds of the CV-chosen model (test read once per seed)
+
+Class: MEASURED (cloud training on real SHD, g6.xlarge L4, run
+20261202-105750-esfa-small, commit 9732920; code identical to 4b0cdb1; entry
+`cloud/entry_small_final2.sh`). Config F5: 1 layer x 128 recurrent ShiftAdapt
+neurons, no delays, **37,396 parameters**, QAT (integer-exact deployment),
+softmax-sum readout loss, strong augmentation, EMA 0.995, 300 epochs.
+Checkpoint fixed by CV: EMA weights of epoch 293. Seed s holds out speaker fold
+s - 1. The deployed model is the integer model: the torch int-mode forward and
+the numpy integer path (`intsim.py`) agree on every test sample (int-exact test
+accuracy equals the int-mode accuracy; validation agreement 1.0).
+Artifacts: `results/shd_clean_small/final2/results/final2_F5_1x128_qat_smreadout/`.
+
+| Seed | Held-out fold (speakers) | Val at epoch 293 (EMA) | Test acc (integer-exact) | Hidden rate | SOPs per sample |
+|---:|---|---:|---:|---:|---:|
+| 1 | [2, 6] | 80.21 | 92.45 | 0.400 | 1.82 M |
+| 2 | [3, 11] | 68.14 | 88.16 | 0.381 | 1.79 M |
+| 3 | [0, 7] | 77.96 | 91.87 | 0.398 | 1.82 M |
+| 4 | [1, 10] | 88.18 | 91.83 | 0.403 | 1.83 M |
+| 5 | [8, 9] | 76.98 | 92.40 | 0.400 | 1.82 M |
+| **Mean +/- std** | | 78.29 +/- 7.18 | **91.34 +/- 1.80** | | |
+
+Comparison: +1.08 points over the first final (90.26 +/- 1.35, float), and
+now as a bit-exact integer model. Still 1.84 points below the best published
+clean result at this size (93.18%, SE-adLIF 1 layer, 37.5k parameters); the
+>= 93.2 target is NOT met. Four of five seeds land at 91.8-92.5; the seed that
+holds out speakers 3 and 11 (the hardest CV fold) reaches 88.16, so training
+-speaker coverage matters as much as the seed. The 16-bit state wraps 75k-186k
+times over the 2,264 test samples (counted by `intsim.py`); wrap-around is
+part of the trained arithmetic (QAT trains through it), so it is not an
+error, but a wider accumulator or a range penalty is a candidate for the
+iCE40 design. Hidden rate about 0.40 (no rate penalty in this config).
+Spend: g6.xlarge on-demand 0.8048/h (spot refused), 10:58:01-11:26 UTC,
+about USD 0.38. Instance confirmed terminated. Batch 2 total: screen 3 2.15 +
+final 2 0.38 = about USD 2.53. Task total including batch 1: about USD 4.99.
+
+## Small model: contribution, prior art and what is borrowed (2026-12-02)
+
+Owner novelty rules (cloud-runner AGENT_BRIEF.md) applied to the small-model
+line. Prior-art check, 2026-12-02: web and arXiv searches for adaptive LIF
+with power-of-two (bit-shift) leaks, learnable integer leak shifts with QAT,
+bit-exact integer SNN training, and the SE-adLIF readout. Closest work found:
+
+| Component in this pipeline | Status | Closest prior art | Difference |
+|---|---|---|---|
+| Adaptive two-state neuron (v, w) with coupling A and spike increment B | BORROWED (cited) | adLIF: Bittar and Garner 2022 (Front. Neurosci.); SE-adLIF: Baronig, Ferrand, Sabathiel, Legenstein, Nat. Commun. 2025 (arXiv 2408.07517), symplectic-Euler update (w uses the updated v) | ShiftAdapt uses the same update order; not claimed as new |
+| Power-of-two leaks v - (v >>> k) with per-neuron learnable k (continuous relaxation in float, STE rounding in integer mode), integer A and B | ENGINEERING, novelty not established | HyVox (Addy, Calle Ortiz, Shenoy, Nguyen, arXiv 2611.03735, 2026): bit-shift quantisation-aware training of integer LIF updates, for speaker identification on Xylo Audio 3; ADC-less IMC SNN (arXiv 2211.02167): power-of-two leak in QAT. (ShiftLIF, arXiv 2605.01866, concerns power-of-two spike amplitudes and was wrongly listed here before 2026-12-21.) | combination with adLIF and our 16-bit RTL PE is ours, but learnable shift leaks under QAT are published; not claimed as a new method |
+| Integer-exact training path, bit-identical to a numpy reference of the RTL PE (`intsim.py`) | ENGINEERING | bit-equivalent forward passes for Loihi training (cited in arXiv 2504.06748); quantised integer neurons on Xylo Audio 2 (Bos and Muir, "Micro-power spoken keyword spotting on Xylo Audio 2", arXiv 2406.15112) | a verification property of this codebase, not a method |
+| Softmax-sum readout loss (CE on the time-averaged per-step softmax) | BORROWED (cited) | Bittar and Garner 2022; used by SE-adLIF (Baronig et al. 2025) | training loss only; deployed prediction is argmax of the integer membrane sum |
+| Spread-annealed Gaussian delays | BORROWED (cited) | DCLS, Hammouamri, Khalfaoui-Hassani, Masquelier, ICLR 2024 | same idea; measured as a negative here (-3 to -6 points) |
+| Heterogeneous shift initialisation (fast/medium/slow bands) | ENGINEERING | heterogeneous time constants: Perez-Nieves et al., Nat. Commun. 2021 | integer-band variant only |
+| Speaker-fold CV selection with a fixed-epoch EMA rule | METHODOLOGY | standard grouped cross-validation | evaluation protocol, not a model contribution |
+
+Conclusion: the small-model results (90.26 and 91.34 above) are labelled
+**re-tuned baseline / engineering** (an integer, shift-leak realisation of
+adLIF with a borrowed readout loss), not a new method. No in-house mechanism
+has yet been shown by ablation to cause a gain. Planned ablations under the
+speaker-fold CV protocol (validation only): adaptation on/off (`--neuron
+shift`) and heterogeneous init on/off (`--no-hsi`) for the batch-3 chosen
+configuration; screen 3 already gives the readout-loss ablation for 1x128 QAT
+(78.01 with the borrowed loss vs 75.31 without, +2.7, a borrowed gain).
+
+## Small model, batch 3 (2026-12-02, collected 2026-12-21): screen 4, finals not run
+
+Rules: `docs/CLEAN_PROTOCOL.md` section 5 (commit 1b2f076, fixed before any
+batch-3 test read). Screen 4 ran to completion on 2026-12-02 but its results
+stayed in S3 until 2026-12-21; they were copied read-only into
+`results/shd_clean_small/screen4/` (per-fold JSONs, aggregates,
+`cv_selection.json`; checkpoints left in S3). No test file was read.
+
+### Screen 4 (validation only, speaker-fold CV, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; run 20261202-113600-esfa-small,
+g6.xlarge L4, commit 1b2f076). All configurations: QAT (integer-exact
+deployment, 16-bit state unless noted), softmax-sum readout loss, strong
+augmentation, EMA 0.995, 300 epochs, one run per fold (seeds 300-304).
+
+| Config | Params | CV score (5-fold mean EMA val, smoothed max) | E* | Per-fold EMA val at E* (folds 0-4) | Hidden rate |
+|---|---:|---:|---:|---|---:|
+| **G1 2x96** | 43,796 | **79.25** (chosen) | 276 | 81.3 / 67.3 / 79.8 / 88.2 / 79.5 | 0.342 |
+| G2 1x150 | 47,120 | 79.06 | 274 | 81.2 / 68.5 / 80.5 / 86.7 / 78.3 | 0.385 |
+| G4 2x96 + rate penalty | 43,796 | 78.17 | 269 | see `cv_selection.json` | 0.147 |
+| G5 1x150 + rate penalty | 47,120 | 77.93 | 300 | see `cv_selection.json` | 0.151 |
+| G3 1x128 + rate penalty | 37,396 | 77.79 | 300 | 75.6 / 71.4 / 80.1 / 85.6 / 76.7 | 0.150 |
+| G6 1x128, 18-bit state | 37,396 | 77.60 | 278 | see `cv_selection.json` | 0.405 |
+| (screen 3) F5 1x128 | 37,396 | 78.01 | 293 | 79.9 / 68.9 / 76.6 / 88.0 / 76.9 | 0.407 |
+
+Chosen by the section-5 rule (highest CV score over the six screen-4
+configurations and F5): **G1, 2 x 96 recurrent ShiftAdapt, 43,796
+parameters, E* = 276**.
+
+Findings (validation only):
+- Width and depth help under QAT with the borrowed readout loss: 2x96 and
+  1x150 score +1.2 and +1.1 over F5 (1x128). The fold spread (64-88%) is far
+  larger than these differences, so they are indicative, not significant.
+- A rate penalty costs 0.2-1.1 CV points and cuts the hidden rate about 2.3-2.7x
+  (0.34-0.41 to 0.15), i.e. proportionally fewer synaptic events. G3 (1x128 +
+  rate penalty) is 0.22 below F5 at 2.7x fewer hidden spikes: the best
+  accuracy-per-event point of the screen.
+- An 18-bit state (less wrap-around) does not help (77.60 vs 78.01 for F5),
+  so the 16-bit wrap-around observed in final 2 does not limit accuracy.
+
+### Finals A and B: not run
+
+The batch-3 finals (5 held-out-fold seeds and 5 all-speaker seeds of G1 at
+E* = 276) were never launched, so batch 3 has **no test result**. The
+small-model test result remains final 2 (F5, 37,396 parameters, 91.34 +/-
+1.80 integer-exact). Running both finals is future work: 10 runs x 276
+epochs of a 2x96 model at about 2-6 s/epoch on one L4 (4 concurrent jobs),
+about 1.5 h on g6.xlarge on-demand (0.8048 USD/h), about USD 1.5 including
+bootstrap (MODEL estimate from the screen-3/4 throughput).
+
+Spend: g6.xlarge on-demand 0.8048 USD/h, 11:36:25-14:50:45 UTC (ledger
+launch and end records), 3.24 h, about **USD 2.61**. Small-model task total:
+batch 1 2.46 + batch 2 2.53 + batch 3 2.61 = **about USD 7.60** (estimated
+from ledger times and list prices).
+
+### Status against the target
+
+Target 96.5% (owner) and >= 93.2% (published clean result at this size,
+SE-adLIF one layer 37.5k parameters, 93.18 +/- 0.74 with a random 20% of the
+training file held out for validation, i.e. not speaker-disjoint): neither is
+met. Best small-model test result: 91.34 +/- 1.80 (5 seeds, speaker-fold CV
+selection, integer-exact).

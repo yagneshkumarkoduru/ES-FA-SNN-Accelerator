@@ -17,7 +17,7 @@
 ---
 
 
-> Branch `research/esfa-silicon`: iCE40UP5K event-driven core (`hardware/silicon/`, results in `results/silicon/`). The preprint (`paper/`) and large-model results live on branch `research/esfa-sota`; this README is shared across the research branches.
+> All research branches are merged into `main`: the preprint and large-model results (`paper/`, `results/shd_sota/`), the small integer model (`results/shd_clean_small/`) and the iCE40UP5K core (`hardware/silicon/`, `results/silicon/`).
 
 ## 1. Research Overview & Problem Formulation
 

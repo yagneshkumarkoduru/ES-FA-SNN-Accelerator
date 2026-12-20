@@ -1,0 +1,7 @@
+s4_G1_2x96_sm                        params  43796 score  79.25 E* 276 last  78.83 rate 0.342
+s4_G2_1x150_sm                       params  47120 score  79.06 E* 274 last  78.87 rate 0.385
+s4_G3_1x128_sm_rate                  params  37396 score  77.79 E* 300 last  77.88 rate 0.150
+s4_G4_2x96_sm_rate                   params  43796 score  78.17 E* 269 last  77.31 rate 0.147
+s4_G5_1x150_sm_rate                  params  47120 score  77.93 E* 300 last  78.08 rate 0.151
+s4_G6_1x128_sm_18bit                 params  37396 score  77.60 E* 278 last  77.54 rate 0.405
+chosen: {'tag': 's4_G1_2x96_sm', 'e_star': 276}

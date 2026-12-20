@@ -1,0 +1,160 @@
+{
+ "chosen": {
+  "e_star": 293,
+  "tag": "s3_F5_1x128_qat_smreadout"
+ },
+ "configs": {
+  "s3_F0_1x128_float": {
+   "e_star": 169,
+   "eligible_from_epoch": 1,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.7903,
+    "1": 0.693,
+    "2": 0.7855,
+    "3": 0.8322,
+    "4": 0.7766
+   },
+   "ema_val_last_epoch_mean": 0.7674,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7402,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7985,
+   "score_smoothed_mean_ema_val": 0.7756,
+   "val_rate_mean": 0.4041
+  },
+  "s3_F1_1x128_qat": {
+   "e_star": 293,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.7806,
+    "1": 0.6674,
+    "2": 0.7855,
+    "3": 0.7713,
+    "4": 0.7679
+   },
+   "ema_val_last_epoch_mean": 0.746,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7697,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7695,
+   "score_smoothed_mean_ema_val": 0.7531,
+   "val_rate_mean": 0.4113
+  },
+  "s3_F2_1x150_qat": {
+   "e_star": 283,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.809,
+    "1": 0.6395,
+    "2": 0.7718,
+    "3": 0.8522,
+    "4": 0.7475
+   },
+   "ema_val_last_epoch_mean": 0.7664,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.788,
+   "params": 47120,
+   "per_run_best_val_mean_(optimistic)": 0.788,
+   "score_smoothed_mean_ema_val": 0.7667,
+   "val_rate_mean": 0.401
+  },
+  "s3_F3_2x96_qat": {
+   "e_star": 292,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.7834,
+    "1": 0.6645,
+    "2": 0.7843,
+    "3": 0.8517,
+    "4": 0.7803
+   },
+   "ema_val_last_epoch_mean": 0.7682,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7903,
+   "params": 43796,
+   "per_run_best_val_mean_(optimistic)": 0.7904,
+   "score_smoothed_mean_ema_val": 0.7742,
+   "val_rate_mean": 0.348
+  },
+  "s3_F4_1x128_qat_rate": {
+   "e_star": 262,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.8069,
+    "1": 0.6686,
+    "2": 0.7415,
+    "3": 0.8316,
+    "4": 0.7531
+   },
+   "ema_val_last_epoch_mean": 0.7568,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7816,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7816,
+   "score_smoothed_mean_ema_val": 0.7597,
+   "val_rate_mean": 0.1521
+  },
+  "s3_F5_1x128_qat_smreadout": {
+   "e_star": 293,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.7986,
+    "1": 0.689,
+    "2": 0.7659,
+    "3": 0.88,
+    "4": 0.7686
+   },
+   "ema_val_last_epoch_mean": 0.7772,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7919,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7919,
+   "score_smoothed_mean_ema_val": 0.7801,
+   "val_rate_mean": 0.4067
+  }
+ },
+ "generated": "2026-12-02T10:29:05+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "159fd2fbebd254041a02f5eba2071656c6e18b6b",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rule": "(fixed before any test read, see docs/CLEAN_PROTOCOL.md section 4):\nfor each configuration (result tag) trained once on each of the 5 speaker\nfolds, average the per-epoch EMA validation accuracy over the folds,\nrestrict to the epochs in which the model is deployable (delays hardened,\ninteger mode for QAT runs), and smooth with a centred 5-epoch moving average.\nThe configuration score is the maximum of that curve and E* is its argmax.\nThe chosen configuration is the one with the highest score; its final runs\ndeploy the EMA weights of epoch E* (no per-run selection)."
+}

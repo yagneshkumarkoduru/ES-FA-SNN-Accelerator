@@ -1,0 +1,155 @@
+{
+ "commands": [
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --cuda-graph --epochs 300 --ema 0.995 --seed 1 --hidden 128 --no-delays --tag final_A_1x128_augS --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --cuda-graph --epochs 300 --ema 0.995 --seed 2 --hidden 128 --no-delays --tag final_A_1x128_augS --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --cuda-graph --epochs 300 --ema 0.995 --seed 3 --hidden 128 --no-delays --tag final_A_1x128_augS --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --cuda-graph --epochs 300 --ema 0.995 --seed 4 --hidden 128 --no-delays --tag final_A_1x128_augS --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --cuda-graph --epochs 300 --ema 0.995 --seed 5 --hidden 128 --no-delays --tag final_A_1x128_augS --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05"
+ ],
+ "git_commits": [
+  "db65d3277abd2cde47a819f2a1034e19c6f20b2f"
+ ],
+ "label": "SIMULATION (PyTorch training on real SHD data)",
+ "model_config": {
+  "delays": false,
+  "dropout": 0.0,
+  "hidden": [
+   128
+  ],
+  "hsi": true,
+  "kv_range": [
+   1.0,
+   7.0
+  ],
+  "kw_range": [
+   1.0,
+   9.0
+  ],
+  "learn_readout_shift": true,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "adapt",
+  "readout_shift": 4.0,
+  "recurrent": true,
+  "reset": "hard",
+  "sum_start": 0,
+  "w_bits": 8
+ },
+ "n_seeds": 5,
+ "params_inference": 37396,
+ "per_seed": [
+  {
+   "seed": 1,
+   "selected_epoch": 54,
+   "sops": {
+    "hidden_sops_per_sample": 815411.8,
+    "input_sops_per_sample": 1063683.0,
+    "total_sops_per_sample": 1879094.8
+   },
+   "test_acc": 0.913,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": 0.8949,
+   "test_rate": 0.4333,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8488,
+   "weights": "ema"
+  },
+  {
+   "seed": 2,
+   "selected_epoch": 235,
+   "sops": {
+    "hidden_sops_per_sample": 776327.4,
+    "input_sops_per_sample": 1063683.0,
+    "total_sops_per_sample": 1840010.4
+   },
+   "test_acc": 0.8816,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": 0.8657,
+   "test_rate": 0.4093,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8718,
+   "weights": "raw"
+  },
+  {
+   "seed": 3,
+   "selected_epoch": 252,
+   "sops": {
+    "hidden_sops_per_sample": 820238.8,
+    "input_sops_per_sample": 1063683.0,
+    "total_sops_per_sample": 1883921.8
+   },
+   "test_acc": 0.9143,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": 0.8269,
+   "test_rate": 0.4281,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8882,
+   "weights": "ema"
+  },
+  {
+   "seed": 4,
+   "selected_epoch": 113,
+   "sops": {
+    "hidden_sops_per_sample": 734441.3,
+    "input_sops_per_sample": 1063683.0,
+    "total_sops_per_sample": 1798124.3
+   },
+   "test_acc": 0.8975,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": 0.871,
+   "test_rate": 0.39,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8603,
+   "weights": "raw"
+  },
+  {
+   "seed": 5,
+   "selected_epoch": 107,
+   "sops": {
+    "hidden_sops_per_sample": 747232.6,
+    "input_sops_per_sample": 1063683.0,
+    "total_sops_per_sample": 1810915.6
+   },
+   "test_acc": 0.9064,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": 0.8847,
+   "test_rate": 0.3956,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.88,
+   "weights": "ema"
+  }
+ ],
+ "split": {
+  "mode": "speaker",
+  "n_train": 6939,
+  "n_val": 1217,
+  "val_speakers": [
+   6,
+   7
+  ]
+ },
+ "tag": "final_A_1x128_augS",
+ "test_acc": {
+  "max": 91.43,
+  "mean": 90.26,
+  "min": 88.16,
+  "n": 5,
+  "std": 1.35
+ },
+ "test_int_exact_acc": {
+  "max": 89.49,
+  "mean": 86.86,
+  "min": 82.69,
+  "n": 5,
+  "std": 2.6
+ },
+ "test_mode": "float",
+ "val_acc_selected": {
+  "max": 88.82,
+  "mean": 86.98,
+  "min": 84.88,
+  "n": 5,
+  "std": 1.56
+ },
+ "weight_memory_kib": 36.37
+}

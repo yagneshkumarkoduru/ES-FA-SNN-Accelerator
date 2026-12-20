@@ -1,0 +1,6 @@
+s3_F0_1x128_float                  n=5 params=   37396 val 79.85+-5.68 test None+-None int None
+s3_F1_1x128_qat                    n=5 params=   37396 val 76.95+-4.7 test None+-None int None
+s3_F2_1x150_qat                    n=5 params=   47120 val 78.8+-7.76 test None+-None int None
+s3_F3_2x96_qat                     n=5 params=   43796 val 79.04+-6.67 test None+-None int None
+s3_F4_1x128_qat_rate               n=5 params=   37396 val 78.16+-6.6 test None+-None int None
+s3_F5_1x128_qat_smreadout          n=5 params=   37396 val 79.19+-6.67 test None+-None int None

@@ -1,0 +1,8 @@
+s2_A_1x128_R1_do2                  n=2 params=   37396 val 84.59+-0.64 test None+-None int None
+s2_A_1x128_R2_augS                 n=2 params=   37396 val 86.28+-1.05 test None+-None int None
+s2_A_1x128_R3_augS_do2             n=2 params=   37396 val 86.03+-1.28 test None+-None int None
+s2_A_1x128_R4_augS_do2_ls          n=2 params=   37396 val 82.83+-0.7 test None+-None int None
+s2_B_1x112_delay_R1_do2            n=2 params=   46612 val 79.62+-0.35 test None+-None int None
+s2_B_1x112_delay_R2_augS           n=2 params=   46612 val 82.42+-1.05 test None+-None int None
+s2_B_1x112_delay_R3_augS_do2       n=2 params=   46612 val 83.48+-0.58 test None+-None int None
+s2_B_1x112_delay_R4_augS_do2_ls    n=2 params=   46612 val 82.86+-1.8 test None+-None int None

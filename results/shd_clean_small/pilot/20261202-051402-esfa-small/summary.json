@@ -1,0 +1,156 @@
+{
+ "pilot": "shd small clean",
+ "commit": "3a27dca3dd33f694edc1dd3ab1dcb7c36110744f",
+ "gpu": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 595.112.07\n2.12.1+cu130 13.0\n",
+ "runs": {
+  "pA_eager/seed_1.json": {
+   "status": "done",
+   "params": 37396,
+   "sec_per_epoch_all": [
+    7.2,
+    6.6,
+    6.7
+   ],
+   "sec_per_epoch_median_after_first": 6.65,
+   "last_val_acc": 0.5136,
+   "last_ema_val_acc": null,
+   "int_exact_val_acc": 0.562037797863599,
+   "test_evaluated": false
+  },
+  "pA_graph/seed_1.json": {
+   "status": "done",
+   "params": 37396,
+   "sec_per_epoch_all": [
+    4.2,
+    2.3,
+    2.3,
+    2.4
+   ],
+   "sec_per_epoch_median_after_first": 2.3,
+   "last_val_acc": 0.5859,
+   "last_ema_val_acc": 0.5267,
+   "int_exact_val_acc": 0.5028759244042728,
+   "test_evaluated": false
+  },
+  "pA_qat/seed_1.json": {
+   "status": "done",
+   "params": 37396,
+   "sec_per_epoch_all": [
+    2.8,
+    2.3,
+    3.2,
+    3.3
+   ],
+   "sec_per_epoch_median_after_first": 3.2,
+   "last_val_acc": 0.5382,
+   "last_ema_val_acc": 0.5694,
+   "int_exact_val_acc": 0.5686113393590797,
+   "test_evaluated": false
+  },
+  "pB_graph/seed_1.json": {
+   "status": "done",
+   "params": 46612,
+   "sec_per_epoch_all": [
+    13.8,
+    9.1,
+    9.2,
+    9.3
+   ],
+   "sec_per_epoch_median_after_first": 9.2,
+   "last_val_acc": 0.6812,
+   "last_ema_val_acc": 0.6064,
+   "int_exact_val_acc": 0.5603944124897289,
+   "test_evaluated": false
+  },
+  "pC_conc4/seed_1.json": {
+   "status": "done",
+   "params": 43796,
+   "sec_per_epoch_all": [
+    14.7,
+    13.7,
+    13.5,
+    13.1
+   ],
+   "sec_per_epoch_median_after_first": 13.5,
+   "last_val_acc": 0.6894,
+   "last_ema_val_acc": 0.6278,
+   "int_exact_val_acc": 0.5883319638455218,
+   "test_evaluated": false
+  },
+  "pC_conc4/seed_2.json": {
+   "status": "done",
+   "params": 43796,
+   "sec_per_epoch_all": [
+    14.5,
+    13.3,
+    12.3,
+    10.7
+   ],
+   "sec_per_epoch_median_after_first": 12.3,
+   "last_val_acc": 0.6689,
+   "last_ema_val_acc": 0.6861,
+   "int_exact_val_acc": 0.628594905505341,
+   "test_evaluated": false
+  },
+  "pC_conc4/seed_3.json": {
+   "status": "done",
+   "params": 43796,
+   "sec_per_epoch_all": [
+    14.7,
+    13.7,
+    13.5,
+    12.9
+   ],
+   "sec_per_epoch_median_after_first": 13.5,
+   "last_val_acc": 0.7288,
+   "last_ema_val_acc": 0.6746,
+   "int_exact_val_acc": 0.6450287592440427,
+   "test_evaluated": false
+  },
+  "pC_conc4/seed_4.json": {
+   "status": "done",
+   "params": 43796,
+   "sec_per_epoch_all": [
+    14.6,
+    13.8,
+    13.5,
+    13.0
+   ],
+   "sec_per_epoch_median_after_first": 13.5,
+   "last_val_acc": 0.7025,
+   "last_ema_val_acc": 0.6122,
+   "int_exact_val_acc": 0.6746096959737058,
+   "test_evaluated": false
+  },
+  "pC_graph/seed_1.json": {
+   "status": "done",
+   "params": 43796,
+   "sec_per_epoch_all": [
+    4.4,
+    3.9,
+    3.9,
+    4.1
+   ],
+   "sec_per_epoch_median_after_first": 3.9,
+   "last_val_acc": 0.6894,
+   "last_ema_val_acc": 0.6278,
+   "int_exact_val_acc": 0.5883319638455218,
+   "test_evaluated": false
+  },
+  "pD_graph/seed_1.json": {
+   "status": "done",
+   "params": 42932,
+   "sec_per_epoch_all": [
+    13.5,
+    12.9,
+    12.9,
+    13.1
+   ],
+   "sec_per_epoch_median_after_first": 12.9,
+   "last_val_acc": 0.6606,
+   "last_ema_val_acc": 0.5916,
+   "int_exact_val_acc": 0.6211996713229252,
+   "test_evaluated": false
+  }
+ }
+}

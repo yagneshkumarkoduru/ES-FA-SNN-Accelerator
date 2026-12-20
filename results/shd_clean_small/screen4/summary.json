@@ -1,0 +1,576 @@
+{
+ "stage": "screen4",
+ "commit": "1b2f076ba073bae6cb6bb172d63ddec75ff863dd",
+ "runs": {
+  "s4_G1_2x96_sm/seed_300.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.9,
+   "selected": {
+    "epoch": 211,
+    "val_acc": 0.8298,
+    "val_acc_recheck": 0.8298,
+    "val_loss": 0.7146,
+    "val_rate": 0.3287,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.829757785467128
+  },
+  "s4_G1_2x96_sm/seed_301.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.9,
+   "selected": {
+    "epoch": 219,
+    "val_acc": 0.6948,
+    "val_acc_recheck": 0.6948,
+    "val_loss": 1.562,
+    "val_rate": 0.345,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.6947674418604651
+  },
+  "s4_G1_2x96_sm/seed_302.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.8,
+   "selected": {
+    "epoch": 260,
+    "val_acc": 0.8342,
+    "val_acc_recheck": 0.8342,
+    "val_loss": 0.778,
+    "val_rate": 0.3366,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8342245989304813
+  },
+  "s4_G1_2x96_sm/seed_303.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.9,
+   "selected": {
+    "epoch": 292,
+    "val_acc": 0.8936,
+    "val_acc_recheck": 0.8936,
+    "val_loss": 0.535,
+    "val_rate": 0.3493,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8936170212765957
+  },
+  "s4_G1_2x96_sm/seed_304.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 5.0,
+   "selected": {
+    "epoch": 232,
+    "val_acc": 0.8001,
+    "val_acc_recheck": 0.8001,
+    "val_loss": 0.9771,
+    "val_rate": 0.3403,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8001237623762376
+  },
+  "s4_G2_1x150_sm/seed_300.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 264,
+    "val_acc": 0.8249,
+    "val_acc_recheck": 0.8249,
+    "val_loss": 0.825,
+    "val_rate": 0.3795,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8249134948096886
+  },
+  "s4_G2_1x150_sm/seed_301.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 271,
+    "val_acc": 0.6977,
+    "val_acc_recheck": 0.6977,
+    "val_loss": 1.3595,
+    "val_rate": 0.3768,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.6976744186046512
+  },
+  "s4_G2_1x150_sm/seed_302.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 270,
+    "val_acc": 0.8277,
+    "val_acc_recheck": 0.8277,
+    "val_loss": 0.8014,
+    "val_rate": 0.3944,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.827688651218063
+  },
+  "s4_G2_1x150_sm/seed_303.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 256,
+    "val_acc": 0.8712,
+    "val_acc_recheck": 0.8712,
+    "val_loss": 0.5002,
+    "val_rate": 0.3829,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8717494089834515
+  },
+  "s4_G2_1x150_sm/seed_304.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 275,
+    "val_acc": 0.8051,
+    "val_acc_recheck": 0.8051,
+    "val_loss": 0.9091,
+    "val_rate": 0.3906,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8044554455445545
+  },
+  "s4_G3_1x128_sm_rate/seed_300.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 294,
+    "val_acc": 0.7696,
+    "val_acc_recheck": 0.7696,
+    "val_loss": 0.823,
+    "val_rate": 0.1513,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7695501730103806
+  },
+  "s4_G3_1x128_sm_rate/seed_301.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 259,
+    "val_acc": 0.7262,
+    "val_acc_recheck": 0.7262,
+    "val_loss": 1.2463,
+    "val_rate": 0.1495,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7261627906976744
+  },
+  "s4_G3_1x128_sm_rate/seed_302.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.9,
+   "selected": {
+    "epoch": 213,
+    "val_acc": 0.8259,
+    "val_acc_recheck": 0.8259,
+    "val_loss": 0.7786,
+    "val_rate": 0.1599,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8259061200237671
+  },
+  "s4_G3_1x128_sm_rate/seed_303.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 226,
+    "val_acc": 0.8901,
+    "val_acc_recheck": 0.8901,
+    "val_loss": 0.4373,
+    "val_rate": 0.1503,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8900709219858156
+  },
+  "s4_G3_1x128_sm_rate/seed_304.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.9,
+   "selected": {
+    "epoch": 253,
+    "val_acc": 0.7834,
+    "val_acc_recheck": 0.7834,
+    "val_loss": 1.0166,
+    "val_rate": 0.1516,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7834158415841584
+  },
+  "s4_G4_2x96_sm_rate/seed_300.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.8,
+   "selected": {
+    "epoch": 241,
+    "val_acc": 0.8464,
+    "val_acc_recheck": 0.8464,
+    "val_loss": 0.7334,
+    "val_rate": 0.1449,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8463667820069204
+  },
+  "s4_G4_2x96_sm_rate/seed_301.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.9,
+   "selected": {
+    "epoch": 282,
+    "val_acc": 0.7081,
+    "val_acc_recheck": 0.7081,
+    "val_loss": 1.2943,
+    "val_rate": 0.149,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.708139534883721
+  },
+  "s4_G4_2x96_sm_rate/seed_302.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 4.8,
+   "selected": {
+    "epoch": 258,
+    "val_acc": 0.8247,
+    "val_acc_recheck": 0.8247,
+    "val_loss": 0.7294,
+    "val_rate": 0.1481,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8247177658942365
+  },
+  "s4_G4_2x96_sm_rate/seed_303.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 5.0,
+   "selected": {
+    "epoch": 282,
+    "val_acc": 0.8913,
+    "val_acc_recheck": 0.8913,
+    "val_loss": 0.4851,
+    "val_rate": 0.144,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8912529550827423
+  },
+  "s4_G4_2x96_sm_rate/seed_304.json": {
+   "status": "done",
+   "params": 43796,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 5.0,
+   "selected": {
+    "epoch": 267,
+    "val_acc": 0.7525,
+    "val_acc_recheck": 0.7525,
+    "val_loss": 1.2273,
+    "val_rate": 0.1441,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7524752475247525
+  },
+  "s4_G5_1x150_sm_rate/seed_300.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 243,
+    "val_acc": 0.7709,
+    "val_acc_recheck": 0.7709,
+    "val_loss": 0.939,
+    "val_rate": 0.1563,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7709342560553634
+  },
+  "s4_G5_1x150_sm_rate/seed_301.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 266,
+    "val_acc": 0.7105,
+    "val_acc_recheck": 0.7105,
+    "val_loss": 1.2343,
+    "val_rate": 0.1506,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7104651162790697
+  },
+  "s4_G5_1x150_sm_rate/seed_302.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 274,
+    "val_acc": 0.8099,
+    "val_acc_recheck": 0.8099,
+    "val_loss": 0.8474,
+    "val_rate": 0.1527,
+    "weights": "ema"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.809863339275104
+  },
+  "s4_G5_1x150_sm_rate/seed_303.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 269,
+    "val_acc": 0.8907,
+    "val_acc_recheck": 0.8907,
+    "val_loss": 0.5075,
+    "val_rate": 0.1498,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.890661938534279
+  },
+  "s4_G5_1x150_sm_rate/seed_304.json": {
+   "status": "done",
+   "params": 47120,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.1,
+   "selected": {
+    "epoch": 253,
+    "val_acc": 0.7834,
+    "val_acc_recheck": 0.7834,
+    "val_loss": 0.9808,
+    "val_rate": 0.1489,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7827970297029703
+  },
+  "s4_G6_1x128_sm_18bit/seed_300.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 279,
+    "val_acc": 0.7993,
+    "val_acc_recheck": 0.7993,
+    "val_loss": 0.8119,
+    "val_rate": 0.3817,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7993079584775087
+  },
+  "s4_G6_1x128_sm_18bit/seed_301.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 275,
+    "val_acc": 0.6965,
+    "val_acc_recheck": 0.6965,
+    "val_loss": 1.4955,
+    "val_rate": 0.403,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.6965116279069767
+  },
+  "s4_G6_1x128_sm_18bit/seed_302.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 3.0,
+   "selected": {
+    "epoch": 280,
+    "val_acc": 0.7914,
+    "val_acc_recheck": 0.7914,
+    "val_loss": 0.9108,
+    "val_rate": 0.4109,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7914438502673797
+  },
+  "s4_G6_1x128_sm_18bit/seed_303.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 2.9,
+   "selected": {
+    "epoch": 295,
+    "val_acc": 0.8783,
+    "val_acc_recheck": 0.8783,
+    "val_loss": 0.5604,
+    "val_rate": 0.4136,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.8782505910165485
+  },
+  "s4_G6_1x128_sm_18bit/seed_304.json": {
+   "status": "done",
+   "params": 37396,
+   "epochs_done": 300,
+   "median_sec_per_epoch": 1.9,
+   "selected": {
+    "epoch": 297,
+    "val_acc": 0.7735,
+    "val_acc_recheck": 0.7735,
+    "val_loss": 1.0098,
+    "val_rate": 0.419,
+    "weights": "raw"
+   },
+   "test": {
+    "evaluated_once": false,
+    "note": "screening run, test file not used"
+   },
+   "int_exact_val_acc": 0.7735148514851485
+  }
+ }
+}

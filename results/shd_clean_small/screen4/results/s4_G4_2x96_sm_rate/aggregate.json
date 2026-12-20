@@ -1,0 +1,134 @@
+{
+ "commands": [
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --val-fold 0 --seed 300 --tag s4_G4_2x96_sm_rate --hidden 96,96 --rate-target 0.15 --rate-lambda 2.0",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --val-fold 1 --seed 301 --tag s4_G4_2x96_sm_rate --hidden 96,96 --rate-target 0.15 --rate-lambda 2.0",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --val-fold 2 --seed 302 --tag s4_G4_2x96_sm_rate --hidden 96,96 --rate-target 0.15 --rate-lambda 2.0",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --val-fold 3 --seed 303 --tag s4_G4_2x96_sm_rate --hidden 96,96 --rate-target 0.15 --rate-lambda 2.0",
+  "python experiments/shd_clean/train.py --data-dir <SHD_DIR> --cache-dir <CACHE_DIR> --out <ABS>/results --ckpt-dir <CKPT_DIR> --no-test --cuda-graph --epochs 300 --ema 0.995 --split fold --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --val-fold 4 --seed 304 --tag s4_G4_2x96_sm_rate --hidden 96,96 --rate-target 0.15 --rate-lambda 2.0"
+ ],
+ "git_commits": [
+  "1b2f076ba073bae6cb6bb172d63ddec75ff863dd"
+ ],
+ "label": "SIMULATION (PyTorch training on real SHD data)",
+ "model_config": {
+  "delays": false,
+  "dropout": 0.0,
+  "hidden": [
+   96,
+   96
+  ],
+  "hsi": true,
+  "kv_range": [
+   1.0,
+   7.0
+  ],
+  "kw_range": [
+   1.0,
+   9.0
+  ],
+  "learn_readout_shift": true,
+  "max_delay": 25,
+  "n_in": 140,
+  "neuron": "adapt",
+  "readout_loss": "softmax_sum",
+  "readout_shift": 4.0,
+  "recurrent": true,
+  "reset": "hard",
+  "state_bits": 16,
+  "sum_start": 0,
+  "w_bits": 8
+ },
+ "n_seeds": 5,
+ "params_inference": 43796,
+ "per_seed": [
+  {
+   "seed": 300,
+   "selected_epoch": 241,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8464,
+   "weights": "raw"
+  },
+  {
+   "seed": 301,
+   "selected_epoch": 282,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.7081,
+   "weights": "ema"
+  },
+  {
+   "seed": 302,
+   "selected_epoch": 258,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8247,
+   "weights": "raw"
+  },
+  {
+   "seed": 303,
+   "selected_epoch": 282,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.8913,
+   "weights": "raw"
+  },
+  {
+   "seed": 304,
+   "selected_epoch": 267,
+   "sops": null,
+   "test_acc": null,
+   "test_int16_same_weights": null,
+   "test_int_exact_acc": null,
+   "test_rate": null,
+   "test_tta8_same_weights": null,
+   "val_acc": 0.7525,
+   "weights": "ema"
+  }
+ ],
+ "split": {
+  "mode": "fold",
+  "n_train": 6711,
+  "n_val": 1445,
+  "val_speakers": [
+   2,
+   6
+  ]
+ },
+ "tag": "s4_G4_2x96_sm_rate",
+ "test_acc": {
+  "mean": null,
+  "n": 0,
+  "std": null
+ },
+ "test_int_exact_acc": {
+  "mean": null,
+  "n": 0,
+  "std": null
+ },
+ "test_mode": null,
+ "val_acc_selected": {
+  "max": 89.13,
+  "mean": 80.46,
+  "min": 70.81,
+  "n": 5,
+  "std": 7.36
+ },
+ "weight_memory_kib": 42.55
+}

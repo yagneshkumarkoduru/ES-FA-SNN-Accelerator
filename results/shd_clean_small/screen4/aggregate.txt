@@ -1,0 +1,6 @@
+s4_G1_2x96_sm                      n=5 params=   43796 val 81.05+-7.3 test None+-None int None
+s4_G2_1x150_sm                     n=5 params=   47120 val 80.53+-6.48 test None+-None int None
+s4_G3_1x128_sm_rate                n=5 params=   37396 val 79.9+-6.21 test None+-None int None
+s4_G4_2x96_sm_rate                 n=5 params=   43796 val 80.46+-7.36 test None+-None int None
+s4_G5_1x150_sm_rate                n=5 params=   47120 val 79.31+-6.56 test None+-None int None
+s4_G6_1x128_sm_18bit               n=5 params=   37396 val 78.78+-6.5 test None+-None int None

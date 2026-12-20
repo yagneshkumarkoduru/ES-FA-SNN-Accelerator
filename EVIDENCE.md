@@ -1018,8 +1018,8 @@ bit-exact integer SNN training, and the SE-adLIF readout. Closest work found:
 | Component in this pipeline | Status | Closest prior art | Difference |
 |---|---|---|---|
 | Adaptive two-state neuron (v, w) with coupling A and spike increment B | BORROWED (cited) | adLIF: Bittar and Garner 2022 (Front. Neurosci.); SE-adLIF: Baronig, Ferrand, Sabathiel, Legenstein, Nat. Commun. 2025 (arXiv 2408.07517), symplectic-Euler update (w uses the updated v) | ShiftAdapt uses the same update order; not claimed as new |
-| Power-of-two leaks v - (v >>> k) with per-neuron learnable k (continuous relaxation in float, STE rounding in integer mode), integer A and B | ENGINEERING, novelty not established | HyVox (arXiv 2611.03735): bit-shift QAT with per-neuron learned shifts; ADC-less IMC SNN (arXiv 2211.02167): power-of-two leak in QAT; ShiftLIF (arXiv 2605.01866) | combination with adLIF and our 16-bit RTL PE is ours, but learnable shift leaks under QAT are published; not claimed as a new method |
-| Integer-exact training path, bit-identical to a numpy reference of the RTL PE (`intsim.py`) | ENGINEERING | bit-equivalent forward passes for Loihi training (cited in arXiv 2504.06748); Xylo/Rockpool integer neurons (arXiv 2406.15112) | a verification property of this codebase, not a method |
+| Power-of-two leaks v - (v >>> k) with per-neuron learnable k (continuous relaxation in float, STE rounding in integer mode), integer A and B | ENGINEERING, novelty not established | HyVox (Addy, Calle Ortiz, Shenoy, Nguyen, arXiv 2611.03735, 2026): bit-shift quantisation-aware training of integer LIF updates, for speaker identification on Xylo Audio 3; ADC-less IMC SNN (arXiv 2211.02167): power-of-two leak in QAT. (ShiftLIF, arXiv 2605.01866, concerns power-of-two spike amplitudes and was wrongly listed here before 2026-12-21.) | combination with adLIF and our 16-bit RTL PE is ours, but learnable shift leaks under QAT are published; not claimed as a new method |
+| Integer-exact training path, bit-identical to a numpy reference of the RTL PE (`intsim.py`) | ENGINEERING | bit-equivalent forward passes for Loihi training (cited in arXiv 2504.06748); quantised integer neurons on Xylo Audio 2 (Bos and Muir, "Micro-power spoken keyword spotting on Xylo Audio 2", arXiv 2406.15112) | a verification property of this codebase, not a method |
 | Softmax-sum readout loss (CE on the time-averaged per-step softmax) | BORROWED (cited) | Bittar and Garner 2022; used by SE-adLIF (Baronig et al. 2025) | training loss only; deployed prediction is argmax of the integer membrane sum |
 | Spread-annealed Gaussian delays | BORROWED (cited) | DCLS, Hammouamri, Khalfaoui-Hassani, Masquelier, ICLR 2024 | same idea; measured as a negative here (-3 to -6 points) |
 | Heterogeneous shift initialisation (fast/medium/slow bands) | ENGINEERING | heterogeneous time constants: Perez-Nieves et al., Nat. Commun. 2021 | integer-band variant only |
@@ -1033,3 +1033,66 @@ speaker-fold CV protocol (validation only): adaptation on/off (`--neuron
 shift`) and heterogeneous init on/off (`--no-hsi`) for the batch-3 chosen
 configuration; screen 3 already gives the readout-loss ablation for 1x128 QAT
 (78.01 with the borrowed loss vs 75.31 without, +2.7, a borrowed gain).
+
+## Small model, batch 3 (2026-12-02, collected 2026-12-21): screen 4, finals not run
+
+Rules: `docs/CLEAN_PROTOCOL.md` section 5 (commit 1b2f076, fixed before any
+batch-3 test read). Screen 4 ran to completion on 2026-12-02 but its results
+stayed in S3 until 2026-12-21; they were copied read-only into
+`results/shd_clean_small/screen4/` (per-fold JSONs, aggregates,
+`cv_selection.json`; checkpoints left in S3). No test file was read.
+
+### Screen 4 (validation only, speaker-fold CV, test never evaluated)
+
+Class: MEASURED (cloud training on real SHD; run 20261202-113600-esfa-small,
+g6.xlarge L4, commit 1b2f076). All configurations: QAT (integer-exact
+deployment, 16-bit state unless noted), softmax-sum readout loss, strong
+augmentation, EMA 0.995, 300 epochs, one run per fold (seeds 300-304).
+
+| Config | Params | CV score (5-fold mean EMA val, smoothed max) | E* | Per-fold EMA val at E* (folds 0-4) | Hidden rate |
+|---|---:|---:|---:|---|---:|
+| **G1 2x96** | 43,796 | **79.25** (chosen) | 276 | 81.3 / 67.3 / 79.8 / 88.2 / 79.5 | 0.342 |
+| G2 1x150 | 47,120 | 79.06 | 274 | 81.2 / 68.5 / 80.5 / 86.7 / 78.3 | 0.385 |
+| G4 2x96 + rate penalty | 43,796 | 78.17 | 269 | see `cv_selection.json` | 0.147 |
+| G5 1x150 + rate penalty | 47,120 | 77.93 | 300 | see `cv_selection.json` | 0.151 |
+| G3 1x128 + rate penalty | 37,396 | 77.79 | 300 | 75.6 / 71.4 / 80.1 / 85.6 / 76.7 | 0.150 |
+| G6 1x128, 18-bit state | 37,396 | 77.60 | 278 | see `cv_selection.json` | 0.405 |
+| (screen 3) F5 1x128 | 37,396 | 78.01 | 293 | 79.9 / 68.9 / 76.6 / 88.0 / 76.9 | 0.407 |
+
+Chosen by the section-5 rule (highest CV score over the six screen-4
+configurations and F5): **G1, 2 x 96 recurrent ShiftAdapt, 43,796
+parameters, E* = 276**.
+
+Findings (validation only):
+- Width and depth help under QAT with the borrowed readout loss: 2x96 and
+  1x150 score +1.2 and +1.1 over F5 (1x128). The fold spread (64-88%) is far
+  larger than these differences, so they are indicative, not significant.
+- A rate penalty costs 0.2-1.1 CV points and cuts the hidden rate about 2.3-2.7x
+  (0.34-0.41 to 0.15), i.e. proportionally fewer synaptic events. G3 (1x128 +
+  rate penalty) is 0.22 below F5 at 2.7x fewer hidden spikes: the best
+  accuracy-per-event point of the screen.
+- An 18-bit state (less wrap-around) does not help (77.60 vs 78.01 for F5),
+  so the 16-bit wrap-around observed in final 2 does not limit accuracy.
+
+### Finals A and B: not run
+
+The batch-3 finals (5 held-out-fold seeds and 5 all-speaker seeds of G1 at
+E* = 276) were never launched, so batch 3 has **no test result**. The
+small-model test result remains final 2 (F5, 37,396 parameters, 91.34 +/-
+1.80 integer-exact). Running both finals is future work: 10 runs x 276
+epochs of a 2x96 model at about 2-6 s/epoch on one L4 (4 concurrent jobs),
+about 1.5 h on g6.xlarge on-demand (0.8048 USD/h), about USD 1.5 including
+bootstrap (MODEL estimate from the screen-3/4 throughput).
+
+Spend: g6.xlarge on-demand 0.8048 USD/h, 11:36:25-14:50:45 UTC (ledger
+launch and end records), 3.24 h, about **USD 2.61**. Small-model task total:
+batch 1 2.46 + batch 2 2.53 + batch 3 2.61 = **about USD 7.60** (estimated
+from ledger times and list prices).
+
+### Status against the target
+
+Target 96.5% (owner) and >= 93.2% (published clean result at this size,
+SE-adLIF one layer 37.5k parameters, 93.18 +/- 0.74 with a random 20% of the
+training file held out for validation, i.e. not speaker-disjoint): neither is
+met. Best small-model test result: 91.34 +/- 1.80 (5 seeds, speaker-fold CV
+selection, integer-exact).

@@ -1,0 +1,370 @@
+{
+ "label": "SIMULATION (open-source FPGA flow: synthesis + place and route + static timing; no board)",
+ "device": "iCE40UP5K-SG48",
+ "top": "esfa_top_ice40 (esfa_core P=8 + 4x SB_SPRAM256KA weight memory)",
+ "yosys_cells": {
+  "SB_CARRY": 562,
+  "SB_DFF": 135,
+  "SB_DFFE": 1409,
+  "SB_DFFER": 403,
+  "SB_DFFR": 26,
+  "SB_DFFS": 1,
+  "SB_DFFSR": 128,
+  "SB_LUT4": 2826,
+  "SB_RAM40_4K": 8,
+  "SB_SPRAM256KA": 4
+ },
+ "seeds": [
+  {
+   "seed": 1,
+   "fmax_mhz": 22.47,
+   "target_mhz": 20.0,
+   "timing": "PASS",
+   "utilisation": {
+    "ICESTORM_LC": [
+     4454,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     8,
+     30
+    ],
+    "SB_IO": [
+     21,
+     39
+    ],
+    "SB_GB": [
+     7,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     0,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "fmax_mhz": 22.03,
+   "target_mhz": 20.0,
+   "timing": "PASS",
+   "utilisation": {
+    "ICESTORM_LC": [
+     4454,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     8,
+     30
+    ],
+    "SB_IO": [
+     21,
+     39
+    ],
+    "SB_GB": [
+     7,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     0,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "fmax_mhz": 21.97,
+   "target_mhz": 20.0,
+   "timing": "PASS",
+   "utilisation": {
+    "ICESTORM_LC": [
+     4454,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     8,
+     30
+    ],
+    "SB_IO": [
+     21,
+     39
+    ],
+    "SB_GB": [
+     7,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     0,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "fmax_mhz": 22.29,
+   "target_mhz": 20.0,
+   "timing": "PASS",
+   "utilisation": {
+    "ICESTORM_LC": [
+     4454,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     8,
+     30
+    ],
+    "SB_IO": [
+     21,
+     39
+    ],
+    "SB_GB": [
+     7,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     0,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "fmax_mhz": 21.77,
+   "target_mhz": 20.0,
+   "timing": "PASS",
+   "utilisation": {
+    "ICESTORM_LC": [
+     4454,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     8,
+     30
+    ],
+    "SB_IO": [
+     21,
+     39
+    ],
+    "SB_GB": [
+     7,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     0,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     4,
+     4
+    ]
+   }
+  }
+ ],
+ "fmax_mhz_min": 21.77,
+ "fmax_mhz_max": 22.47,
+ "fmax_mhz_mean": 22.106,
+ "all_pass_at_target": true,
+ "tool_versions": [
+  "Yosys 0.68+120 (git sha1 a34d3baae-dirty, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-8-g7c0c1c40)"
+ ],
+ "command": "bash hardware/silicon/flow/ice40.sh <out_dir> 20 '1 2 3 4 5'  (re-run 2026-12-21 after the FDRAIN fix)",
+ "date": "2026-12-21",
+ "rtl_commit": "aea8618 (S_FDRAIN fix)"
+}

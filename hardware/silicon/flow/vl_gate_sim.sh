@@ -11,10 +11,10 @@ STIM=$1; NET=$2; OUT=$3; CLK=$4; VCD=$5; shift 5
 VERILATOR="${VERILATOR:-$ESFA_EDA/env_tools/bin/verilator}"
 mkdir -p "$OUT"
 BIN="$OUT/obj_t$VCD/Vtb_esfa_core"
-if [ ! -x "$BIN" ] || [ "$NET" -nt "$BIN" ]; then
+if [ ! -x "$BIN" ] || [ "$NET" -nt "$BIN" ] || [ "$SIL_DIR/tb/tb_esfa_core.v" -nt "$BIN" ]; then
   bash "$FLOW_DIR/make_cells.sh" "$NET" "$OUT/cells_vl.v" > "$OUT/make_cells.log"
   trace=()
-  if [ "$VCD" = 1 ]; then trace=(--trace --trace-underscore --trace-max-array 4096 --trace-max-width 4096); fi
+  if [ "$VCD" = 1 ]; then trace=(--trace --trace-underscore --trace-depth 2 --trace-max-array 4096 --trace-max-width 4096); fi
   "$VERILATOR" --binary --timing -O3 -j "$(nproc)" --top-module tb_esfa_core \
       -Wno-fatal -Wno-lint -Wno-style -Wno-MULTIDRIVEN -Wno-UNOPTFLAT \
       -DGATE -DCLK_PERIOD_NS=$CLK "${trace[@]}" \

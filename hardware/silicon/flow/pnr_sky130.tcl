@@ -65,8 +65,11 @@ set_global_routing_layer_adjustment met1-met5 0.2
 global_route -guide_file $out/route.guide -congestion_iterations 50 -allow_congestion
 estimate_parasitics -global_routing
 rpt $out/grt_timing.rpt { report_wns; report_tns; report_worst_slack -min }
+write_db $out/grt.odb
+write_verilog $out/esfa_core_grt.v
 set_thread_count [exec nproc]
-detailed_route -output_drc $out/drc.rpt -bottom_routing_layer met1 -top_routing_layer met5 -verbose 0
+detailed_route -guide $out/route.guide -output_drc $out/drc.rpt \
+    -bottom_routing_layer met1 -top_routing_layer met5 -verbose 0
 filler_placement {sky130_fd_sc_hd__fill_8 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_1}
 
 # ---------------------------------------------------------------- extraction / sign-off reports

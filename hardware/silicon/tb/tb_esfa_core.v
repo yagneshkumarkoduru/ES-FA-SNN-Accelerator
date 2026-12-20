@@ -64,6 +64,7 @@ module tb_esfa_core;
     wire [ACC_W-1:0] acc_val;
     wire [3:0]       phase;
 
+    // verilator tracing_on
 `ifdef GATE
     esfa_core dut (
 `else
@@ -77,6 +78,7 @@ module tb_esfa_core;
         .acc_valid(acc_valid), .acc_idx(acc_idx), .acc_val(acc_val),
         .phase(phase));
 
+    // verilator tracing_off
     // bookkeeping
     integer fo, k, sample, cyc, wmr;
     integer phc [0:NPH-1];

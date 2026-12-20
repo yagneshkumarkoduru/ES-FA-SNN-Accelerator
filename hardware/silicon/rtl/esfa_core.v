@@ -410,15 +410,25 @@ module esfa_core #(
                 end
 
                 S_FDRAIN: begin
-                    // last FIRE word has now been written into the spike list
+                    // The last FIRE word is in stage 2 during this cycle: its
+                    // spike-list push (above) lands at the end of this cycle,
+                    // so lst_n does not yet count it. If it is the only word
+                    // that fired, take it from the stage-2 bypass; testing
+                    // lst_n alone skipped its readout synapses (found by the
+                    // full-test-set conformance run, 2026-12-21).
                     r_widx <= {WI_W{1'b0}};
-                    if (lst_n == {LN_W{1'b0}}) begin
+                    if (lst_n == {LN_W{1'b0}} && !(p_op == Q_FIRE && (|lane_spk))) begin
                         state <= S_OLEAK;
                     end else begin
                         state  <= S_OSYN;
                         l_idx  <= {LN_W{1'b0}};
-                        l_word <= lst_word[0];
-                        l_mask <= lst_mask[0];
+                        if (lst_n == {LN_W{1'b0}}) begin
+                            l_word <= p_addr[HA_W-1:0];
+                            l_mask <= lane_spk;
+                        end else begin
+                            l_word <= lst_word[0];
+                            l_mask <= lst_mask[0];
+                        end
                     end
                 end
 

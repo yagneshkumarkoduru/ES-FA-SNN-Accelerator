@@ -29,7 +29,7 @@ Observations that shape the design:
   results rely on.
 * Nobody publishes clean SHD committees.
 
-## 2. In-house design (experiments/shd_sota)
+## 2. Design (experiments/shd_sota; re-implemented published components, see section 4)
 
 * **DA-SNN**: per-synapse learnable delays (Gaussian taps annealed to
   sigma_min, implemented in-house as a causal conv1d over a dense (out, in, D)

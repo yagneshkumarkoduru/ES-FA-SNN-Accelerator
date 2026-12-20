@@ -1,3 +1,8 @@
+"""CORRECTION (2026-12-21): the "novel, this work" labels below are withdrawn. The
+momentum term was never ablated, and the stated motivation (standard adaptation
+cannot track periodic features) is false: the u-w coupling of adLIF / SE-adLIF
+(Baronig et al., Nat. Commun. 16, 5776, 2025) already oscillates. See EVIDENCE.md.
+"""
 """ES-FA SHD v13: RSFA (Resonant Spike-Frequency Adaptation) neuron.
 
 Novel contribution: RSFA extends the SE-adLIF adaptation current with a

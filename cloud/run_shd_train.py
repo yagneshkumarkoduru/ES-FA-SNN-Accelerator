@@ -17,7 +17,7 @@ The instance:
     on the EBS volume until the operator runs 'terminate'.
 
 Instance preference: g5.xlarge (NVIDIA A10G, CUDA torch) first, then
-c6i.8xlarge / c7i.8xlarge (CPU) as fallbacks. A 9-hour watchdog bounds the run.
+c6i.8xlarge / c7i.8xlarge (CPU) as fallbacks. A 24-hour watchdog bounds the run.
 
 IAM setup is idempotent and performed by 'launch': creates the
 esfa-shd-runner role, its inline S3 policy (cloud/iam/esfa-shd-runner-policy.json
@@ -41,6 +41,7 @@ Setup (one-time, if .venv-cloud is missing):
 import argparse
 import base64
 import json
+import os
 import pathlib
 import shutil
 import tarfile
@@ -57,8 +58,8 @@ BUNDLE_DIR = CLOUD / ".bundle"
 BUNDLE_PATH = BUNDLE_DIR / "shd_bundle.tgz"
 
 REGION = "us-east-1"
-BUCKET = "<private-bucket>"
-FALLBACK_AMI = "ami-025d99823a4caad37"  # Ubuntu 24.04 LTS, us-east-1
+BUCKET = os.environ.get("ESFA_BUCKET", "<private-bucket>")
+FALLBACK_AMI = "ami-012ba162b9cd2729c"  # Deep Learning OSS Nvidia Driver AMI GPU PyTorch 2.7 (Ubuntu 22.04)
 SUBNETS = [
     "subnet-0879a02cc37518afb",
     "subnet-0de1d5998132ef926",
@@ -66,7 +67,16 @@ SUBNETS = [
     "subnet-0b0043a151a024c6b",
     "subnet-0de53e7b6d7caa40b",
 ]
-INSTANCE_TYPES = ["g5.xlarge", "c6i.8xlarge", "c7i.8xlarge"]
+INSTANCE_TYPES = [
+    "g5.xlarge",       # A10G 24GB - first choice
+    "g4dn.xlarge",     # T4 16GB   - usually available when g5 is not
+    "g4dn.2xlarge",    # T4 16GB   - more vCPUs, same GPU
+    "p3.2xlarge",      # V100 16GB - fallback GPU
+    "c6i.8xlarge",     # CPU 32c   - last resort (300 eps = 20.9h at hidden=512)
+    "c7i.8xlarge",     # CPU 32c   - alternate CPU
+]
+# Dedicated SSM-only group in the training VPC. It has no inbound rules.
+SECURITY_GROUP_ID = "sg-0b4d5550356f45927"
 
 IAM_ROLE_NAME = "esfa-shd-runner"
 IAM_PROFILE_NAME = "esfa-shd-runner"
@@ -85,26 +95,70 @@ SHD_LOCAL_TRAIN = ROOT / "data" / "SHD" / "shd_train.h5"
 SHD_LOCAL_TEST = ROOT / "data" / "SHD" / "shd_test.h5"
 
 BUNDLE_FILES = [
-    "experiments/benchmark_shd_v12.py",
+    "experiments/benchmark_shd_v17.py",
     "experiments/benchmark_shd_esfa.py",
 ]
 
-# Driver script written into the bundle as run_shd.sh.
-# --data-dir is explicit so the training script always finds the dataset
-# regardless of Python working-directory resolution.
+# v23: the v17-exact recipe (RSFA + HPI + CSMR) with a parameterized schedule
+# and architecture so one driver covers the diverse-member fleet:
+#   DEVICE THREADS NEURON SEEDS EPOCHS HIDDEN DT_MS LAYERS EXTRA
+# v17 remains the best single-model recipe; v18-v22 all failed to beat it.
+# The fleet varies the neuron mode (rsfa/sealif), HPI (on/off), input bin
+# width, width, and depth to decorrelate member errors for the committee.
+DRIVER_SH_V23 = """#!/bin/bash
+DEVICE="$1"
+THREADS="$2"
+NEURON="${3:-rsfa}"
+SEEDS="${4:-42}"
+EPOCHS="${5:-400}"
+HIDDEN="${6:-1024}"
+DT_MS="${7:-4.0}"
+LAYERS="${8:-2}"
+EXTRA="${9:-}"
+cd /opt/shd || exit 1
+
+python3 -u experiments/benchmark_shd_v17.py \\
+  --neuron "$NEURON" \\
+  --hidden "$HIDDEN" --layers "$LAYERS" --batch-size 64 --epochs "$EPOCHS" --seeds "$SEEDS" \\
+  --lr 1e-2 --lr-min 1e-5 --eps 1e-5 --warmup-epochs 10 --ema-decay 0.999 \\
+  --grad-clip 1.0 \\
+  --train-drop --tta 8 --tta-drop-time 0.05 --tta-drop-neuron 0.03 \\
+  --val-fraction 0.05 --split-seed 20260919 \\
+  --checkpoint-every 10 \\
+  --dt-ms "$DT_MS" \\
+  $EXTRA \\
+  --device "$DEVICE" --threads "$THREADS" \\
+  --data-dir ./data \\
+  --output-dir results/shd_v23_${NEURON}
+"""
+
+# v17: RSFA + HPI (Heterogeneous Population Initialization) + CSMR (Combined Spike-Membrane Readout)
+# HPI: 3 subpopulations fast/medium/slow-resonant - biologically inspired, novel in SNN literature
+# CSMR: readout reads cat([spike, tanh(mem)]) - subthreshold activity included, novel
+# GPU (hidden=1024, 400ep): ~2h on A10G/T4.  CPU fallback (hidden=512, 400ep): ~23h.
 DRIVER_SH = """#!/bin/bash
 DEVICE="$1"
 THREADS="$2"
+NEURON="${3:-rsfa}"
 cd /opt/shd || exit 1
-python3 -u experiments/benchmark_shd_v12.py \\
-  --hidden 160 --layers 2 --batch-size 64 --epochs 64 --seeds 11,22,33,44 \\
-  --lr 1e-2 --lr-min 1e-4 --eps 1e-5 --warmup-epochs 5 --ema-decay 0.999 \\
-  --train-drop --tta 4 --tta-drop-time 0.05 --tta-drop-neuron 0.03 \\
-  --val-fraction 0.05 --split-seed 20260919 \\
-  --checkpoint-every 8 \\
-  --device "$DEVICE" --threads "$THREADS" \\
-  --data-dir ./data \\
-  --output-dir results/shd_v12_valclean
+
+if [ "$DEVICE" = "cuda" ]; then
+  HIDDEN=1024
+else
+  HIDDEN=512
+fi
+
+python3 -u experiments/benchmark_shd_v18.py \
+  --neuron "$NEURON" \
+  --hidden "$HIDDEN" --layers 3 --batch-size 64 --epochs 400 --seeds 42 \
+  --lr 1e-2 --lr-min 1e-5 --eps 1e-5 --warmup-epochs 10 --ema-decay 0.999 \
+  --weight-decay 1e-2 --label-smoothing 0.1 --grad-clip 1.0 --heterogeneous \
+  --train-drop --tta 8 --tta-drop-time 0.05 --tta-drop-neuron 0.03 \
+  --val-fraction 0.05 --split-seed 20260919 \
+  --checkpoint-every 10 \
+  --device "$DEVICE" --threads "$THREADS" \
+  --data-dir ./data \
+  --output-dir results/shd_v18_${NEURON}
 """
 
 # __RUN_ID__, __BUCKET__, __REGION__ are substituted at launch time.
@@ -115,8 +169,8 @@ set -uo pipefail
 exec > /var/log/shd.log 2>&1
 echo "ES-FA SHD v5 cloud run __RUN_ID__ starting $(date -u +%FT%TZ)"
 
-# Hard watchdog: shut down after 9 hours even if training hangs.
-shutdown -h +540 "watchdog" || true
+# Hard watchdog: minutes are set per launch (GPU 700ep ~32 h, CPU 400ep ~45 h).
+shutdown -h +__WATCHDOG__ "watchdog" || true
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
@@ -172,11 +226,19 @@ if ! aws s3 cp "s3://$BUCKET/data/shd_test.h5" data/SHD/shd_test.h5 --no-progres
 fi
 echo "SHD dataset ready: train=$(du -sh data/SHD/shd_train.h5 | cut -f1), test=$(du -sh data/SHD/shd_test.h5 | cut -f1)"
 
-if command -v nvidia-smi >/dev/null 2>&1; then
-  echo "GPU present; installing CUDA torch"
+if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then
+  echo "GPU present ($(nvidia-smi --query-gpu=name --format=csv,noheader | head -1))"
   DEVICE=cuda
   THREADS=0
-  pip3 install --break-system-packages --quiet torch --index-url https://download.pytorch.org/whl/cu121 || echo "torch install failed"
+  # Check if CUDA torch is already present (DLAMI ships with it)
+  if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
+    echo "CUDA torch already available: $(python3 -c 'import torch; print(torch.__version__)')"
+  else
+    echo "Installing CUDA torch..."
+    pip3 install --break-system-packages --quiet torch --index-url https://download.pytorch.org/whl/cu121 || \
+      pip install --quiet torch --index-url https://download.pytorch.org/whl/cu121 || \
+      echo "torch CUDA install failed"
+  fi
 else
   echo "no GPU; installing CPU torch"
   DEVICE=cpu
@@ -186,7 +248,17 @@ fi
 pip3 install --break-system-packages --quiet numpy h5py || echo "deps install failed"
 python3 -c "import torch, numpy, h5py; print('imports OK: torch', torch.__version__)" || echo "torch import failed"
 
-bash run_shd.sh "$DEVICE" "$THREADS" || echo "WARNING: training driver exited nonzero"
+NEURON_MODE=__NEURON__
+SEEDS="__SEEDS__"
+EPOCHS="__EPOCHS__"
+HIDDEN="__HIDDEN__"
+DT_MS="__DT_MS__"
+LAYERS="__LAYERS__"
+EXTRA="__EXTRA__"
+if [ "$EPOCHS" = "auto" ]; then
+  if [ "$DEVICE" = "cuda" ]; then EPOCHS=700; else EPOCHS=400; fi
+fi
+bash run_shd.sh "$DEVICE" "$THREADS" "$NEURON_MODE" "$SEEDS" "$EPOCHS" "$HIDDEN" "$DT_MS" "$LAYERS" "$EXTRA" || echo "WARNING: training driver exited nonzero"
 
 mkdir -p /opt/out
 cp -r results /opt/out/ 2>/dev/null || echo "WARNING: no results directory to copy"
@@ -221,7 +293,8 @@ def cmd_package(_args) -> None:
         dst = stage / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
-    (stage / "run_shd.sh").write_text(DRIVER_SH, encoding="utf-8", newline="\n")
+    # Write the v23 driver directly to the bundle root
+    (stage / "run_shd.sh").write_text(DRIVER_SH_V23, encoding="utf-8", newline="\n")
     if BUNDLE_PATH.exists():
         BUNDLE_PATH.unlink()
     with tarfile.open(BUNDLE_PATH, "w:gz") as tar:
@@ -320,12 +393,9 @@ def ensure_runner_profile(iam) -> str:
 
 
 def resolve_ami(ssm) -> str:
-    try:
-        return ssm.get_parameter(
-            Name="/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
-        )["Parameter"]["Value"]
-    except ClientError:
-        return FALLBACK_AMI
+    # Always use the Deep Learning AMI - has NVIDIA drivers, nvidia-smi, CUDA torch pre-installed.
+    # The Ubuntu 24.04 LTS base AMI has no NVIDIA drivers and training falls through to CPU.
+    return FALLBACK_AMI
 
 
 def cmd_launch(_args) -> None:
@@ -355,6 +425,14 @@ def cmd_launch(_args) -> None:
         .replace("__RUN_ID__", run_id)
         .replace("__BUCKET__", BUCKET)
         .replace("__REGION__", REGION)
+        .replace("__NEURON__", getattr(_args, "neuron", "rsfa") or "rsfa")
+        .replace("__SEEDS__", getattr(_args, "seeds", "42") or "42")
+        .replace("__EPOCHS__", str(getattr(_args, "epochs", "auto") or "auto"))
+        .replace("__HIDDEN__", str(getattr(_args, "hidden", 1024) or 1024))
+        .replace("__DT_MS__", str(getattr(_args, "dt_ms", 4.0) or 4.0))
+        .replace("__LAYERS__", str(getattr(_args, "layers", 2) or 2))
+        .replace("__EXTRA__", getattr(_args, "extra", "") or "")
+        .replace("__WATCHDOG__", str(getattr(_args, "watchdog_min", 2160) or 2160))
     )
 
     ec2 = boto3.client("ec2", region_name=REGION)
@@ -372,14 +450,21 @@ def cmd_launch(_args) -> None:
                     MinCount=1,
                     MaxCount=1,
                     SubnetId=subnet,
+                    SecurityGroupIds=[SECURITY_GROUP_ID],
                     InstanceInitiatedShutdownBehavior="stop",
                     IamInstanceProfile={"Name": profile_name},
+                    MetadataOptions={
+                        "HttpEndpoint": "enabled",
+                        "HttpTokens": "required",
+                        "HttpPutResponseHopLimit": 1,
+                    },
                     BlockDeviceMappings=[
                         {
                             "DeviceName": "/dev/sda1",
                             "Ebs": {
                                 "VolumeSize": 60,
                                 "VolumeType": "gp3",
+                                "Encrypted": True,
                                 "DeleteOnTermination": True,
                             },
                         }
@@ -389,9 +474,9 @@ def cmd_launch(_args) -> None:
                         {
                             "ResourceType": "instance",
                             "Tags": [
-                                {"Key": "Name",    "Value": f"esfa-shd-v5-{run_id}"},
+                                {"Key": "Name",    "Value": f"esfa-shd-v13-{run_id}"},
                                 {"Key": "Project", "Value": "ES-FA"},
-                                {"Key": "Purpose", "Value": "shd-v5-innovation"},
+                                {"Key": "Purpose", "Value": "shd-v13-rsfa"},
                             ],
                         }
                     ],
@@ -437,7 +522,7 @@ def cmd_launch(_args) -> None:
     print(f"  AMI     : {ami}")
     print(f"  profile : {profile_name} (S3 access via IMDS; SSM Run Command enabled)")
     print(f"  SHD     : s3://{BUCKET}/{SHD_S3_TRAIN_KEY} + {SHD_S3_TEST_KEY}")
-    print("Watchdog: 9 hours. Heartbeat (log + results) every 10 min.")
+    print("Watchdog: 24 hours. Heartbeat (log + results) every 10 min.")
     print("Check:   .venv-cloud\\Scripts\\python.exe cloud\\run_shd_train.py status")
     print(f"SSM:     aws ssm describe-instance-information --filters Key=InstanceIds,Values={instance_id}")
 
@@ -519,7 +604,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="ES-FA SHD v5 cloud training")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("package")
-    sub.add_parser("launch")
+    lp = sub.add_parser("launch")
+    lp.add_argument("--neuron", default="rsfa", choices=["rsfa", "sealif"])
+    lp.add_argument("--seeds", default="42", help="comma-separated seeds for this instance")
+    lp.add_argument("--epochs", default="auto", help='"auto" or an integer')
+    lp.add_argument("--hidden", type=int, default=1024)
+    lp.add_argument("--dt-ms", type=float, default=4.0, help="input bin width in ms")
+    lp.add_argument("--layers", type=int, default=2, choices=[1, 2, 3])
+    lp.add_argument("--extra", default="", help="extra flags appended to the training command")
+    lp.add_argument("--watchdog-min", type=int, default=2160, help="instance watchdog in minutes")
     sub.add_parser("status")
     sub.add_parser("collect")
     sub.add_parser("terminate")

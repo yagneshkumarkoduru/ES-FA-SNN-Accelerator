@@ -784,11 +784,55 @@ Findings:
   (evaluator change), cutting the sweep from an estimated 40 GPU-hours to
   about 1.5 hours.
 
+## Correction (2026-12-21)
+
+The 94.61% reading below is the maximum over 8 seeds of the 512x2 v17
+recipe under the fixed final-epoch rule; the seed mean is 92.56% +/- 1.10
+(all 63 September/October runs indexed in `results/shd_legacy/` on branch
+research/esfa-sota). It must not be quoted as a single-model result. The
+SRNN reference is 90.4% (Yin et al. 2021), not 92.45%.
+
+## Recovered cloud runs (2026-12-02): best seed 94.61 percent (not a result; see the 2026-12-21 note)
+
+Twenty finished SHD runs had uploaded results to the project's S3 run bucket
+but were never copied into this repository. Their console logs and result
+JSON were recovered read-only into `results/s3_recovered/` (see the README
+there). Checkpoints stayed in S3. No new training was run.
+
+| Readout (official SHD test split), run 20261008-160721 seed 42, 512x2, 400 epochs | Accuracy |
+|---|---|
+| Final epoch, EMA + TTA8 (same fixed protocol as the 93.95% figure) | **94.61%** |
+| Final epoch, raw weights | 94.39% |
+| Final epoch, EMA | 94.21% |
+| Final epoch, EMA, int16 | 94.17% |
+| Checkpoint picked on the validation split (epoch 284) | 92.67% |
+
+Caveats:
+- This is the best seed under the fixed protocol, not a seed mean. Other
+  recovered runs with the same protocol finished lower, for example
+  20261008-160131 seed 42 at 93.11%, 20261008-160822 seed 123 at 92.89% and
+  20261008-163201 seed 42 at 91.87% (EMA+TTA8).
+- The validation-picked checkpoint is lower (92.67%) because the 5% validation
+  split comes from training speakers and saturates near 100%; it does not track
+  test accuracy on new speakers.
+- Run 20261001-182007 seed 999 touches 95.14% test at epoch 460. That is a
+  per-epoch test peak, so it is chosen on test and is not a valid claim; the
+  same run finishes at 92.67% EMA+TTA8.
+- Nothing in the recovered runs reaches 96% test accuracy. Values of 96% and
+  above in these files are validation-split accuracy, training accuracy or
+  `elapsed_s` (seconds per epoch).
+
 ## Known issues
 
-1. **SHD accuracy (updated 2026-11-14, mixed-width committee campaign):**
-   best measured single member is seed 271 (RSFA + HPI + CSMR, 400 epochs,
-   1024x2) at 93.90% EMA / 93.95% EMA+TTA8. Best committee is the selected
+1. **SHD accuracy (updated 2026-12-21):** the reference results are the
+   speaker-disjoint ones on branch research/esfa-sota (`EVIDENCE.md` there,
+   `paper/main.pdf`). In this branch, the fixed final-epoch rule gives
+   92.56% +/- 1.10 over 8 seeds for the 512x2 v17 recipe (maximum 94.61%,
+   seed 42 of run 20261008-160721) and 93.12% +/- 0.73 over 5 seeds for
+   1024x2; the recipes were developed while reading the test file, so none of
+   these, and no single best seed, is a clean result. Best
+   committee member is seed 271 (1024x2) at 93.90% EMA / 93.95% EMA+TTA8.
+   Best committee is the selected
    mixed-width top-5 (seeds 42, 271, 2026 at 1024x2 plus seeds 271, 777 at
    512x2) with temporal-warp TTA at **95.27%** single draw and **95.16%
    +/- 0.07pp** over 10 plain-committee draws; the conservative no-selection

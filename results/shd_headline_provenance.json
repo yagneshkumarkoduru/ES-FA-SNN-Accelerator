@@ -1,11 +1,30 @@
 {
   "description": "Provenance index for the SHD accuracy figures quoted in README/EVIDENCE and on the portfolio site. Each entry names the original artifact (committed as produced by the run), the field that carries the number, and what is and is not recorded.",
   "class": "SIMULATION (training and evaluation on the real Spiking Heidelberg Digits test split; no hardware)",
-  "indexed_on": "2026-12-01",
+  "indexed_on": "2026-12-02",
   "dataset": "Spiking Heidelberg Digits (SHD), 20 classes, official test split",
   "entries": [
     {
-      "claim": "Best single model, seed 271, EMA weights + 8-copy event-drop TTA",
+      "claim": "Maximum over 8 seeds of the 512x2 v17 recipe, seed 42, final epoch, EMA weights + 8-copy event-drop TTA (fixed final-epoch rule; seed mean 92.56 +/- 1.10; recipe developed on the test file, so NOT a clean result)",
+      "value_pct": 94.61,
+      "artifact": "results/s3_recovered/20261008-160721/shd_results.zip/results/shd_v23_rsfa/seed_42.json",
+      "field": "tta_test_acc",
+      "also_in_artifact": {
+        "final_test_acc": 0.9439,
+        "ema_test_acc": 0.9421,
+        "int16_test_acc": 0.9417,
+        "best_test_acc_val_selected": 0.9267,
+        "best_epoch": 284,
+        "seed": 42,
+        "selection": "val"
+      },
+      "run_id": "20261008-160721",
+      "recipe": "v17 recipe (RSFA + HPI + CSMR), hidden 512 x 2, 400 epochs, T=250 @ 4 ms, EMA 0.999, TTA 8 (config line in shd_console.log)",
+      "source": "recovered 2026-12-02 from the project's S3 run bucket (results zip JSON members and console log)",
+      "sha256_lf": "efca6855110253d8467333e43664bc711a289b546984936af25910922938c1c2"
+    },
+    {
+      "claim": "Best committee member (1024x2), seed 271, EMA weights + 8-copy event-drop TTA",
       "value_pct": 93.95,
       "artifact": "results/committee_members_1024/run_20261002-084838/results/shd_v23_rsfa/seed_271.json",
       "field": "tta_test_acc",

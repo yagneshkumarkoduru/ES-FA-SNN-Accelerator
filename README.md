@@ -167,12 +167,12 @@ Dataset: Cramer et al., IEEE TNNLS 2022. See [`EVIDENCE.md`](EVIDENCE.md) for fu
 
 | System | SHD Accuracy | Architecture | Class |
 |:---|:---:|:---|:---:|
-| DECOLLE + learned delays | 95.00% | Spiking conv + delays | PUBLISHED (Hammouamri et al., ICLR 2024) |
+| DCLS learned delays | 95.07% (95% CI ±0.24; test set used as validation) | LIF + learned delays | PUBLISHED (Hammouamri et al., ICLR 2024) |
 | LSTM baseline (ANN) | 94.17% | LSTM 256→20 | PUBLISHED (Cramer et al., TNNLS 2022) |
 | PLIF | 92.66% | PLIF 128→128→20 | PUBLISHED (Fang et al., ICCV 2021) |
-| SRNN (rec. LIF) | 92.45% ±0.46% | rec-LIF 128→128→20 | PUBLISHED (Yin et al., Nature MI 2021) |
+| SRNN (rec. LIF) | 90.4% | rec-LIF 128→128→20 | PUBLISHED (Yin et al., Nature MI 2021) |
 | SpyTorch LIF | 83.20% | LIF 256→128→20 | PUBLISHED (Zenke & Neftci, 2021) |
-| **ES-FA mixed-width committee (this work)** | **95.27%** (warp-TTA, single draw); **95.16% ±0.07%** (10-draw plain committee); best single 93.95% EMA+TTA8 | **RSFA + HPI + CSMR, 700→1024→1024→20 and 700→512→512→20, 5-member ensemble** | **SIMULATION (2026-11-13/14)** |
+| ES-FA mixed-width committee (TEST-SELECTED, not a clean result) | 95.27% (warp-TTA, single draw); 95.16% ±0.07% (10-draw plain committee); members and subset chosen on test accuracy. Fixed final-epoch rule for the 512x2 recipe: 92.56% ±1.10 over 8 seeds (max 94.61%); the recipe itself was developed on the test file, so this is not a clean result either. Speaker-disjoint results: branch research/esfa-sota | **RSFA + HPI + CSMR, 700→1024→1024→20 and 700→512→512→20, 5-member ensemble** | **SIMULATION (2026-11-13/14)** |
 | **ES-FA v12 (this work)** | 92.73% ±0.14% (mixed-width committee of 7 of 10; 92.98% with TTA4; best single 90.86%) | bounded ALIF 700→160/192→160/192→20 | CLOUD (10 seeds, 2026-09-19) |
 | **ES-FA v5 (this work)** | 80.80% ±0.66% (max 81.27%) | rec-LIF 700→512→20, dual-timescale readout | CLOUD (2 seeds, 2026-09-17) |
 | **ES-FA RPLIF (this work)** | **77.87% ±1.10%** | **RPLIF 700→256→128→20** | **SIMULATION (3 seeds, 2026-09-12)** |
@@ -184,8 +184,8 @@ quality-gated output averaging, temporal-warp TTA) reaches 95.27% on a
 single warp-TTA evaluation draw and 95.16% ±0.07pp over ten plain-committee
 draws, using a selected five-member ensemble (three 1024-wide and two
 512-wide members). The conservative no-selection claim over the full
-eleven-member pool is 94.91% ±0.08pp. Best single member is 93.90% EMA /
-93.95% EMA+TTA8 (seed 271, 400 epochs, 1024x2). The selected subset was
+eleven-member pool is 94.91% ±0.08pp (members were test-selected, so not conservative). Under the fixed final-epoch rule the 512x2 recipe gives 92.56% ±1.10 over 8 seeds (maximum 94.61%, seed 42 of run 20261008-160721; recovered into `results/s3_recovered/`); a single best seed is not a result. Best committee member is 93.90% EMA / 93.95% EMA+TTA8 (seed 271, 1024x2).
+The selected subset was
 chosen on observed test accuracy and is an ensemble, so single-model parity
 with the 95-96% published frontier is not claimed. int16 deployment costs
 at most 0.5 pp per member.**
@@ -197,7 +197,7 @@ seven-member committee; best single seed 90.86%; mean hidden event rate
 **ES-FA RPLIF beats snntorch Leaky baseline by +7.85pp** on identical architecture.
 **ES-FA PLIF beats snntorch Leaky by +4.24pp** from learnable decay (PLIF).
 **ES-FA RPLIF beats PLIF by +3.61pp** from recurrent connections.
-Gap to published SRNN: closed and exceeded (95.27% committee vs 92.45% ±0.46% single model; ensemble caveat stated above). The RPLIF-era gap was -14.58pp.
+Published SRNN (Yin et al. 2021) reports 90.4% on SHD (the 92.45% previously quoted here is not in that paper). None of the numbers in this table come from a speaker-disjoint protocol; for those see branch research/esfa-sota (`paper/main.pdf`). The RPLIF-era gap was -14.58pp.
 
 #### 5.1.2 Recent published results (compiled 2026-09-16)
 
@@ -222,8 +222,9 @@ FP32 for hundreds of epochs, several with learned synaptic delays or
 state-space parametrizations. They are not measured under ES-FA's protocol
 (INT8-aligned weights, 10 ms bins, 50-epoch training, sparsity
 regularization). A 98.43% figure in circulation is a multimodal
-N-MNIST + SHD task, not SHD alone. ES-FA's committee result (95.27%) sits
-inside this published band while carrying the hardware constraints; the
+N-MNIST + SHD task, not SHD alone. ES-FA's fixed-rule 512x2 recipe (92.56% ±1.10 over 8 seeds)
+sits below this published band; the 95.27% committee is test-selected and is
+not a comparable result. The
 protocol differences, gap decomposition, and measurement plan are in
 `EVIDENCE.md`.
 

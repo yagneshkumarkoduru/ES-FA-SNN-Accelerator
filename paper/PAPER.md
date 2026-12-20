@@ -29,7 +29,9 @@ derivation's prediction that channel warping is redundant is refuted
 bit-exact integer model (91.34 +/- 1.80%), an event-driven core that fits an
 iCE40UP5K FPGA and matches its integer reference on all 2,264 test inputs,
 and, in an appendix, an exact gate between event-driven and delta execution
-of spiking attention.
+of spiking attention, which saves 1.21-1.37 times the operations of the
+better fixed policy on SHD but only 1.01-1.08 times on released
+event-camera convolutional networks.
 
 ## 1 Introduction
 
@@ -88,7 +90,8 @@ motivation for SNNs on this task is low-power hardware.
    the core do not yet implement the same neuron; we state the gap.
 
 Appendix B adds a separate, incremental result on executing a trained
-spiking-attention network exactly with fewer operations.
+spiking-attention network exactly with fewer operations; the saving is task-dependent and largely vanishes on released
+event-camera networks.
 
 ## 2 Related work
 
@@ -518,7 +521,7 @@ completeness and are not results of this paper.
 ## Appendix B: gated event/delta execution of spiking attention
 
 The text of this appendix is `paper/sgfa_section.md` (copied unchanged from
-the SpikeGated-FlashAttention repository, commit 98934fa).
+the SpikeGated-FlashAttention repository, commit b185160).
 
 ## References
 

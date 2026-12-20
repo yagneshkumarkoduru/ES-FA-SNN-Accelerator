@@ -24,7 +24,9 @@ popcounts known before the component runs. (ii) The exact delta update of
 causal windowed spiking self-attention (scores and outputs), which combines
 the change of the query with the slide of the key window. (iii) A measurement
 of both on nine trained five-seed models, in executed accumulates and in
-single-core CPU time with the decision cost charged. The network that is
+single-core CPU time with the decision cost charged, and a test beyond SHD on
+four released, trained convolutional SNNs for event-camera data (see "Beyond
+SHD"), which bounds where the gate pays. The network that is
 executed (Spikformer-style self-attention, adaptive LIF neurons, training
 recipe) consists of published components and is reported as a re-tuned
 baseline, not as our method.
@@ -92,8 +94,9 @@ rate (peak 2e-3), batch 128, 120 epochs (80 in study 1), label smoothing 0.1,
 weight decay 0.05, spike dropout 0.2, channel-shift, time-stretch and
 channel-drop augmentation (Nowotny et al. 2025). Core: SSA (above) or SDSA (Yao
 et al. 2023). Headline model: 158,484 parameters. Training on AWS g4dn.xlarge
-(NVIDIA T4); total cloud cost of all SG-FA runs about USD 6.8 (13.0
-instance-hours, estimated from the run ledger at list prices).
+(NVIDIA T4); total cloud cost of all SG-FA runs, including the inference-only
+test beyond SHD (USD 0.39), about USD 7.2 (14.5 instance-hours, estimated from
+the run ledger at list or launch spot prices).
 
 ## Results
 
@@ -187,6 +190,78 @@ accumulates by 1.3 % at weight 0.5 with accuracy inside the seed spread, and by
 trades accuracy for operations (1.86x fewer at -0.9 pp validation) and was
 rejected by the selection rule fixed in advance.
 
+## Beyond SHD: released convolutional SNNs on event-camera data
+
+To test the gate on networks we did not train, we applied it, inference only,
+to the checkpoints released by the authors of SEW-ResNet (Fang et al. 2021):
+three DVS128 Gesture models (Amir et al. 2017; SEW-ResNet with ADD connections,
+a plain spiking CNN and a spiking ResNet; seven 32-channel blocks, 130,426
+parameters, last-epoch checkpoints) and their CIFAR10-DVS SEW-ResNet (Li et al.
+2017; 1.19 M parameters; the only released CIFAR10-DVS checkpoint, selected by
+its authors at maximum test accuracy). All four run T = 16 steps on
+2 x 128 x 128 event frames, integrated with SpikingJelly (Fang et al. 2023) from
+the official dataset releases. We re-implemented the networks in plain PyTorch
+with state-dict-compatible names (the original code depends on a compiled
+extension that no longer builds) and loaded the weights without executing
+pickled code. The re-implementation reproduces the test accuracy logged by the
+authors for the same checkpoints exactly on DVS128 Gesture (96.88, 90.63 and
+89.24 % on 288 test samples) and within 0.2 pp on CIFAR10-DVS (74.6 against
+74.4 % on 1000 samples), which checks the model and the data pipeline. Accuracy
+is not a result here; the networks are theirs. Counting follows the Method
+section: a nonzero (event) or changed (delta) input element of a convolution
+costs one accumulate per output it reaches (output channels times in-bounds
+kernel taps). Table 3 also reports the best fixed mode per layer, chosen with
+hindsight, which separates the value of deciding per step from that of deciding
+per layer.
+
+Table 3. Executed accumulates per test sample (millions) of released, trained
+SNNs; reduction by the gate against each fixed policy and against the best
+fixed mode per layer (vs layer). Accuracy: ours (re-implementation) / logged by
+the checkpoint's authors. The SHD row is the headline model of Table 1.
+
+| Model (data) | Acc. (%) | Event | Delta | Gated | vs event | vs delta | vs layer |
+|---|---|---|---|---|---|---|---|
+| SEW-ResNet ADD (Gesture) | 96.88 / 96.88 | 234.5 | 307.2 | 221.2 | 1.06x | 1.39x | 1.05x |
+| Plain SNN (Gesture) | 90.63 / 90.63 | 231.3 | 312.0 | 223.2 | 1.04x | 1.40x | 1.04x |
+| Spiking ResNet (Gesture) | 89.24 / 89.24 | 192.3 | 248.1 | 178.1 | 1.08x | 1.39x | 1.08x |
+| SEW-ResNet ADD (CIFAR10-DVS) | 74.6 / 74.4 | 840.4 | 1326.8 | 834.6 | 1.01x | 1.59x | 1.00x |
+| SSA adLIF (SHD, study 4) | 93.90 | 2.340 | 1.969 | 1.592 | 1.47x | 1.24x | 1.19x |
+
+![Figure 4](figures/sgfa_beyond.png)
+
+Figure 4. Reduction of executed accumulates by the gate against always-delta
+(circles), event-driven (squares) and the best fixed mode per layer
+(triangles).
+
+The result bounds the claim. On the event-camera networks the better fixed
+policy is event-driven execution, not delta: in the high-resolution layers,
+which dominate the cost, spikes are sparse (2 to 7 % of inputs) and not
+temporally persistent, so the change density exceeds the spike density by a
+factor of about 1.2 to 1.8, as expected from the 2r(1 - r) argument. Delta wins
+mainly in some deep, low-resolution layers, where up to 90 % of inputs are
+active, and these layers carry few accumulates. The gate therefore saves 1.39x
+to 1.59x against always-delta but only 1.01x to 1.08x against event-driven
+execution, and almost all of that is a per-layer choice (the per-step decision
+adds 0 to 8 %). On SHD, by contrast, the per-step decision is worth 1.16x to
+1.21x over the best fixed mode per layer across the nine final models. The
+gate's guarantee is that it is never worse than the better fixed policy in
+executed accumulates; how much it gains depends on how often the cheaper mode
+changes from step to step.
+
+In single-core CPU time (C, the first 16 Gesture or 4 CIFAR10-DVS test samples,
+all layers, outputs checked against a direct convolution to a relative error of
+3e-6), the gated execution of these convolutional networks was slower than
+event-driven execution: 60.9 against 40.9 ms per sample for SEW-ResNet on
+Gesture (0.67x; 0.64x to 0.67x over the three Gesture models) and 206.0 against
+166.9 ms on CIFAR10-DVS (0.81x), while still faster than always-delta on
+CIFAR10-DVS (1.16x). Our benchmark computes the two counts by an extra pass over
+the integer activation map, which at 2 to 3 % density costs about as much as
+the sparse accumulation it is meant to save. The SHD linear layers used
+bit-packed spikes and hardware popcounts, where the decision is cheap (Table
+2). A deployable gate needs the counts for free, for example produced by the
+neuron update that writes the spikes; we did not measure such an
+implementation.
+
 ## Relation to prior work and novelty
 
 Delta execution of linear layers on activation changes is established: delta
@@ -208,20 +283,25 @@ event-driven and delta execution of spiking layers, nor an exact delta update
 of causal windowed spiking self-attention (search of 2026-12-21; absence from a
 search is not proof). Verdict: incremental. Both modes and their break-even
 point are known, and the gate is the natural rule once both costs are
-available; its value here is a measured 1.21x to 1.37x saving over the stronger
-of the two fixed policies at identical outputs. The project name
+available; its value is a measured 1.21x to 1.37x saving over the stronger of
+the two fixed policies at identical outputs on the SHD spiking-attention
+models, falling to 1.01x to 1.08x on released convolutional SNNs for
+event-camera data. The project name
 (SpikeGated-FlashAttention) is historical; there is no IO-aware tiling as in
 FlashAttention (Dao et al. 2022).
 
 ## Limitations
 
-The gate was measured on one task (SHD) and one architecture family with a
-single attention block; generality to multi-step DVS or longer-sequence spiking
-transformers is untested. Several widely used spiking transformers on static
-images run a single time step, where a step-to-step gate does not apply. Savings
-are counted in accumulates and single-core CPU time for the linear components;
-there is no GPU, FPGA or silicon measurement, held-state memory cost is charged
-only in the CPU benchmark, and the SSA core's count is an oracle. The network's
+The gate pays substantially only where the cheaper mode changes from step to
+step, as on the SHD attention models; on the released event-camera
+convolutional networks it is within 8 % of the better fixed policy and, with our
+scan-based decision, slower on a CPU. Spiking transformers with released
+multi-step checkpoints on event data were not available to us, and several
+widely used spiking transformers on static images run a single time step, where
+a step-to-step gate does not apply. Savings are counted in accumulates and
+single-core CPU time; there is no GPU, FPGA or silicon measurement, held-state
+memory cost is charged only in the CPU benchmarks, and the SSA core's count is
+an oracle. The network's
 accuracy is not a contribution: it ties SE-adLIF's held-out-validation number
 (93.79 +/- 0.76 %, random 20 % validation split, 0.45 M parameters; Baronig et
 al. 2025) and is below SpikCommander (95.88 +/- 0.39 % over five seeds without
@@ -239,7 +319,11 @@ validation accuracy.
 - Cramer, B., Stradmann, Y., Schemmel, J., Zenke, F. The Heidelberg Spiking Data Sets for the Systematic Evaluation of Spiking Neural Networks. IEEE TNNLS 33(7):2744-2757, 2022. doi:10.1109/TNNLS.2020.3044364.
 - Dao, T., Fu, D. Y., Ermon, S., Rudra, A., Re, C. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. NeurIPS 2022. arXiv:2205.14135.
 - Dutson, M., Li, Y., Gupta, M. Eventful Transformers: Leveraging Temporal Redundancy in Vision Transformers. ICCV 2023. arXiv:2308.13494.
+- Amir, A., Taba, B., Berg, D., Melano, T., McKinstry, J., Di Nolfo, C., Nayak, T., Andreopoulos, A., Garreau, G., Mendoza, M., Kusnitz, J., Debole, M., Esser, S., Delbruck, T., Flickner, M., Modha, D. A Low Power, Fully Event-Based Gesture Recognition System. CVPR 2017, 7388-7397. doi:10.1109/CVPR.2017.781.
+- Fang, W., Yu, Z., Chen, Y., Huang, T., Masquelier, T., Tian, Y. Deep Residual Learning in Spiking Neural Networks. NeurIPS 2021. arXiv:2102.04159. Checkpoints: figshare 14752998.
+- Fang, W., Chen, Y., Ding, J., Yu, Z., Masquelier, T., Chen, D., Huang, L., Zhou, H., Li, G., Tian, Y. SpikingJelly: An open-source machine learning infrastructure platform for spike-based intelligence. Science Advances 9(40):eadi1480, 2023. doi:10.1126/sciadv.adi1480.
 - Hammouamri, I., Khalfaoui-Hassani, I., Masquelier, T. Learning Delays in Spiking Neural Networks using Dilated Convolutions with Learnable Spacings. ICLR 2024. arXiv:2306.17670.
+- Li, H., Liu, H., Ji, X., Li, G., Shi, L. CIFAR10-DVS: An Event-Stream Dataset for Object Classification. Frontiers in Neuroscience 11:309, 2017. doi:10.3389/fnins.2017.00309.
 - Neftci, E. O., Mostafa, H., Zenke, F. Surrogate Gradient Learning in Spiking Neural Networks. IEEE Signal Processing Magazine 36(6):51-63, 2019. doi:10.1109/MSP.2019.2931595.
 - Neil, D., Lee, J. H., Delbruck, T., Liu, S.-C. Delta Networks for Optimized Recurrent Network Computation. ICML 2017, PMLR 70:2584-2593. arXiv:1612.05571.
 - Nowotny, T., Turner, J. P., Knight, J. C. Loss shaping enhances exact gradient learning with Eventprop in spiking neural networks. Neuromorphic Computing and Engineering 5(1):014001, 2025. doi:10.1088/2634-4386/ada852.

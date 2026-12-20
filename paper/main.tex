@@ -41,7 +41,9 @@ prediction that channel warping is redundant is refuted (removing it costs
 integer model (\pmsd{91.34}{1.80}\%), an event-driven core that fits an
 iCE40UP5K FPGA and matches its integer reference on all 2,264 test inputs,
 and, in an appendix, an exact gate between event-driven and delta execution
-of spiking attention.
+of spiking attention, which saves 1.21--1.37 times the operations of the
+better fixed policy on SHD but only 1.01--1.08 times on released
+event-camera convolutional networks.
 \end{abstract}
 
 \section{Introduction}
@@ -106,7 +108,8 @@ test inputs after a fix that this conformance test exposed
 implement the same neuron; we state the gap.
 \end{enumerate}
 Appendix~\ref{sec:sgfa} adds a separate, incremental result on executing a
-trained spiking-attention network exactly with fewer operations.
+trained spiking-attention network exactly with fewer operations; the saving
+is task-dependent and largely vanishes on released event-camera networks.
 
 \section{Related work}
 \label{sec:related}

@@ -175,8 +175,8 @@ read per final model. All numbers MEASURED on the official SHD test file
 | Distilled single model | 95.63 +/- 0.18 (split), 95.82 +/- 0.23 (full-train), 3 seeds | recipe fixed before the test read |
 | Validation-chosen committees | 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | temperature scaling fitted on validation |
 | Place-tied first layer (our contribution) | 95.44 +/- 0.88 vs 95.55 +/- 0.54 dense (paired -0.11 +/- 1.05) | no accuracy gain; 373x fewer first-layer synaptic parameters |
-| Small integer model, 37,396 parameters (branch `research/esfa-clean`) | 91.34 +/- 1.80 (5 seeds) | bit-exact integer inference |
-| iCE40UP5K event-driven core (branch `research/esfa-silicon`) | no accuracy claimed (random weights) | 4,454 / 5,280 LC at 20 MHz; RTL bit-exact vs integer reference on all 2,264 test inputs (SIMULATION) |
+| Small integer model, 37,396 parameters (`results/shd_clean_small/`) | 91.34 +/- 1.80 (5 seeds) | bit-exact integer inference |
+| iCE40UP5K event-driven core (`hardware/silicon/`) | no accuracy claimed (random weights) | 4,454 / 5,280 LC at 20 MHz; RTL bit-exact vs integer reference on all 2,264 test inputs (SIMULATION) |
 
 The project target of 96.5% is not met by any model type.
 

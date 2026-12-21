@@ -1,7 +1,7 @@
 {
  "label": "SIMULATION (open-source FPGA flow: synthesis + place and route + static timing; no board)",
  "device": "iCE40UP5K-SG48",
- "top": "esfa_top_ice40 (esfa_core P=8 + 4x SB_SPRAM256KA weight memory)",
+ "top": "esfa_top_ice40 (esfa_core P=4, ADAPT=1; 2 SB_SPRAM256KA weight memory)",
  "yosys_cells": {
   "SB_CARRY": 545,
   "SB_DFF": 108,

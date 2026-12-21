@@ -24,7 +24,8 @@ def main(run_dir, out, cmd):
     f = [x["fmax_mhz"] for x in seeds if x["fmax_mhz"]]
     res = {
         "label": "SIMULATION (open-source FPGA flow: synthesis + place and route + static timing; no board)",
-        "device": "iCE40UP5K-SG48", "top": "esfa_top_ice40 (esfa_core P=8 + 4x SB_SPRAM256KA weight memory)",
+        "device": "iCE40UP5K-SG48", "top": "esfa_top_ice40 (esfa_core P=%s, ADAPT=%s; %d SB_SPRAM256KA weight memory)" % (
+            os.environ.get("LANES", "8"), os.environ.get("ADAPT", "0"), cells.get("SB_SPRAM256KA", 0)),
         "yosys_cells": cells, "seeds": seeds,
         "fmax_mhz_min": min(f), "fmax_mhz_max": max(f), "fmax_mhz_mean": sum(f) / len(f),
         "all_pass_at_target": all(x["timing"] == "PASS" for x in seeds),

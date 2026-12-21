@@ -91,3 +91,23 @@ any test read of batch 2:
     configuration come only from the cross-validation. This is closer to how
     published SHD results train (full training file).
   Neither final is chosen over the other after seeing test; both are reported.
+
+## 6. Batch 4 rules (fixed 2026-12-21, before any batch-4 test read)
+
+Purpose: efficiency operating points for the event-driven FPGA core (one
+recurrent layer, binary or count input) plus the pre-registered batch-3
+finals. Entry: `cloud/entry_small_batch4.sh`.
+
+* Batch-3 finals of G1 exactly as in section 5 (Final A and Final B, E* = 276).
+* Final A of G3 (1x128 + rate penalty, E* = 300 from screen 4). It is an
+  additional operating point (fewer hidden spikes), not a replacement for the
+  section-5 choice.
+* Screen 5 (validation only, `--no-test`, folds 0-4, seeds 300 + fold):
+  B1 = F5 with `--binary-input` (each active (step, channel) is one event),
+  B2 = G3 with `--binary-input`. Each configuration's own E* comes from
+  `cv_select.py` on the screen-5 results; Final A of B1 and of B2 is run at
+  that E*, on the instance, without looking at test.
+* Reporting: every final is reported as its own point on the accuracy versus
+  synaptic-operations (and FPGA cycles) plane. No point is chosen over another
+  after seeing test, and the small-model headline stays final 2 (F5) unless a
+  point is better on validation and on the pre-stated axis; all are listed.

@@ -44,6 +44,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--dt-ms", type=float, default=10.0)
     p.add_argument("--t-max-ms", type=float, default=1000.0)
     p.add_argument("--pool", type=int, default=5)
+    p.add_argument("--binary-input", action="store_true", help="clip binned counts to {0,1} (one input event per active (step, channel))")
     p.add_argument("--split", default="speaker", choices=["speaker", "fold", "random", "all"],
                    help="'all': train on every training speaker, no validation (needs --select-epoch)")
     p.add_argument("--val-fold", type=int, default=0, help="--split fold: which speaker fold is validation")
@@ -195,6 +196,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     t0 = time.time()
     train = load_split(args.data_dir, "train", args.dt_ms, args.t_max_ms, args.pool, args.cache_dir)
     test_meta = load_split(args.data_dir, "test", args.dt_ms, args.t_max_ms, args.pool, args.cache_dir)
+    if args.binary_input:
+        train.x.clamp_(max=1)
+        test_meta.x.clamp_(max=1)
     split = make_split(train, test_meta, args.split, args.val_fraction, args.split_seed, args.val_fold, args.n_folds)
     tr_idx = torch.from_numpy(split["train_idx"])
     va_idx = torch.from_numpy(split["val_idx"])

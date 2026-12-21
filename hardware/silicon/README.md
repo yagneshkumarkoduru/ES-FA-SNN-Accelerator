@@ -89,3 +89,29 @@ shift, saturation and subtractive reset; the trained small model
 (branch research/esfa-clean) uses learned shifts, an adaptation state,
 reset to zero and 16-bit wrap-around, so it cannot yet run bit-exactly on
 this core and no accuracy is claimed for the core.
+
+## Trained model on the core (ADAPT = 1, 2026-12-21)
+
+`rtl/esfa_core.v` has a second build, `ADAPT = 1`, that implements the trained
+integer ShiftAdapt neuron of `experiments/shd_clean` exactly: wrap-around
+16-bit synaptic sums, reset to zero, per-neuron leak shifts kv (3 bit) and
+adaptation state w with kw (4 bit), a and b (8 bit, one 8x16 multiply per lane
+mapped to an SB_MAC16), and a 20-bit readout with per-class shifts ko. The v
+memory holds the base value v - (v >>> kv) - w, so the synaptic adds of a step
+produce the same sum modulo 2^16 as the reference. Parameters and ko are
+loaded through `cfg_*` ports (in the iCE40 top: after the weight words on the
+byte port, 3 words per parameter word, then the ko words).
+
+| Item | Value | Class | Artifact |
+|---|---|---|---|
+| RTL vs integer reference, all 2,264 SHD test inputs, 5 trained seeds (final 2, F5, 37,396 parameters), P = 8 and P = 4 | 10 / 10 runs bit-exact (class and all 20 scores on every input); RTL test accuracy 92.45 / 88.16 / 91.87 / 91.83 / 92.40 = 91.34 +/- 1.80 | SIMULATION (Verilator) | `results/silicon/trained_conformance.json` |
+| Cycles per 1 s utterance, P = 4 | 453,700 mean over seeds (per seed 446k-457k), maximum 740,162 | SIMULATION | same |
+| iCE40UP5K fit, ADAPT = 1, P = 4 (5 seeds) | 4,244 / 5,280 LC (80 %), 25 / 30 EBR, 4 / 8 DSP, 2 / 4 SPRAM; Fmax 17.02-18.17 MHz (timing met at 12 MHz target) | SIMULATION (fit + static timing) | `results/silicon/ice40up5k_fit_adapt_p4.json` |
+| Latency at 16 MHz | 28.4 ms mean, 46.3 ms worst case per 1 s utterance (MODEL: cycles / clock) | MODEL | derived |
+| ADAPT = 1, P = 8 | does not fit (8,232 LC, 155 %) | SIMULATION | - |
+| Top level (byte-port load of weights, parameters and ko, then inference) | classes match the reference on the first samples tested (`tb/tb_top_ice40.v`) | SIMULATION (Icarus, iCE40 SPRAM model) | see EVIDENCE.md |
+| ADAPT = 0 (random-weight LIF demonstrator) after the refactor, P = 8 | 4,854 LC, 8 EBR, 4 SPRAM, Fmax 24.6-25.5 MHz; RTL still bit-exact vs `esfa_ref.py` on all test inputs | SIMULATION | `results/silicon/ice40up5k_fit.json` |
+
+Commands: `SIM=verilator LANES=4 bash flow/trained_sim.sh <name> <export.json> 16`;
+`ADAPT=1 LANES=4 bash flow/ice40.sh <out> 12 '1 2 3 4 5'`.
+No board, power or energy measurement was made.

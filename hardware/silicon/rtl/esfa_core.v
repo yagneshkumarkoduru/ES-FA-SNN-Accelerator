@@ -24,6 +24,21 @@
 //                 acc[k] += o[k] ; o[k] = o[k] - (o[k] >>> LEAK_SHIFT)
 // At end of sample: class = first argmax(acc); all state cleared.
 //
+// ADAPT = 1 build (trained ShiftAdapt models of experiments/shd_clean,
+// bit-exact with experiments/shd_clean/intsim.py and sim/trained_ref.py):
+//   * hidden synaptic adds wrap at V_W bits (no saturation);
+//   * the v memory holds the base value vb = v - (v >>> kv) - w of the
+//     previous step, so after the synaptic adds of step t it holds
+//     v' = wrap(v - (v >>> kv) + i - w) exactly as intsim (sums mod 2^V_W);
+//   * fire: z = v' >= THETA ; v = z ? 0 : v'  (reset to zero);
+//           w = wrap(w - (w >>> kw) + ((a*v) >>> 8) + (z ? b : 0));
+//           vb = wrap(v - (v >>> kv) - w)
+//     with per-neuron kv (3 bit), kw (4 bit), a, b (8 bit signed) from the
+//     parameter memory and a second state memory for w;
+//   * readout: O_W-bit accumulation without saturation and a per-class leak
+//     shift ko (3 bit): o += W2 rows; acc += o; o = o - (o >>> ko).
+// Parameters and ko are written through the cfg_* ports before inference.
+//
 // Token stream (in_op): 00 input event on channel in_chan, 01 end of time
 // step, 10 end of sample. Weight memory layout (word addresses):
 //   W1 row c : c*HW            (HW = N_HID/P words per row)
@@ -43,6 +58,8 @@ module esfa_core #(
     parameter LEAK_SHIFT = 3,
     parameter THETA      = 64,
     parameter RECURRENT  = 1,
+    parameter ADAPT      = 0,
+    parameter O_W        = V_W,
     // derived, do not override
     parameter HW         = N_HID / P,
     parameter OW         = (N_OUT + P - 1) / P,
@@ -51,7 +68,9 @@ module esfa_core #(
     parameter WM_DEPTH   = W2_BASE + N_HID * OW,
     parameter AW         = $clog2(WM_DEPTH),
     parameter CH_W       = (N_IN  > 1) ? $clog2(N_IN)  : 1,
-    parameter OC_W       = (N_OUT > 1) ? $clog2(N_OUT) : 1
+    parameter OC_W       = (N_OUT > 1) ? $clog2(N_OUT) : 1,
+    parameter HAW_P      = (HW > 1) ? $clog2(HW) : 1,
+    parameter OAW_P      = (OW > 1) ? $clog2(OW) : 1
 ) (
     input  wire                 clk,
     input  wire                 rst_n,
@@ -75,7 +94,17 @@ module esfa_core #(
     output reg  [ACC_W-1:0]     acc_val,
 
     // telemetry
-    output wire [3:0]           phase
+    output wire [3:0]           phase,
+
+    // ADAPT = 1 configuration (ignored when ADAPT = 0): per-lane parameter
+    // word {b[8], a[8], kw[4], kv[3]} x P for hidden word cfg_prm_addr, and
+    // P readout leak shifts ko[3] for readout word cfg_ko_addr
+    input  wire                 cfg_prm_we,
+    input  wire [HAW_P-1:0]     cfg_prm_addr,
+    input  wire [P*23-1:0]      cfg_prm_data,
+    input  wire                 cfg_ko_we,
+    input  wire [OAW_P-1:0]     cfg_ko_addr,
+    input  wire [P*3-1:0]       cfg_ko_data
 );
     // ------------------------------------------------------------------
     localparam OW_PAD = OW * P;
@@ -182,18 +211,47 @@ module esfa_core #(
     wire              o_re = (iss_op == Q_ADDO) || (iss_op == Q_LEAKO);
     wire [HA_W-1:0]   v_raddr = r_widx[HA_W-1:0];
     wire [OA_W-1:0]   o_raddr = r_widx[OA_W-1:0];
-    wire [P*V_W-1:0]  v_rdata, o_rdata;
+    wire [P*V_W-1:0]  v_rdata;
+    wire [P*O_W-1:0]  o_rdata;
     reg               v_we, o_we;
     reg  [HA_W-1:0]   v_waddr;
     reg  [OA_W-1:0]   o_waddr;
-    reg  [P*V_W-1:0]  v_wdata, o_wdata;
+    reg  [P*V_W-1:0]  v_wdata;
+    reg  [P*O_W-1:0]  o_wdata;
 
     esfa_ram #(.W(P*V_W), .D(HW), .AW(HA_W)) u_vmem (
         .clk(clk), .we(v_we), .waddr(v_waddr), .wdata(v_wdata),
         .re(v_re), .raddr(v_raddr), .rdata(v_rdata));
-    esfa_ram #(.W(P*V_W), .D(OW), .AW(OA_W)) u_omem (
+    esfa_ram #(.W(P*O_W), .D(OW), .AW(OA_W)) u_omem (
         .clk(clk), .we(o_we), .waddr(o_waddr), .wdata(o_wdata),
         .re(o_re), .raddr(o_raddr), .rdata(o_rdata));
+
+    // ADAPT = 1: adaptation state, per-neuron parameters, readout shifts
+    wire              f_re = (iss_op == Q_FIRE);
+    wire [P*V_W-1:0]  u_rdata;
+    wire [P*23-1:0]   prm_rdata;
+    reg               u_we;
+    reg  [HA_W-1:0]   u_waddr;
+    reg  [P*V_W-1:0]  u_wdata;
+    reg  [3*OW*P-1:0] ko_r;
+    generate
+        if (ADAPT != 0) begin : g_adapt_mem
+            esfa_ram #(.W(P*V_W), .D(HW), .AW(HA_W)) u_umem (
+                .clk(clk), .we(u_we), .waddr(u_waddr), .wdata(u_wdata),
+                .re(f_re), .raddr(v_raddr), .rdata(u_rdata));
+            esfa_ram #(.W(P*23), .D(HW), .AW(HA_W)) u_pmem (
+                .clk(clk), .we(cfg_prm_we), .waddr(cfg_prm_addr[HA_W-1:0]), .wdata(cfg_prm_data),
+                .re(f_re), .raddr(v_raddr), .rdata(prm_rdata));
+            always @(posedge clk or negedge rst_n) begin
+                if (!rst_n) ko_r <= {3*OW*P{1'b0}};
+                else if (cfg_ko_we) ko_r[cfg_ko_addr*3*P +: 3*P] <= cfg_ko_data;
+            end
+        end else begin : g_no_adapt_mem
+            assign u_rdata   = {P*V_W{1'b0}};
+            assign prm_rdata = {P*23{1'b0}};
+            always @(*) ko_r = {3*OW*P{1'b0}};
+        end
+    endgenerate
 
     // accumulator memory: read with omem in OLEAK, word a_idx/P in ARGMAX
     wire              a_re    = (iss_op == Q_LEAKO) || (state == S_ARGMAX);
@@ -208,7 +266,8 @@ module esfa_core #(
 
     // read-during-write forwarding (memory is read-first)
     reg              v_fwd, o_fwd;
-    reg [P*V_W-1:0]  v_fwd_d, o_fwd_d;
+    reg [P*V_W-1:0]  v_fwd_d;
+    reg [P*O_W-1:0]  o_fwd_d;
     always @(posedge clk) begin
         v_fwd   <= v_we && (v_waddr == v_raddr);
         o_fwd   <= o_we && (o_waddr == o_raddr);
@@ -216,7 +275,9 @@ module esfa_core #(
         o_fwd_d <= o_wdata;
     end
     wire [P*V_W-1:0] v_cur = v_fwd ? v_fwd_d : v_rdata;
-    wire [P*V_W-1:0] o_cur = o_fwd ? o_fwd_d : o_rdata;
+    wire [P*O_W-1:0] o_cur = o_fwd ? o_fwd_d : o_rdata;
+    // the u memory is only read in FIRE and written in FIRE; consecutive FIRE
+    // words have different addresses, so it needs no forwarding
 
     // ------------------------------------------------------------------
     // stage 2: lane arithmetic
@@ -232,48 +293,83 @@ module esfa_core #(
         end
     end
 
-    wire p_is_o = (p_op == Q_ADDO) || (p_op == Q_LEAKO);
-    wire [P*V_W-1:0] cur = p_is_o ? o_cur : v_cur;
-    wire [P*V_W-1:0] lane_sat, lane_leak;
+    wire [P*V_W-1:0] lane_vadd, lane_vfire, lane_unew;
+    wire [P*O_W-1:0] lane_oadd, lane_oleak;
     wire [P*ACC_W-1:0] lane_acc;
     wire [P-1:0]     lane_spk;
 
     genvar b;
     generate
         for (b = 0; b < P; b = b + 1) begin : g_lane
-            wire signed [V_W-1:0] sv  = cur[b*V_W +: V_W];
+            wire signed [V_W-1:0] sv  = v_cur[b*V_W +: V_W];
+            wire signed [O_W-1:0] so  = o_cur[b*O_W +: O_W];
             wire signed [W_W-1:0] w   = wm_rdata[b*W_W +: W_W];
             wire signed [V_W:0]   sum = {sv[V_W-1], sv} + {{(V_W + 1 - W_W){w[W_W-1]}}, w};
-            wire                  ovf = sum[V_W] ^ sum[V_W-1];
-            wire signed [V_W-1:0] sat = ovf ? {sum[V_W], {(V_W-1){~sum[V_W]}}} : sum[V_W-1:0];
             wire                  spk = (p_op == Q_FIRE) && (sv >= TH);
-            wire signed [V_W-1:0] vp  = spk ? (sv - TH) : sv;
-            wire signed [V_W-1:0] vl  = vp - (vp >>> LEAK_SHIFT);
             wire [ACC_W-1:0]      an  = a_rdata[b*ACC_W +: ACC_W] +
-                                        {{(ACC_W - V_W){sv[V_W-1]}}, sv};
-            assign lane_sat [b*V_W +: V_W] = sat;
-            assign lane_leak[b*V_W +: V_W] = vl;
-            assign lane_acc [b*ACC_W +: ACC_W] = an;
+                                        {{(ACC_W - O_W){so[O_W-1]}}, so};
             assign lane_spk[b] = spk;
+            assign lane_acc[b*ACC_W +: ACC_W] = an;
+            if (ADAPT == 0) begin : g_lif
+                wire                  ovf = sum[V_W] ^ sum[V_W-1];
+                wire signed [V_W-1:0] sat = ovf ? {sum[V_W], {(V_W-1){~sum[V_W]}}} : sum[V_W-1:0];
+                wire signed [V_W-1:0] vp  = spk ? (sv - TH) : sv;
+                wire signed [V_W-1:0] vl  = vp - (vp >>> LEAK_SHIFT);
+                wire signed [O_W:0]   osm = {so[O_W-1], so} + {{(O_W + 1 - W_W){w[W_W-1]}}, w};
+                wire                  oov = osm[O_W] ^ osm[O_W-1];
+                wire signed [O_W-1:0] osa = oov ? {osm[O_W], {(O_W-1){~osm[O_W]}}} : osm[O_W-1:0];
+                assign lane_vadd [b*V_W +: V_W] = sat;
+                assign lane_vfire[b*V_W +: V_W] = vl;
+                assign lane_unew [b*V_W +: V_W] = {V_W{1'b0}};
+                assign lane_oadd [b*O_W +: O_W] = osa;
+                assign lane_oleak[b*O_W +: O_W] = so - (so >>> LEAK_SHIFT);
+            end else begin : g_shiftadapt
+                wire [22:0]           pr  = prm_rdata[b*23 +: 23];
+                wire [2:0]            kv  = pr[2:0];
+                wire [3:0]            kw  = pr[6:3];
+                wire signed [7:0]     pa  = pr[14:7];
+                wire signed [7:0]     pb  = pr[22:15];
+                wire signed [V_W-1:0] su  = u_rdata[b*V_W +: V_W];
+                wire [2:0]            ko  = ko_r[(p_addr[OA_W-1:0] * P + b) * 3 +: 3];
+                wire signed [V_W-1:0] vr  = spk ? {V_W{1'b0}} : sv;
+                wire signed [V_W+7:0] prod = pa * vr;
+                wire signed [V_W+7:0] prs  = prod >>> 8;
+                // keep every operand signed and V_W wide so that >>> is arithmetic
+                wire signed [V_W-1:0] ush = su >>> kw;
+                wire signed [V_W-1:0] pls = prs[V_W-1:0];
+                wire signed [V_W-1:0] bz  = spk ? {{(V_W - 8){pb[7]}}, pb} : {V_W{1'b0}};
+                wire signed [V_W-1:0] un  = su - ush + pls + bz;
+                wire signed [V_W-1:0] vsh = vr >>> kv;
+                wire signed [V_W-1:0] vb  = vr - vsh - un;
+                wire signed [O_W-1:0] osh = so >>> ko;
+                wire signed [O_W-1:0] wex = {{(O_W - W_W){w[W_W-1]}}, w};
+                assign lane_vadd [b*V_W +: V_W] = sum[V_W-1:0];
+                assign lane_vfire[b*V_W +: V_W] = vb;
+                assign lane_unew [b*V_W +: V_W] = un;
+                assign lane_oadd [b*O_W +: O_W] = so + wex;
+                assign lane_oleak[b*O_W +: O_W] = so - osh;
+            end
         end
     endgenerate
 
     // stage-2 write-back straight into the state memories (and the CLEAR
     // pass, which never overlaps a stage-2 operation)
     always @(*) begin
-        v_we = 1'b0; v_waddr = p_addr[HA_W-1:0]; v_wdata = lane_sat;
-        o_we = 1'b0; o_waddr = p_addr[OA_W-1:0]; o_wdata = lane_sat;
+        v_we = 1'b0; v_waddr = p_addr[HA_W-1:0]; v_wdata = lane_vadd;
+        u_we = 1'b0; u_waddr = p_addr[HA_W-1:0]; u_wdata = lane_unew;
+        o_we = 1'b0; o_waddr = p_addr[OA_W-1:0]; o_wdata = lane_oadd;
         a_we = 1'b0; a_waddr = p_addr[OA_W-1:0]; a_wdata = lane_acc;
         case (p_op)
             Q_ADDH:  begin v_we = 1'b1; end
-            Q_FIRE:  begin v_we = 1'b1; v_wdata = lane_leak; end
+            Q_FIRE:  begin v_we = 1'b1; v_wdata = lane_vfire; u_we = (ADAPT != 0); end
             Q_ADDO:  begin o_we = 1'b1; end
-            Q_LEAKO: begin o_we = 1'b1; o_wdata = lane_leak; a_we = 1'b1; end
+            Q_LEAKO: begin o_we = 1'b1; o_wdata = lane_oleak; a_we = 1'b1; end
             default: ;
         endcase
         if (state == S_CLEAR) begin
             v_we = (r_widx < HW); v_waddr = r_widx[HA_W-1:0]; v_wdata = {P*V_W{1'b0}};
-            o_we = (r_widx < OW); o_waddr = r_widx[OA_W-1:0]; o_wdata = {P*V_W{1'b0}};
+            u_we = (ADAPT != 0) && (r_widx < HW); u_waddr = r_widx[HA_W-1:0]; u_wdata = {P*V_W{1'b0}};
+            o_we = (r_widx < OW); o_waddr = r_widx[OA_W-1:0]; o_wdata = {P*O_W{1'b0}};
             a_we = (r_widx < OW); a_waddr = r_widx[OA_W-1:0]; a_wdata = {P*ACC_W{1'b0}};
         end
     end

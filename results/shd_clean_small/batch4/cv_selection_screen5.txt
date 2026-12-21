@@ -1,0 +1,3 @@
+s5_B1_1x128_sm_bin                   params  37396 score  78.16 E* 296 last  78.16 rate 0.329
+s5_B2_1x128_sm_rate_bin              params  37396 score  76.89 E* 296 last  76.51 rate 0.151
+chosen: {'tag': 's5_B1_1x128_sm_bin', 'e_star': 296}

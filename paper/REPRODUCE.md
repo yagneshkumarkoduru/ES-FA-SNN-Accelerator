@@ -13,22 +13,25 @@ SHD train and test files from https://zenkelab.org/datasets/ (`shd_train.h5`,
 
 | Item | Result files | Produced by |
 |---|---|---|
+| Section 3 (hardware): Tables 2-5, Figures 1-2 | `results/silicon/trained_conformance.json`, `results/silicon/ice40up5k_fit_adapt_p4.json`, `results/silicon/top_ice40_adapt_p4_24samples.log`, `results/pareto/published_shd.json`, `results/shd_clean_small/final2/` and `results/shd_clean_small/batch4/` (training records and integer exports) | `SIM=verilator LANES=4 [BINARY=1] bash hardware/silicon/flow/trained_sim.sh <name> <export.json> 16`; `ADAPT=1 LANES=4 bash hardware/silicon/flow/ice40.sh <out> 12 '1 2 3 4 5'`; `tb/tb_top_ice40.v` (Icarus, iCE40 cell models); training: `cloud/entry_small_final2.sh`, `cloud/entry_small_batch4.sh` |
 | Table 1 (published references) | none (numbers as printed in the cited papers; protocol checked 2026-12-21) | - |
-| Table 2, Figure 1 | `results/shd_sota/final/20261202-<run>/summary.json` and `results/<tag>/seed_<s>.json` for runs 074755 (f_r1), 073630 + 073655 (f_r2, f_r3), 080717 (f_ssa), 074658 + 075300 (f_full), 110100 (f_kd), 110121 (f_kdfull) | `experiments/shd_sota/train.py` with the job lists `cloud/jobs/final_*.tsv` (one test read per run, at the end) |
-| Table 3 | `results/shd_sota/final/committee_pool24.json`, `committee_full_train.json` | `experiments/shd_sota/committee.py` (uses stored validation and test probabilities; the probability files stay in S3) |
-| Table 4, Figure 2 | `results/shd_sota/ablation/ablation_table.json` (from runs 20261202-115328, -115349, -115410) | `python experiments/shd_sota/ablation_table.py`; training job lists `cloud/jobs/ablation_*.tsv` |
-| Table 5 | `results/shd_clean_small/final2/results/final2_F5_1x128_qat_smreadout/` (seed JSONs), selection in `results/shd_clean_small/screen3/cv_selection.json`; screen 4 in `results/shd_clean_small/screen4/` | `experiments/shd_clean/train.py`, `cv_select.py`, `intsim.py`; entries `cloud/entry_small_*.sh` |
-| FPGA fit and conformance (Section 7) | `results/silicon/ice40up5k_fit.json`, `conformance_*.json` | `hardware/silicon/flow/ice40.sh <out> 20 '1 2 3 4 5'`; `SIM=verilator VARIANT=tb_rtl_icg hardware/silicon/flow/rtl_sim.sh <name> 0 8 --weight-seed 1 --scale-in 4.382 --scale-rec 2.191 --scale-out 16` (scales for 2 % and 10 % in `flow/run_activity_sets.sh`) |
-| Figure A1 | same files as Table 2 and Table 4 | `paper/make_figures.py` |
+| Table 6, Figure 3 | `results/shd_sota/final/20261202-<run>/summary.json` and `results/<tag>/seed_<s>.json` for runs 074755 (f_r1), 073630 + 073655 (f_r2, f_r3), 080717 (f_ssa), 074658 + 075300 (f_full), 110100 (f_kd), 110121 (f_kdfull) | `experiments/shd_sota/train.py` with the job lists `cloud/jobs/final_*.tsv` (one test read per run, at the end) |
+| Table 7 | `results/shd_sota/final/committee_pool24.json`, `committee_full_train.json` | `experiments/shd_sota/committee.py` (uses stored validation and test probabilities; the probability files stay in S3) |
+| Table 8, Figure 4 | `results/shd_sota/ablation/ablation_table.json` (from runs 20261202-115328, -115349, -115410) | `python experiments/shd_sota/ablation_table.py`; training job lists `cloud/jobs/ablation_*.tsv` |
+| Table 2 (training side) | `results/shd_clean_small/final2/results/final2_F5_1x128_qat_smreadout/` (seed JSONs), selection in `results/shd_clean_small/screen3/cv_selection.json`; screen 4 in `results/shd_clean_small/screen4/` | `experiments/shd_clean/train.py`, `cv_select.py`, `intsim.py`; entries `cloud/entry_small_*.sh` |
+| Random-weight LIF build (ADAPT = 0) fit and conformance | `results/silicon/ice40up5k_fit.json`, `conformance_*.json` | `hardware/silicon/flow/ice40.sh <out> 20 '1 2 3 4 5'`; `SIM=verilator VARIANT=tb_rtl_icg hardware/silicon/flow/rtl_sim.sh <name> 0 8 --weight-seed 1 --scale-in 4.382 --scale-rec 2.191 --scale-out 16` (scales for 2 % and 10 % in `flow/run_activity_sets.sh`) |
+| Figure 5 (appendix) | same files as Tables 6 and 8 | `paper/make_figures.py` |
 | Appendix A (earlier phase) | `results/shd_legacy/legacy_runs.json`, `legacy_runs.md`, `s3/<run-id>/` | `python experiments/legacy_runs_table.py <download_dir>` |
 | Appendix B (SG-FA) | SpikeGated-FlashAttention repository, `results/` | see `paper/REPRODUCE.md` there |
-| Cost (Section 4) | `results/spend_2026-12.json`, `results/spend_2026-09_10_legacy.json`, `results/ledger_esfa/` | `python experiments/spend_table.py` |
+| Cost (Section 5) | `results/spend_2026-12.json`, `results/spend_2026-09_10_legacy.json`, `results/ledger_esfa/` | `python experiments/spend_table.py` |
 
 ## Commands
 
 ```
 # figures (any Python with matplotlib)
 python paper/make_figures.py
+# markdown rendering of the paper (after a LaTeX + BibTeX build)
+python paper/tex2md.py
 # ablation table and paired tests
 python experiments/shd_sota/ablation_table.py
 # spend estimate from the run ledger

@@ -295,7 +295,7 @@
   },
   {
    "name": "hls4ml SNN",
-   "cite": "dillon2026",
+   "cite": "dillon2026hls4mlsnn",
    "acc": 73.9,
    "acc_sd": null,
    "seeds": 10,
@@ -310,6 +310,27 @@
     "luts": 78530
    },
    "short": "hls4ml SNN 2026"
+  },
+  {
+   "name": "YANA",
+   "short": "YANA 2026",
+   "cite": "pachideh2026yana",
+   "acc": null,
+   "acc_sd": null,
+   "seeds": null,
+   "protocol": "accuracy not reported",
+   "params": null,
+   "precision": "fixed point",
+   "sops": null,
+   "energy_uj": null,
+   "energy_method": null,
+   "hardware": {
+    "device": "Kria KR260",
+    "luts_core_deployment": 1687,
+    "bram36": 13.5,
+    "uram": 48,
+    "mhz": 100
+   }
   }
  ]
 }

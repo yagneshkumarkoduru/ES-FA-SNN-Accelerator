@@ -396,12 +396,23 @@
    "usd": 0.11,
    "end_basis": "end record",
    "purpose": "pilot: throughput and memory of place-tied SNN at 50k/500k/5M neurons, synthetic input, for the scale-ladder cost plan"
+  },
+  {
+   "run_id": "20261221-004223-esfa-small",
+   "project": "esfa-small",
+   "instance": "g6.xlarge",
+   "market": "on-demand",
+   "usd_per_h": 0.8048,
+   "hours": 3.584,
+   "usd": 2.88,
+   "end_basis": "end record",
+   "purpose": "batch 4 (on-demand: spot refused): batch-3 finals (G1 A+B), G3 final, binary-input screen 5 and its finals for the FPGA operating points; 35 jobs, test read once per final"
   }
  ],
  "total_usd_by_project": {
-  "esfa-small": 7.56,
+  "esfa-small": 10.44,
   "esfa-sota": 25.27
  },
- "total_usd": 32.83,
- "total_hours": 41.3
+ "total_usd": 35.71,
+ "total_hours": 44.88
 }

@@ -3,7 +3,7 @@
 # core in cycle-accurate RTL simulation and check it bit for bit against the
 # integer reference (class and all 20 readout scores per test input).
 # usage: trained_sim.sh <run_name> <export.json> <n_shards> [n_samples=0 (all)]
-#   SIM=verilator (default) or SIM=iverilog; LANES=8 (default) or 4
+#   SIM=verilator (default) or SIM=iverilog; LANES=8 (default) or 4; BINARY=1 for --binary-input models
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 NAME=$1; EXPORT=$2; SHARDS=$3; NS=${4:-0}
@@ -15,7 +15,7 @@ LANES=${LANES:-8}
 PARAMS=(-GADAPT=1 -GMAXTOK=4000000 -GP=$LANES)
 OBJ="$ESFA_RUNS/obj_trained_p$LANES"
 
-"$PY" "$SIL_DIR/sim/trained_ref.py" --export "$EXPORT" --shd "$SHD_TEST_H5" --out "$OUT/stim" --n "$NS" --lanes "$LANES" | tee "$OUT/ref_summary.json"
+"$PY" "$SIL_DIR/sim/trained_ref.py" --export "$EXPORT" --shd "$SHD_TEST_H5" --out "$OUT/stim" --n "$NS" --lanes "$LANES" ${BINARY:+--binary} | tee "$OUT/ref_summary.json"
 "$PY" "$SIL_DIR/sim/shard.py" split "$OUT/stim" "$SHARDS"
 
 if [ "$SIM" = verilator ]; then

@@ -1,0 +1,3 @@
+TOP RESULT samples=24 ok=24 bad=0
+PASS: top-level classes match the integer reference
+/mnt/c/Research/projects/ES-FA-SNN-Accelerator/hardware/silicon/tb/tb_top_ice40.v:99: $finish called at 693008718750 (1ps)

@@ -10,9 +10,9 @@
 
 \newcommand{\pmsd}[2]{#1\,$\pm$\,#2}
 
-\title{Spiking Keyword Spotting on SHD under Speaker-Disjoint Selection:\\
-Re-tuned Baselines, a Cochlea-Derived Place-Tied Delay Layer,\\
-and an Integer Path to a 5k-LUT FPGA}
+\title{A 91\% SHD Keyword Spotter in 4,244 FPGA Logic Cells:\\
+Bit-Exact Integer Spiking Inference on an iCE40UP5K,\\
+Evaluated under Speaker-Disjoint Selection}
 \author{Yagnesh Kumar Koduru\\Independent Researcher}
 \date{December 2026}
 
@@ -20,92 +20,81 @@ and an Integer Path to a 5k-LUT FPGA}
 \maketitle
 
 \begin{abstract}
-Many strong results on the Spiking Heidelberg Digits (SHD) benchmark select
-models on the test set, because the dataset has no validation split; results
-with held-out validation cluster at 93.2--93.8\%. We study spiking keyword
-spotting on SHD with whole training speakers held out for validation, every
-choice made on validation, and one test read per final model. Delay-network
-recipes assembled from published components (learnable synaptic delays,
-spiking neurons, speaker-variation and test-time augmentation) reach pool
-means of 94.31 to 95.56\% over 6--7 seeds, a distilled model \pmsd{95.63}{0.18}\% and a
-validation-chosen five-member committee 96.02\%. This is a re-tuned baseline,
-and the pre-specified rule picked the weakest delay-network recipe: validation and test
-ranks correlate at only 0.19. Our contribution is a first layer whose
-synaptic weights and delays depend only on the offset in cochlear place,
-motivated by a derivation from the SHD cochlea model that a vocal-tract
-length change translates the input along place. In a pre-registered
-six-seed ablation it matches the dense layer (\pmsd{$-0.11$}{1.05} points)
-with 373 times fewer first-layer synaptic parameters, but the derivation's
-prediction that channel warping is redundant is refuted (removing it costs
-\pmsd{2.08}{0.65} points). We also report a 37.4k-parameter bit-exact
-integer model (\pmsd{91.34}{1.80}\%), an event-driven core that fits an
-iCE40UP5K FPGA and matches its integer reference on all 2,264 test inputs,
-and, in an appendix, an exact gate between event-driven and delta execution
-of spiking attention, which saves 1.21--1.37 times the operations of the
-better fixed policy on SHD but only 1.01--1.08 times on released
-event-camera convolutional networks.
+Spiking neural networks are proposed for always-on keyword spotting because
+they promise small, low-power hardware, yet results on the Spiking Heidelberg
+Digits (SHD) benchmark are mostly floating-point accuracies, often selected on
+the test set, and the published FPGA implementations above 90\% use 20,000 to
+40,000 lookup tables. We show that a 37,396-parameter integer adaptive spiking
+network, trained with quantisation and selected by speaker-fold
+cross-validation, runs bit-exactly on a time-multiplexed event-driven core
+that fits a Lattice iCE40UP5K: 4,244 of 5,280 logic cells, 25 block RAMs, two
+single-port RAMs and four DSP blocks, with timing met at 17\,MHz. For each of
+five trained seeds the core reproduces the integer model on all 2,264 test
+utterances, giving \pmsd{91.34}{1.80}\% test accuracy at 28\,ms per 1\,s
+utterance at 16\,MHz (RTL simulation and place-and-route; no board was
+measured). This is 1.8 points below a float model of the same size with
+held-out validation and 3--4 points below the best test-selected SHD results,
+but it uses 4.8 to 9.5 times fewer logic elements (iCE40 logic cells against
+Xilinx lookup tables) than any published FPGA SHD design above 90\%. The same core trades accuracy for work without
+hardware changes, down to 0.61\,M synaptic accumulates and 9.8\,ms per
+utterance at \pmsd{87.11}{1.79}\%. Under the same strict protocol, larger float networks assembled from
+published components reach \pmsd{95.63}{0.18}\% (distilled) and 96.02\%
+(five-member committee), above the published held-out-validation results of
+93.2--93.8\%, and a cochlea-derived place-tied first layer matches the dense
+layer with 373 times fewer first-layer synaptic parameters.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-The Spiking Heidelberg Digits dataset \citep{sgfa_cramer2022shd} is the most
-widely used benchmark for temporal processing in spiking neural networks
-(SNNs). It has a training file of 8,156 spoken digits from 10 speakers and a
-test file of 2,264 digits in which 81\% of the samples come from two speakers
-who never occur in training. Because no validation split is provided,
-several of the best published accuracies (95--96.4\%) select models or epochs
-on the test file, which their authors state openly
-\citep{sgfa_hammouamri2024delays,sgfa_baronig2025adaptation,schoene2024eventssm,sgfa_wang2026spikcommander}.
-Results that hold out part of the training file for validation are
-1.5--3 points lower: \pmsd{93.79}{0.76}\% for SE-adLIF with a random 20\%
-split \citep{sgfa_baronig2025adaptation}, \pmsd{93.73}{0.69}\% for DelRec
-\citep{queant2025delrec}, \pmsd{93.5}{0.7}\% for EventProp with leave-one-speaker-out
-cross-validation \citep{sgfa_nowotny2025loss} and \pmsd{93.24}{1.0}\% for
-event-based delay learning \citep{meszaros2025eventdelay}. A random split
-shares speakers with training, so it measures a different generalisation
-gap from the one the test file measures.
+The case for spiking neural networks (SNNs) in keyword spotting is a hardware
+case: event-driven integer computation on a small device that listens all the
+time. The Spiking Heidelberg Digits dataset \citep{sgfa_cramer2022shd} is the
+standard benchmark for this class of model. It has a training file of 8,156
+spoken digits from 10 speakers and a test file of 2,264 digits in which 81\%
+of the samples come from two speakers who never occur in training.
 
-This paper asks two questions under a protocol that reproduces the test
-condition: validation on whole held-out training speakers, selection only
-on validation, one test read per final model. First, how far do published
-components go when tuned this way? Second, does a first layer built from the
-physics of the SHD front end help? We answer the first with a re-tuned
-baseline that we do not claim as a method, and the second with a
-pre-registered ablation whose outcome is mixed. We also take the smallest
-useful model down to integer arithmetic and an FPGA datapath, because the
-motivation for SNNs on this task is low-power hardware.
+Two things are missing from the SHD record. First, a deployable point at the
+small end: the strongest results are float models with 0.2--0.45\,M
+parameters, and the FPGA implementations that exceed 90\% use 20,488
+\citep{windhager2026lowpower} and 40,521 \citep{chen2025highthroughput}
+lookup tables (Table~\ref{tab:hw}). Second, an evaluation protocol that
+matches the test condition: because no validation split ships with SHD,
+several of the best published accuracies (95--96.4\%) choose models or epochs
+on the test file, which their authors state openly
+\citep{sgfa_hammouamri2024delays,sgfa_baronig2025adaptation,schoene2024eventssm,sgfa_wang2026spikcommander},
+and results with held-out validation are 1.5--3 points lower
+(Table~\ref{tab:published}).
+
+This paper fills the first gap and measures under the second. We are not the
+most accurate SHD system: our deployable model scores \pmsd{91.34}{1.80}\%,
+below float models of the same size. What we show is where the accuracy can
+live: on a 5k-LUT FPGA, bit-exact, with a selection protocol that never
+touches the test file.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \textbf{Measurements under speaker-disjoint selection.} With
-validation on training speakers 6 and 7 and one test read per model,
-delay-network recipes built from re-tuned published components give pool
-means of 94.31--95.56\%, a distilled
-student \pmsd{95.63}{0.18}\% and a validation-chosen five-member committee
-96.02\% (Section~\ref{sec:results}). We report every pool, including the
-fact that the pre-written selection rule chose the weakest of the three
-delay-network recipes, and we
-quantify why: validation accuracy on two held-out speakers ranks 24 models
-with a Spearman correlation of 0.19 to their test accuracy.
-\item \textbf{Place-tied delay synapses.} From the basilar-membrane model
-used to generate SHD we derive that a uniform vocal-tract-length change
-translates the spike raster along cochlear place. We build a first layer
-whose weights and delays depend only on place offset and test it with three
-comparisons fixed before launch (Section~\ref{sec:ablation}). It matches the
-dense layer in accuracy at 373 times fewer first-layer synaptic parameters
-and a 10.7 times smaller fan-out per input event. The derivation's second
-prediction, that linear warping of the channel axis is redundant, is
-refuted; the place-tied layer reduces, but does not remove, the dependence
-on that augmentation.
-\item \textbf{An integer path.} A 37,396-parameter adaptive network trained
-with quantisation and selected by speaker-fold cross-validation reaches
-\pmsd{91.34}{1.80}\% as a bit-exact integer model; an event-driven
-inference core for a network of that size fits 84\% of the logic of an
-iCE40UP5K FPGA at 22\,MHz and matches its integer reference on all 2,264
-test inputs after a fix that this conformance test exposed
-(Section~\ref{sec:integer}). The trained model and the core do not yet
-implement the same neuron; we state the gap.
+\item \textbf{SHD at 91\% on a 5k-LUT FPGA, bit-exact.} We map a trained
+37,396-parameter integer adaptive SNN (8-bit weights, 16-bit wrap-around
+state, learned bit-shift leaks) onto an event-driven core and fit it on an
+iCE40UP5K (4,244 logic cells). The RTL reproduces the integer model on every
+test input for five seeds, so the deployed accuracy is exactly
+\pmsd{91.34}{1.80}\%. Published FPGA SHD designs above 90\% use 4.8--9.5
+times more logic (Section~\ref{sec:hw}). Without changing the hardware, the
+same core runs lower-activity models down to 0.61\,M synaptic accumulates and
+9.8\,ms per utterance at \pmsd{87.11}{1.79}\% (Section~\ref{sec:oppoints}).
+\item \textbf{Speaker-disjoint selection throughout.} Every choice for the
+deployed model comes from five-fold speaker cross-validation and each final
+model reads the test file once; larger float models under a held-out-speaker
+split reach 95.63\% (distilled) and 96.02\% (committee), and we report that
+two validation speakers rank models poorly (Spearman 0.19,
+Section~\ref{sec:results}). The float recipes are re-tuned published methods.
+\item \textbf{A place-tied delay layer and its pre-registered ablation.} A
+first layer whose weights and delays depend only on cochlear-place offset,
+derived from the SHD cochlea model, matches the dense layer
+(\pmsd{$-0.11$}{1.05} points) with 373 times fewer first-layer synaptic
+parameters; the derivation's prediction that channel warping is redundant is
+refuted (Section~\ref{sec:ablation}).
 \end{enumerate}
 Appendix~\ref{sec:sgfa} adds a separate, incremental result on executing a
 trained spiking-attention network exactly with fewer operations; the saving
@@ -151,8 +140,12 @@ Audio \citep{bos2024xylo} are spiking recurrent processors with integer
 neuron state; bit-shift quantisation-aware training of integer LIF updates
 appears in recent work on Xylo \citep{addy2026hyvox}, and training through
 wrap-around arithmetic was studied for conventional networks
-\citep{ni2021wrapnet}. Our integer model and core are engineering in this
-tradition, not a new method.
+\citep{ni2021wrapnet}. On SHD, hardware results exist for Loihi and Loihi 2
+\citep{patinosaucedo2024hwaware,meszaros2025loihi2delays} and for FPGAs from
+small Zynq parts upward
+\citep{carpegna2025spikerplus,chen2025highthroughput,windhager2026lowpower,dillon2026hls4mlsnn,pachideh2026yana};
+Table~\ref{tab:hw} lists them. Our neuron and core are engineering in this
+tradition; what is new is the operating point.
 
 \begin{table}[t]
 \centering
@@ -179,7 +172,259 @@ SE-adLIF 1 layer, SHD$^\ast$ \citep{sgfa_baronig2025adaptation} & \pmsd{93.18}{0
 \end{tabular}}
 \end{table}
 
-\section{Method}
+\section{An integer SHD network on a 5k-LUT FPGA}
+\label{sec:hw}
+
+\subsection{Integer adaptive neuron}
+\label{sec:intneuron}
+
+The deployed model is one recurrent layer of 128 adaptive neurons on 140
+input channels (700 cochlear channels summed in groups of five, 10\,ms bins,
+$T=100$ steps), without delays: 36,864 8-bit weights plus 532 small
+per-neuron and per-class integers, 37,396 parameters in total. Its state
+update is integer, with every sum wrapping at 16 bits:
+\begin{align}
+  v' &= \mathrm{wrap}_{16}\big(v-(v\gg k_v)+i-u\big), \qquad z=[v'\ge64],
+  \qquad v\leftarrow v'(1-z), \label{eq:intv}\\
+  u &\leftarrow \mathrm{wrap}_{16}\big(u-(u\gg k_u)+((a\,v)\gg8)+b\,z\big),
+  \label{eq:intu}
+\end{align}
+where $i$ is the sum of input and recurrent synaptic weights for the step,
+$k_v\in[1,7]$ and $k_u\in[1,9]$ are learned per-neuron shifts and $a,b$ are
+learned 8-bit integers. A readout of 20 leaky integer accumulators,
+$o\leftarrow o-(o\gg k_o)+W_\mathrm{out}z$ with per-class shifts $k_o$, is
+summed over time, and the class is the first argmax. Training is
+quantisation-aware: shifts and $a,b$ are relaxed to reals and rounded with a
+straight-through estimator in the final 30\% of training, during which the
+forward pass is the exact integer model; the loss is cross-entropy on the
+time-averaged per-step softmax of the readout \citep{bittar2022baseline}.
+This is an integer, bit-shift form of adaptive LIF
+\citep{bittar2022baseline,sgfa_baronig2025adaptation}; learnable shift leaks
+under quantisation are published \citep{addy2026hyvox}, so we claim the
+deployment, not the neuron.
+
+\paragraph{Selection.} The ten training speakers are paired into five folds.
+Every screened configuration (width, depth, rate penalty, readout loss,
+state width) was trained once per fold without test reads; the
+configuration and epoch $E^\ast$ with the best fold-averaged EMA validation
+curve were fixed in advance, and each final seed $s$ trains with fold $s-1$
+held out and deploys the EMA weights of epoch $E^\ast$, with one test read.
+
+\subsection{Event-driven core}
+\label{sec:core}
+
+The core is a time-multiplexed datapath with $P$ lanes (Fig.~\ref{fig:pareto}
+reports $P=4$, the configuration that fits). For each step it (1) adds the
+recurrent weight rows of the neurons that fired at the previous step, (2)
+adds one weight row per input event (a count of $k$ in a bin is $k$
+events), (3) runs a fire pass over all neurons, and (4) adds one readout row
+per neuron that fired and updates the readout. Hidden spikes are kept as a
+list of (word, mask) pairs, so recurrent and readout work is proportional to
+the number of spikes. Weights live in the iCE40 single-port RAMs and are read
+one $P$-weight word per cycle.
+
+To make the core bit-exact with \eqref{eq:intv}--\eqref{eq:intu}, its
+membrane memory holds the base value $v-(v\gg k_v)-u$ of the previous step,
+so that steps (1) and (2) produce exactly $v'$ modulo $2^{16}$; the fire pass
+reads $v'$ and $u$, applies the threshold and the reset to zero, updates $u$
+with one $8\times16$-bit multiply per lane (an SB\_MAC16 block) and writes the
+next base value. Per-neuron $(k_v,k_u,a,b)$ sit in a parameter RAM and the
+readout uses 20-bit accumulators that never overflow on SHD (largest
+magnitude 12,000; scores up to 690,000 in 24 bits). Parameters are loaded
+after the weights through the same byte-wide host port.
+
+\subsection{Results}
+\label{sec:hwresults}
+
+\begin{table}[t]
+\centering
+\caption{The deployed model, one test read per seed. Seed $s$ holds out
+speaker fold $s-1$. ``RTL'' is the cycle-accurate simulation of the iCE40
+core ($P=4$) on all 2,264 test utterances; it matches the integer reference
+on the class and all 20 scores of every utterance for every seed.}
+\label{tab:small}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& Seed 1 & Seed 2 & Seed 3 & Seed 4 & Seed 5 & Mean $\pm$ SD \\
+\midrule
+Held-out speakers & 2, 6 & 3, 11 & 0, 7 & 1, 10 & 8, 9 & \\
+Test accuracy, RTL = integer model (\%) & 92.45 & 88.16 & 91.87 & 91.83 & 92.40 & \pmsd{91.34}{1.80} \\
+Utterances bit-exact (of 2,264) & 2,264 & 2,264 & 2,264 & 2,264 & 2,264 & \\
+Cycles per utterance (thousands, mean) & 455 & 446 & 454 & 457 & 456 & 454 \\
+Hidden spikes per neuron and step & 0.400 & 0.381 & 0.398 & 0.403 & 0.400 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Resource and activity profile of the deployed model on the core
+(mean over the five seeds and the 2,264 test utterances). MODEL marks a
+derived quantity.}
+\label{tab:profile}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value \\
+\midrule
+Weights & 36,864 at 8 bits (36\,KiB) \\
+Per-neuron and per-class integers & 128 $\times$ 23 bits, 20 $\times$ 3 bits \\
+Neuron and readout state & 128 $\times$ 2 $\times$ 16 bits, 20 $\times$ (20 + 24) bits (0.6\,KiB) \\
+Arithmetic & 16-bit wrap-around adds and shifts; one $8\times16$ multiply \\
+& per lane in the fire pass \\
+Input events per utterance & 8,229 \\
+Hidden spikes per utterance & 5,072 \\
+Synaptic accumulates per utterance & 1.80\,M (1.80\,MB of weights read) \\
+Cycles per utterance ($P=4$) & 453,700 mean, 740,162 worst case \\
+Latency at 16\,MHz (MODEL) & 28.4\,ms mean, 46.3\,ms worst case per 1\,s of audio \\
+iCE40UP5K resources & 4,244 / 5,280 LC, 25 / 30 EBR, 2 / 4 SPRAM, 4 / 8 DSP \\
+Static timing (5 placement seeds) & $F_\mathrm{max}$ 17.0--18.2\,MHz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:small} gives the deployed accuracy and Table~\ref{tab:profile}
+its cost. The core is bit-exact with the integer model on all 11,320
+seed-utterance pairs, so the FPGA accuracy is the model accuracy,
+\pmsd{91.34}{1.80}\%. Synthesis and place-and-route (Yosys and nextpnr
+\citep{shah2019nextpnr}) on the iCE40UP5K \citep{lattice2025ice40up} use 80\%
+of the logic cells and meet timing at 12\,MHz with a maximum frequency of
+17.0--18.2\,MHz over five placement seeds; at 16\,MHz the core needs 28\,ms on
+average for 1\,s of audio. The same build with $P=8$ needs 8,232 logic cells
+and does not fit. A top-level simulation that loads weights and parameters
+through the byte-wide host port and then classifies 24 utterances matches the
+reference on all 24.
+
+\paragraph{Comparison.} Table~\ref{tab:hw} and Fig.~\ref{fig:pareto} place
+the design among published SHD hardware. Every FPGA design above 90\% uses at
+least 20,488 lookup tables \citep{windhager2026lowpower}; the 93.4\% design of
+\citet{chen2025highthroughput} uses 40,521 lookup tables and 77 block RAMs.
+Our core uses 4,244 iCE40 logic cells, 4.8 and 9.5 times fewer. A Xilinx
+lookup table has six inputs and an iCE40 logic cell four, so the gap in
+silicon area is smaller than the ratio of counts; the comparison is
+nevertheless one between a 5k-cell device and devices with 70k--230k
+lookup tables. Two other caveats apply. Those designs report accuracy from a
+single run or a five-run mean with no validation split, while ours is
+selected by speaker-fold cross-validation, which can only make our number
+lower. They report measured or estimated power; we have no board
+measurement, so we compare logic and memory, not energy. The smallest
+published core, YANA \citep{pachideh2026yana}, uses 1,687 lookup tables but
+48 UltraRAM blocks (13.8\,Mbit) and reports no SHD accuracy; we use 0.6\,Mbit
+of on-chip RAM in total.
+
+\begin{table}[t]
+\centering
+\caption{Published SHD hardware with the figures each paper reports. LC:
+logic cell (4-input LUT and flip-flop); LUT: 6-input lookup table. Energy is
+per inference as reported (method in brackets); ``--'' not reported.}
+\label{tab:hw}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+System & Device & Logic and memory & Precision & SHD test acc.\ (\%), protocol & Latency, energy \\
+\midrule
+This work & iCE40UP5K & 4,244 LC, 25 EBR, 2 SPRAM, 4 DSP & 8-bit w, 16-bit state & \pmsd{91.34}{1.80}, 5 seeds, speaker-fold CV & 28\,ms at 16\,MHz; not measured \\
+\citet{chen2025highthroughput} & XC7Z020 & 40,521 LUT, 44,161 FF, 77 BRAM, 17 DSP & 8-bit w, 4-bit delay & 93.4, 1 run, not stated & 9.6\,ms; 282\,mW processor \\
+\citet{windhager2026lowpower} & ZCU102 & 20,488 LUT (time-multiplexed) & quantised & \pmsd{92.46}{0.69}, 5 runs, no validation & 552\,$\mu$J (FPGA) \\
+Spiker+ \citep{carpegna2025spikerplus} & XA7Z020 & 18,268 LC (Xilinx), 51 BRAM & 6/5-bit w, 8-bit neuron & 72.99, not stated & 0.54\,ms; 0.23\,mJ \\
+hls4ml SNN \citep{dillon2026hls4mlsnn} & XCZU7EV & 78,530 LUT & 10-bit fixed point & 73.9, 10-fold, random split & -- \\
+YANA \citep{pachideh2026yana} & KR260 & 1,687 LUT, 13.5 BRAM, 48 URAM & fixed point & not reported & -- \\
+Loihi 2 \citep{meszaros2025loihi2delays} & Loihi 2 & 1 chip & 8-bit w & 90.9, 1 seed, not stated & 1.54\,ms; 360\,$\mu$J (measured) \\
+Loihi \citep{patinosaucedo2024hwaware} & Loihi & 1 core & 8-bit w & 87, 1 run, not stated & 9.1\,ms; 28.4\,$\mu$J (dynamic only) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{figures/fig_pareto_fpga.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{figures/fig_pareto_params.pdf}
+\caption{Left: SHD test accuracy against logic used for FPGA implementations
+that report both (Table~\ref{tab:hw}). Right: accuracy against parameters;
+published float models (filled: held-out validation or cross-validation;
+open: test-selected or unstated) and ours (circles: float models of
+Section~\ref{sec:results}, with five-view test-time augmentation; diamond:
+the integer model that runs on the core).}
+\label{fig:pareto}
+\end{figure}
+
+\paragraph{Where it is not better.} At the same parameter count, the float
+one-layer SE-adLIF model reaches \pmsd{93.18}{0.74}\% with a random held-out
+split \citep{sgfa_baronig2025adaptation}, 1.8 points above our integer model
+(Fig.~\ref{fig:pareto}, right). Part of the gap is quantisation (2.3 points on
+our cross-validation before the softmax-sum readout loss recovered it) and
+part is the harder validation; we cannot separate them without running their
+recipe under our protocol. Our hidden layer is also busy (0.40 spikes per
+neuron and step), so input events dominate the work: 58\% of the synaptic
+accumulates come from the 8,229 input events. Lower-activity operating points
+are in Section~\ref{sec:oppoints}: they cut the work up to 2.9 times
+at a cost of up to 4.2 points.
+
+\paragraph{Conformance found a real bug.} The same flow with random weights
+and a plain LIF build of the core first matched the reference on only 554 of
+659 completed utterances. When the only word of hidden neurons that fired in
+a step was the last one read in the fire pass, its spikes entered the spike
+list in the same cycle in which the controller tested whether the list was
+empty, and their readout synapses were skipped. A bypass of the pipeline
+register fixed it; every run reported here is after the fix. Spot checks of a
+handful of utterances had passed before; only the full test set exposed it.
+
+\subsection{Operating points}
+\label{sec:oppoints}
+
+\begin{table}[t]
+\centering
+\caption{Operating points of the 37,396-parameter model on the core ($P=4$),
+five seeds each, one test read per seed, all bit-exact on all 2,264 test
+utterances. Configurations and epochs were fixed by speaker-fold
+cross-validation before any test read (rules in
+\texttt{docs/CLEAN\_PROTOCOL.md}, sections 4--6). Latency: cycles at 16\,MHz
+(MODEL).}
+\label{tab:oppoints}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Input, training & CV score (\%) & Test acc.\ (\%) & Input events & Hidden spike rate & Accumulates & Cycles (mean / worst) & Latency (ms) \\
+\midrule
+Counts (F5) & 78.01 & \pmsd{91.34}{1.80} & 8,229 & 0.40 & 1.80\,M & 454k / 740k & 28.4 \\
+Counts, rate penalty (G3) & 77.79 & \pmsd{90.06}{1.43} & 8,229 & 0.15 & 1.34\,M & 339k / 608k & 21.2 \\
+Binary input (B1) & 78.16 & \pmsd{87.70}{2.03} & 2,551 & 0.34 & 0.96\,M & 244k / 342k & 15.3 \\
+Binary input, rate penalty (B2) & 76.89 & \pmsd{87.11}{1.79} & 2,551 & 0.15 & 0.61\,M & 157k / 234k & 9.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_oppoints.pdf}
+\caption{Accuracy against synaptic accumulates per utterance for the four
+operating points of Table~\ref{tab:oppoints}; all run bit-exactly on the
+same iCE40 core.}
+\label{fig:oppoints}
+\end{figure}
+
+The same core runs every model of this family, so work per utterance can be
+traded for accuracy without changing the hardware (Table~\ref{tab:oppoints},
+Fig.~\ref{fig:oppoints}). A hidden-rate penalty (target 0.15) cuts hidden
+spikes 2.6 times and the cycles by 25\% for 1.3 points. Clipping the input
+to one event per active channel and bin reduces input events 3.2 times; with
+the rate penalty the core needs 0.61\,M accumulates and 9.8\,ms per
+utterance, 2.9 times fewer than the count-input model, at 87.11\%. The
+binary-input point shows the limit of our selection: its cross-validation
+score equalled that of the count-input model (78.16 against 78.01), yet its
+test accuracy is 3.6 points lower; held-out training speakers do not
+predict the two unseen test speakers well (Section~\ref{sec:results} reports
+the same for the float models). The two-layer model that cross-validation
+preferred in the last screen (2$\times$96, 43,796 parameters) does not map
+onto this one-layer core; its pre-registered finals reach
+\pmsd{91.28}{1.48}\% with a held-out fold and \pmsd{92.57}{1.28}\% trained on
+all ten speakers at the cross-validated epoch, the best small-model test
+result of this project, and a candidate for a two-layer core.
+
+\section{Larger float models: method}
 \label{sec:method}
 
 \subsection{Input and network}
@@ -282,7 +527,7 @@ size is the one with the higher validation accuracy. Distilled students are
 trained with an added KL term (weight 0.5) toward a committee of teachers
 evaluated on the same augmented batch \citep{hinton2015distilling}.
 
-\section{Experimental setup}
+\section{Larger float models: setup}
 \label{sec:setup}
 
 \paragraph{Data.} SHD \citep{sgfa_cramer2022shd}, official train and test
@@ -300,7 +545,7 @@ the EventProp protocol \citep{sgfa_nowotny2025loss}. Every final run reads
 the test file once and records the reading in its result file. The small
 integer model uses five speaker folds (two training speakers each) for
 cross-validation and deploys the EMA weights at the cross-validated epoch
-(Section~\ref{sec:integer}).
+(Section~\ref{sec:hw}).
 
 \paragraph{What was fixed before testing, and what was not.} Before any
 test read we committed the protocol, the three split recipes, the full-train
@@ -326,7 +571,7 @@ this study (pilots, screens, finals, ablations, small model) took 41.3
 instance-hours, about USD 33 at the recorded spot and on-demand prices
 (estimate from the run ledger; Section~\ref{sec:repro}).
 
-\section{Results}
+\section{Larger float models: results}
 \label{sec:results}
 
 \begin{figure}[t]
@@ -486,121 +731,48 @@ translation-equivariant layer covers. In addition, our layer is equivariant
 only to shifts by multiples of the stride (4 pooled channels, 0.1\,cm), while
 a 10\% vocal-tract change moves the raster by about 2.5 pooled channels.
 
-\section{Integer model and FPGA datapath}
-\label{sec:integer}
-
-\paragraph{Integer model.} The small model is one recurrent layer of 128
-adaptive neurons on the 140 pooled inputs, without delays (37,396
-parameters, 8-bit weights). Its state update is integer:
-\begin{align}
-  v' &= \mathrm{wrap}_{16}\big(v-(v\gg k_v)+i-u\big), \qquad z=[v'\ge64],
-  \qquad v\leftarrow v'(1-z),\\
-  u &\leftarrow \mathrm{wrap}_{16}\big(u-(u\gg k_u)+((a\,v)\gg8)+b\,z\big),
-\end{align}
-with per-neuron shifts $k_v,k_u$ and integers $a,b$ learned through a
-continuous relaxation and straight-through rounding during
-quantisation-aware training; the readout is the argmax of summed leaky
-integer accumulators. This is an integer, bit-shift form of adaptive LIF
-\citep{bittar2022baseline,sgfa_baronig2025adaptation}; learnable shift leaks
-under quantisation are published \citep{addy2026hyvox}, so we claim no
-method here. Selection used five speaker folds: every configuration was
-trained once per fold without test reads, and the configuration and epoch
-$E^\ast$ with the best fold-averaged EMA validation curve were deployed.
-
-\begin{table}[t]
-\centering
-\caption{Small model, final runs (one test read per seed). Seed $s$ holds
-out speaker fold $s-1$ during training. The deployed model is integer; the
-PyTorch integer mode and an independent NumPy integer path agree on every
-test sample.}
-\label{tab:small}
-\small
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-& Seed 1 & Seed 2 & Seed 3 & Seed 4 & Seed 5 & Mean $\pm$ SD \\
-\midrule
-Held-out speakers & 2, 6 & 3, 11 & 0, 7 & 1, 10 & 8, 9 & \\
-Test, integer-exact (\%) & 92.45 & 88.16 & 91.87 & 91.83 & 92.40 & \pmsd{91.34}{1.80} \\
-Hidden spikes per neuron and step & 0.400 & 0.381 & 0.398 & 0.403 & 0.400 & \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:small} gives the result: \pmsd{91.34}{1.80}\%, 1.8 points
-below the one-layer SE-adLIF model of the same size
-(\pmsd{93.18}{0.74}\%, random 20\% validation split,
-\citealp{sgfa_baronig2025adaptation}). The seed that holds out the hardest
-fold (speakers 3 and 11) is the outlier. On the five-fold validation the
-borrowed softmax-sum readout loss recovers the 2.3 points that quantisation
-costs; a rate penalty cuts hidden spikes 2.7 times for 0.2 points; an 18-bit
-state does not help, so the 16-bit wrap-around (75k--186k wraps over the test
-set) does not limit accuracy. A later screen chose a 2$\times$96 model
-(43,796 parameters) by the same rule, but its final runs were not made, so
-it has no test result.
-
-\paragraph{Event-driven core.} The core processes input events, recurrent
-spikes of the previous step and readout updates in a time-multiplexed
-datapath with $P=8$ lanes, 8-bit weights, 16-bit saturating membranes with
-leak $v-(v\gg3)$ and subtractive reset, and a list of the words of hidden
-neurons that fired, so recurrent and readout work scale with the number of
-spikes. On an iCE40UP5K \citep{lattice2025ice40up} the 37,376 weights of a
-140--128--20 network sit in the four 256-kbit single-port RAMs. Synthesis and
-place-and-route with Yosys and nextpnr \citep{shah2019nextpnr} use 4,454 of
-5,280 logic cells, 8 of 30 block RAMs and all 4 single-port RAMs, and close
-timing at 20\,MHz on 5 placement seeds (maximum frequency 21.8--22.5\,MHz).
-
-\paragraph{Conformance.} A Python integer reference with the same
-arithmetic and event order generates the expected class and all 20 readout
-accumulators for every SHD test input; the testbench compares them with the
-cycle-accurate RTL. With random weights scaled for 5\% hidden spikes, the
-first full-test-set run found 105 of 659 completed inputs with mismatching
-accumulators: when the only hidden word that fired in a step was the last one
-read, its spikes were pushed into the list in the same cycle in which the
-controller checked whether the list was empty, and their readout synapses were
-skipped. After a one-state fix (a bypass of the pipeline register), the RTL
-matches the reference on all 2,264 test inputs, at 55,800 $\pm$ 15,400
-cycles per input (2.8\,ms at 20\,MHz for 1\,s of audio).
-
-\paragraph{The remaining gap.} The trained model and the core differ: the
-model learns per-neuron leak shifts, carries an adaptation state, resets to
-zero and wraps, while the core uses one fixed shift, no adaptation, a
-subtractive reset and saturation. The core has run only random weights, so
-no accuracy is claimed for it. No board, power or ASIC measurement was made.
-
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-The main finding is about the benchmark rather than a mechanism: under
-speaker-disjoint selection, published components tuned with care exceed the
-published held-out-validation results by about 1.8 points, and committees
-and distillation add a few tenths more. That gap is large relative to seed
-noise, but three caveats bound it. The recipes benefited from an earlier,
-test-informed phase of this project; validation on two speakers could not
-choose among recipes, so the numbers above the rule-chosen pool are
-reported side by side rather than selected; and the comparison with other
-papers mixes protocols (Table~\ref{tab:published}). The place-tied layer is
-an honest null on accuracy with a large reduction in first-layer memory and
-fan-out; for hardware this matters only where the first layer dominates
-memory, which is not the case for our second layer. Its motivating
-derivation made one correct qualitative prediction (equivariance helps when
-warp augmentation is absent, exploratory) and one wrong one (warp is
-redundant). Everything was measured on one dataset; SSC and other front ends
-were not tested. Spread is reported over 3--7 seeds; a sign-flip test on 6
-pairs cannot reach $p<0.031$.
+\paragraph{What is claimed.} The contribution is an operating point that
+did not exist in the SHD record: more than 90\% test accuracy, selected
+without touching the test file, from a network that runs bit-exactly on a
+5,280-cell FPGA. Its value is deployability, not accuracy; the same
+parameter budget in floating point reaches about two points more, and the
+best test-selected float models about four. The neuron, the quantisation
+method, the event-driven organisation and the float recipes are published or
+straightforward; the place-tied layer is ours but gives parity, not a gain.
+
+\paragraph{Limitations.} (i) No board was built or measured, so there is no
+power or energy figure; logic, memory, cycles and latency come from
+place-and-route and RTL simulation. Energy figures published for other
+systems mix measured chip power, FPGA power and op-count estimates and are
+not comparable with each other either. (ii) Cross-family logic comparisons
+are approximate (4-input logic cells against 6-input lookup tables), and the
+FPGA designs we compare with report accuracy without a validation split.
+(iii) The deployed model has one recurrent layer of 128 neurons; the
+two-layer model that cross-validation preferred does not map onto this core.
+(iv) Everything was measured on SHD; SSC and other front ends were not
+tested. (v) The larger float models benefited from an earlier,
+test-informed phase of this project, validation on two speakers could not
+rank recipes, and their comparison with other papers mixes protocols
+(Table~\ref{tab:published}). (vi) Seeds are 3--7 per configuration; a
+sign-flip test on 6 pairs cannot reach $p<0.031$.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Measured with whole held-out speakers and single test reads, re-tuned
-spiking networks reach \pmsd{95.6}{0.2}\% (distilled single model) and
-96.0\% (five-member committee) on SHD, short of the project's 96.5\% target.
-A first layer tied across cochlear place, derived from the dataset's cochlea
-model, matches the dense layer with 373 times fewer first-layer synaptic
-parameters but does not improve accuracy, and the derivation's prediction
-about warp augmentation does not hold. The next steps are the two small-model
-finals that remain unrun (about USD 1.5 of GPU time), training the integer
-model with the core's exact arithmetic, and testing the place-tied layer on a
-second auditory dataset.
+A 37,396-parameter integer spiking network, selected by speaker-fold
+cross-validation, classifies SHD at \pmsd{91.34}{1.80}\% on an event-driven
+core that fits 80\% of an iCE40UP5K and reproduces the model bit for bit on
+every test utterance; published FPGA SHD designs above 90\% use 4.8--9.5
+times more logic. Larger float networks under the same protocol reach 95.6\%
+(distilled) and 96.0\% (committee), short of the project's 96.5\% target, and
+a cochlea-derived place-tied layer matches the dense first layer with 373
+times fewer synaptic parameters. The decisive next step is a board
+measurement of power and energy per utterance on an iCE40UP5K development
+board (about USD 50), followed by a two-layer core for the configuration that
+cross-validation preferred.
 
 \section*{Data and code availability}
 \label{sec:repro}
@@ -615,8 +787,14 @@ table and figure to its result files and commands:
 \item Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}:
 file \path{ablation_table.json} in \path{results/shd_sota/ablation/},
 produced by \path{experiments/shd_sota/ablation_table.py};
-\item Table~\ref{tab:small}: \path{results/shd_clean_small/final2/};
-\item FPGA fit and conformance: \path{results/silicon/};
+\item Table~\ref{tab:small}: \path{results/shd_clean_small/final2/} (training)
+and \path{results/silicon/trained_conformance.json} (RTL), produced by
+\path{hardware/silicon/flow/trained_sim.sh};
+\item Table~\ref{tab:profile} and the FPGA fit:
+\path{results/silicon/ice40up5k_fit_adapt_p4.json}, produced by
+\path{hardware/silicon/flow/ice40.sh};
+\item Table~\ref{tab:hw} and Fig.~\ref{fig:pareto}:
+\path{results/pareto/published_shd.json} (published values as printed);
 \item cost: \path{results/spend_2026-12.json}, produced by
 \path{experiments/spend_table.py};
 \item figures: \path{paper/make_figures.py}.

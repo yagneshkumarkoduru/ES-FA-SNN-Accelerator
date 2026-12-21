@@ -95,9 +95,85 @@ def fig_valtest(r):
     save(fig, "fig_valtest")
 
 
+def ours_small():
+    """Trained 37.4k integer model on the ADAPT = 1, P = 4 core (iCE40UP5K fit)."""
+    conf = json.load(open(os.path.join(ROOT, "results", "silicon", "trained_conformance.json")))
+    fit = json.load(open(os.path.join(ROOT, "results", "silicon", "ice40up5k_fit_adapt_p4.json")))
+    runs4 = [x for x in conf["runs"] if x["lanes"] == 4 and x["model"] == "F5"]
+    assert all(x["bit_exact"] for x in runs4)
+    acc = [100 * x["rtl_test_acc"] for x in runs4]
+    return {"acc": st.mean(acc), "sd": st.stdev(acc), "lc": fit["seeds"][0]["utilisation"]["ICESTORM_LC"][0]}
+
+
+def fig_pareto_fpga():
+    pub = json.load(open(os.path.join(ROOT, "results", "pareto", "published_shd.json")))["systems"]
+    o = ours_small()
+    fig, ax = plt.subplots(figsize=(3.6, 2.5))
+    for s in pub:
+        hw = s.get("hardware") or {}
+        if "luts" not in hw:
+            continue
+        ax.scatter(hw["luts"], s["acc"], s=22, marker="s", facecolors="none", edgecolors=C_REF, zorder=2)
+        ax.annotate(s["short"], (hw["luts"], s["acc"]), fontsize=5.5,
+                    xytext=(4, -3), textcoords="offset points", color=C_REF)
+    ax.errorbar(o["lc"], o["acc"], yerr=o["sd"], fmt="o", color=C_OURS, ms=4, capsize=2, zorder=3)
+    ax.annotate("this work, iCE40UP5K\n(speaker-fold CV, 5 seeds)", (o["lc"], o["acc"]), fontsize=5.5,
+                xytext=(6, -20), textcoords="offset points", color=C_OURS)
+    ax.set_xscale("log")
+    ax.set_xlim(2500, 200000)
+    ax.set_ylim(70, 96)
+    ax.set_xlabel("logic used (iCE40 LCs or Xilinx LUTs, log scale)")
+    ax.set_ylabel("SHD test accuracy (%)")
+    save(fig, "fig_pareto_fpga")
+
+
+def fig_pareto_params(r):
+    pub = json.load(open(os.path.join(ROOT, "results", "pareto", "published_shd.json")))["systems"]
+    o = ours_small()
+    fig, ax = plt.subplots(figsize=(3.6, 2.5))
+    for s in pub:
+        if not s.get("params") or s.get("hardware"):
+            continue
+        held = ("held out" in s["protocol"]) or ("CV" in s["protocol"])
+        ax.scatter(s["params"], s["acc"], s=18, marker="^" if held else "v",
+                   facecolors=C_REF if held else "none", edgecolors=C_REF, zorder=2)
+    pts = {"f_r3": 216064, "f_r1": 690176, "f_kd": 690176, "f_ssa": 155028}
+    for tag, n in pts.items():
+        t = [x[0] for x in r[tag].values()]
+        ax.errorbar(n, st.mean(t), yerr=st.stdev(t), fmt="o", color=C_OURS, ms=3, capsize=2, zorder=3)
+    ax.errorbar(37396, o["acc"], yerr=o["sd"], fmt="D", color=C_OURS, ms=3.5, capsize=2, zorder=3)
+    ax.set_xscale("log")
+    ax.set_xlabel("parameters (log scale)")
+    ax.set_ylabel("SHD test accuracy (%)")
+    ax.scatter([], [], marker="^", color=C_REF, label="published, held-out validation or CV")
+    ax.scatter([], [], marker="v", facecolors="none", edgecolors=C_REF, label="published, test-selected or unstated")
+    ax.scatter([], [], marker="o", color=C_OURS, label="ours, speaker-disjoint (float, TTA)")
+    ax.scatter([], [], marker="D", color=C_OURS, label="ours, integer, runs on the iCE40 core")
+    ax.legend(fontsize=5.2, frameon=False, loc="lower right")
+    save(fig, "fig_pareto_params")
+
+
+def fig_oppoints():
+    conf = json.load(open(os.path.join(ROOT, "results", "silicon", "trained_conformance.json")))["summary"]
+    pts = [("F5", "count input"), ("G3", "count, rate penalty"), ("B1", "binary input"), ("B2", "binary, rate penalty")]
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    for k, lab in pts:
+        c = conf[f"{k}_P4"]
+        ax.errorbar(c["sop_mean"] / 1e6, c["acc_mean"], yerr=c["acc_sd"], fmt="o", color=C_OURS, ms=3.5, capsize=2)
+        ax.annotate(f"{lab}\n{c['latency_ms_16mhz_mean']:.0f} ms at 16 MHz", (c["sop_mean"] / 1e6, c["acc_mean"]),
+                    fontsize=5.5, xytext=(5, -10), textcoords="offset points")
+    ax.set_xlabel("synaptic accumulates per utterance (millions)")
+    ax.set_ylabel("SHD test accuracy (%)")
+    ax.set_xlim(0.4, 2.3)
+    save(fig, "fig_oppoints")
+
+
 if __name__ == "__main__":
     r = runs()
     fig_pools(r)
     fig_ablation(r)
     fig_valtest(r)
+    fig_pareto_fpga()
+    fig_pareto_params(r)
+    fig_oppoints()
     print(sorted(os.listdir(OUT)))

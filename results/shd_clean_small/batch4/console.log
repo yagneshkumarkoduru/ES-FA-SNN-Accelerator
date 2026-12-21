@@ -1,0 +1,100 @@
+run 20261221-004223-esfa-small start 2026-12-21T00:43:11Z
+Shutdown scheduled for Mon 2026-12-21 05:48:11 UTC, use 'shutdown -c' to cancel.
+GPU 0: NVIDIA L4 (UUID: GPU-eca4daea-73bd-c7b8-6676-2e3a7662dc3a)
+3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Linux-7.0.0-1021-aws-x86_64-with-glibc2.39
+commit 87a9908c26b584aa9607d09320f2b57db977aeb9
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 595.112.13
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+2.12.1+cu130 13.0
+/opt/pytorch/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+train (8156, 100, 140)
+test (2264, 100, 140)
+[start 0] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 1] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 2] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 3] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 4] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 5] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 6] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 7] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 8] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 9] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 10] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 11] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 12] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 13] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 14] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 15] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 16] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 17] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 18] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 19] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 20] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 21] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 22] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 23] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 24] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[queue] done
+/opt/run/code/experiments/shd_clean/cv_select.py:42: RuntimeWarning: Mean of empty slice
+  mean = np.nanmean(curves, axis=0)
+s5_B1_1x128_sm_bin                   params  37396 score  78.16 E* 296 last  78.16 rate 0.329
+s5_B2_1x128_sm_rate_bin              params  37396 score  76.89 E* 296 last  76.51 rate 0.151
+chosen: {'tag': 's5_B1_1x128_sm_bin', 'e_star': 296}
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 1 --val-fold 0 --hidden 128  --select-epoch 296 --tag final4A_B1_1x128_sm_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 2 --val-fold 1 --hidden 128  --select-epoch 296 --tag final4A_B1_1x128_sm_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 3 --val-fold 2 --hidden 128  --select-epoch 296 --tag final4A_B1_1x128_sm_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 4 --val-fold 3 --hidden 128  --select-epoch 296 --tag final4A_B1_1x128_sm_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 5 --val-fold 4 --hidden 128  --select-epoch 296 --tag final4A_B1_1x128_sm_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 1 --val-fold 0 --hidden 128 --rate-target 0.15 --rate-lambda 2.0 --select-epoch 296 --tag final4A_B2_1x128_sm_rate_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 2 --val-fold 1 --hidden 128 --rate-target 0.15 --rate-lambda 2.0 --select-epoch 296 --tag final4A_B2_1x128_sm_rate_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 3 --val-fold 2 --hidden 128 --rate-target 0.15 --rate-lambda 2.0 --select-epoch 296 --tag final4A_B2_1x128_sm_rate_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 4 --val-fold 3 --hidden 128 --rate-target 0.15 --rate-lambda 2.0 --select-epoch 296 --tag final4A_B2_1x128_sm_rate_bin
+python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --aug-ch-shift 4 --aug-time-stretch 0.2 --aug-drop-ch 0.1 --aug-drop-t 0.05 --no-delays --qat --readout-loss softmax_sum --out /opt/run/out/results --select-weights ema --split fold --binary-input --seed 5 --val-fold 4 --hidden 128 --rate-target 0.15 --rate-lambda 2.0 --select-epoch 296 --tag final4A_B2_1x128_sm_rate_bin
+
+[start 0] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 1] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 2] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 3] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 4] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 5] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 6] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 7] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 8] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[start 9] python3 experiments/shd_clean/train.py --data-dir /opt/run/data --cache-dir /opt/run/cache --ckpt-dir /opt/run/out/ckpt --cuda-graph --epochs 300 --ema 0.995 --
+[queue] done
+final3A_G1_2x96_sm                 n=5 params=   43796 val 78.58+-6.18 test 91.28+-1.48 int 91.28
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/statistics.py", line 331, in _exact_ratio
+    return (x.numerator, x.denominator)
+            ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'numerator'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/run/code/experiments/shd_clean/aggregate.py", line 85, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/opt/run/code/experiments/shd_clean/aggregate.py", line 71, in main
+    s = summarize(tag_dir)
+  File "/opt/run/code/experiments/shd_clean/aggregate.py", line 56, in summarize
+    "val_acc_selected": _ms([d["selected"]["val_acc"] for d in seeds]),
+                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/run/code/experiments/shd_clean/aggregate.py", line 21, in _ms
+    return {"mean": round(100 * st.mean(vals), 2), "std": round(100 * st.stdev(vals), 2) if len(vals) > 1 else None,
+                                ~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/statistics.py", line 488, in mean
+    T, total, n = _sum(data)
+                  ~~~~^^^^^^
+  File "/usr/lib/python3.13/statistics.py", line 197, in _sum
+    for n, d in map(_exact_ratio, values):
+                ~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/statistics.py", line 334, in _exact_ratio
+    raise TypeError(msg)
+TypeError: can't convert type 'NoneType' to numerator/denominator
+entry exit code 0
+final sync 2026-12-21T04:17:40Z (end)

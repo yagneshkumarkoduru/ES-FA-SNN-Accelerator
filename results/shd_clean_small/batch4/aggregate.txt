@@ -1,0 +1,1 @@
+final3A_G1_2x96_sm                 n=5 params=   43796 val 78.58+-6.18 test 91.28+-1.48 int 91.28

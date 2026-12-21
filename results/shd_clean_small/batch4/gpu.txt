@@ -1,0 +1,3 @@
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 595.112.13
+2.12.1+cu130 13.0

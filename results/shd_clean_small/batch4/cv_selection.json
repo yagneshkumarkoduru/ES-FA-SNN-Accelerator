@@ -1,0 +1,64 @@
+{
+ "chosen": {
+  "e_star": 296,
+  "tag": "s5_B1_1x128_sm_bin"
+ },
+ "configs": {
+  "s5_B1_1x128_sm_bin": {
+   "e_star": 296,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.8042,
+    "1": 0.7494,
+    "2": 0.7885,
+    "3": 0.8316,
+    "4": 0.737
+   },
+   "ema_val_last_epoch_mean": 0.7816,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7969,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7969,
+   "score_smoothed_mean_ema_val": 0.7816,
+   "val_rate_mean": 0.3289
+  },
+  "s5_B2_1x128_sm_rate_bin": {
+   "e_star": 296,
+   "eligible_from_epoch": 211,
+   "ema_val_at_e_star_per_fold": {
+    "0": 0.7972,
+    "1": 0.761,
+    "2": 0.7475,
+    "3": 0.8132,
+    "4": 0.7277
+   },
+   "ema_val_last_epoch_mean": 0.7651,
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "int_exact_val_mean_at_per_run_selection": 0.7878,
+   "params": 37396,
+   "per_run_best_val_mean_(optimistic)": 0.7878,
+   "score_smoothed_mean_ema_val": 0.7689,
+   "val_rate_mean": 0.1508
+  }
+ },
+ "generated": "2026-12-21T03:24:00+00:00",
+ "git": {
+  "branch": "research/esfa-clean",
+  "commit": "87a9908c26b584aa9607d09320f2b57db977aeb9",
+  "source": "git archive pax header",
+  "tracked_files_dirty": false
+ },
+ "rule": "(fixed before any test read, see docs/CLEAN_PROTOCOL.md section 4):\nfor each configuration (result tag) trained once on each of the 5 speaker\nfolds, average the per-epoch EMA validation accuracy over the folds,\nrestrict to the epochs in which the model is deployable (delays hardened,\ninteger mode for QAT runs), and smooth with a centred 5-epoch moving average.\nThe configuration score is the maximum of that curve and E* is its argmax.\nThe chosen configuration is the one with the highest score; its final runs\ndeploy the EMA weights of epoch E* (no per-run selection)."
+}

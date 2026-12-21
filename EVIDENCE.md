@@ -14,11 +14,74 @@ model. Paper: `paper/main.tex` / `paper/PAPER.md`.
 | Distilled students | 95.63 +/- 0.18 (split, 3 seeds); 95.82 +/- 0.23 (full-train, 3 seeds) | recipe fixed before test | same |
 | Committees (24-model split pool) | 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | members, temperatures, rule on validation | `results/shd_sota/final/committee_pool24.json` |
 | Place-tied first layer (ours), pre-registered ablation | 95.44 +/- 0.88 vs dense 95.55 +/- 0.54; paired -0.11 +/- 1.05 (6 seeds, p = 1.0): **no gain**; 373x fewer layer-1 synaptic parameters | validation | `results/shd_sota/ablation/ablation_table.json` |
-| Small integer model, 37,396 params (branch research/esfa-clean) | 91.34 +/- 1.80 (5 seeds, bit-exact integer) | speaker-fold CV | that branch, `results/shd_clean_small/final2/` |
-| iCE40UP5K core (branch research/esfa-silicon) | no accuracy (random weights); 4,454 / 5,280 LC, 20 MHz, 2,264 / 2,264 test inputs bit-exact vs integer reference | SIMULATION | that branch, `results/silicon/` |
+| Small integer model, 37,396 params (`results/shd_clean_small/`) | 91.34 +/- 1.80 (5 seeds, bit-exact integer); runs bit-exactly on the iCE40 core (below) | speaker-fold CV | `results/shd_clean_small/final2/`, `results/silicon/trained_conformance.json` |
+| iCE40UP5K core, ADAPT = 1, P = 4 (`hardware/silicon/`) | **91.34 +/- 1.80 on the core** (RTL = integer model on all 2,264 test inputs, 5 seeds); 4,244 / 5,280 LC, 25 EBR, 2 SPRAM, 4 DSP, Fmax 17.0-18.2 MHz, 28.4 ms per utterance at 16 MHz | SIMULATION (RTL + place-and-route; no board) | `results/silicon/` |
 
 Target 96.5% (owner, single models and committees): **not met** (best
 single-model pool 95.63 / 95.82, best committee 96.02).
+
+### Where ES-FA wins: SHD above 90% on a 5k-LUT FPGA (2026-12-21, Addenda 2 and 3)
+
+Class: SIMULATION for hardware (cycle-accurate RTL, Verilator; Yosys +
+nextpnr place-and-route; no board, no power measurement), MEASURED for
+accuracy (training on AWS, one test read per seed).
+
+The 96.5% target is not met. The axis where ES-FA is clearly better is
+deployability: the 37,396-parameter integer model now runs **bit-exactly**
+on an event-driven core that fits a Lattice iCE40UP5K.
+
+| Item | Value | Source |
+|---|---|---|
+| Core build | `rtl/esfa_core.v` ADAPT = 1 (ShiftAdapt neuron exactly as `intsim.py`: wrap-around 16-bit sums, reset to zero, learned kv/kw shifts, 8x16 adaptation multiply per lane, per-class readout shifts), P = 4 lanes | `hardware/silicon/README.md` |
+| Bit-exactness | 5 seeds x 2,264 test inputs: class and all 20 scores equal to the integer reference on every input (also P = 8, 5 seeds) | `results/silicon/trained_conformance.json` |
+| Accuracy on the core | 92.45 / 88.16 / 91.87 / 91.83 / 92.40 = **91.34 +/- 1.80** (speaker-fold CV, one test read per seed) | same |
+| iCE40UP5K fit (5 placement seeds) | 4,244 / 5,280 LC (80%), 25 / 30 EBR, 2 / 4 SPRAM, 4 / 8 DSP; Fmax 17.02-18.17 MHz (timing met at 12 MHz) | `results/silicon/ice40up5k_fit_adapt_p4.json` |
+| Cycles, latency | 453,720 mean, 740,162 worst per 1 s utterance; 28.4 / 46.3 ms at 16 MHz (MODEL) | `results/silicon/trained_conformance.json` |
+| Top level | byte-port load of weights, parameters and ko, then 24 utterances: 24 / 24 classes match | `results/silicon/top_ice40_adapt_p4_24samples.log`, `tb/tb_top_ice40.v` |
+| P = 8 | does not fit (8,232 LC) | - |
+
+Published FPGA SHD designs with reported accuracy above 90% (as printed):
+Chen et al. 2025 (arXiv 2511.01158, ISOCC), 93.4%, 1 run, no validation split,
+40,521 LUT, 44,161 FF, 77 BRAM, 17 DSP on XC7Z020; Windhager et al. 2026
+(arXiv 2611.32758), 92.46 +/- 0.69 (5 runs, test set, no validation), 20,488
+LUT time-multiplexed on ZCU102. ES-FA uses 4.8x and 9.5x fewer logic elements
+(iCE40 4-input LCs against Xilinx 6-input LUTs, so the area gap is smaller than
+the count ratio). Smaller published FPGA SHD designs score 73-74% (Spiker+,
+hls4ml SNN); YANA (arXiv 2604.03432) uses 1,687 LUT but 48 URAM (13.8 Mbit)
+and reports no SHD accuracy. Data: `results/pareto/published_shd.json`;
+figures `paper/figures/fig_pareto_fpga.pdf`, `fig_pareto_params.pdf`.
+
+Where ES-FA is not better: at the same parameter count the float one-layer
+SE-adLIF reaches 93.18 +/- 0.74 (random 20% validation), 1.8 points more;
+the best test-selected float models are about 4 points higher. No energy
+claim is made (no board); a board measurement (iCE40UP5K development board,
+about USD 50) is the next step.
+
+### Small-model batch 4 (run 20261221-004223-esfa-small, collected 2026-12-21)
+
+Rules fixed before any batch-4 test read: `docs/CLEAN_PROTOCOL.md` section 6
+(commit 87a9908). g6.xlarge on-demand (spot refused), 3.58 h, about USD 2.88.
+Artifacts: `results/shd_clean_small/batch4/` (per-seed JSONs, screen 5,
+`cv_selection.json`; integer exports in `int_exports/`, checkpoints in S3).
+
+| Config (37,396 params unless noted) | CV score | Test (int-exact, 5 seeds) | Hidden rate | Accumulates / utterance | Core cycles (P = 4), latency at 16 MHz |
+|---|---:|---|---:|---:|---|
+| F5 counts (final 2, for reference) | 78.01 | 91.34 +/- 1.80 | 0.40 | 1.80 M | 454k, 28.4 ms |
+| G3 counts + rate penalty | 77.79 | 90.06 +/- 1.43 | 0.15 | 1.34 M | 339k, 21.2 ms |
+| B1 binary input | 78.16 | 87.70 +/- 2.03 | 0.34 | 0.96 M | 244k, 15.3 ms |
+| B2 binary input + rate penalty | 76.89 | 87.11 +/- 1.79 | 0.15 | 0.61 M | 157k, 9.8 ms |
+| G1 2x96 (43,796 params), Final A (held-out fold) | 79.25 | 91.28 +/- 1.48 | 0.35 | 1.82 M | does not map (2 layers) |
+| G1 2x96, Final B (all 10 speakers, epoch 276) | 79.25 | **92.57 +/- 1.28** | 0.35 | 1.85 M | does not map (2 layers) |
+
+All G3, B1 and B2 seeds run bit-exactly on the P = 4 core
+(`results/silicon/trained_conformance.json`). Negative: binary input matched
+the count model on cross-validation (78.16 vs 78.01) but loses 3.6 points on
+test; held-out training speakers do not predict the unseen test speakers.
+G1 Final B (92.57) is the best small-model test result of the project; it is
+pre-registered (section 5), not test-selected, but needs a two-layer core.
+
+Spend for Addendum 2/3 (allotment USD 8): USD 2.88 (one on-demand g6.xlarge,
+confirmed terminated; one spot request refused, no instance).
 
 ### Place-tied delay ablation (runs 20261202-115328, -115349, -115410; collected from S3 2026-12-21)
 
@@ -90,6 +153,7 @@ epoch, the 95.14% of run 20261001-182007 is a per-epoch test peak, and the
 | Period | Basis | USD |
 |---|---|---|
 | 2026-12-02, all 37 ES-FA cloud runs (esfa-sota 25.27, esfa-small 7.56) | run ledger launch/end times x recorded spot or on-demand list price (MODEL) | 32.83 (41.3 instance-hours) |
+| 2026-12-21, small-model batch 4 (1 run) | same | 2.88 (3.58 instance-hours) |
 | 2026-09-16 to 2026-10-11, 57 runs with a device record | first-to-last S3 write per run x on-demand c6i.8xlarge 1.36 or g5.xlarge 1.006 USD/h (upper-bound MODEL; earlier per-campaign notes below sum to about 380 USD for the runs they cover) | at most 1,103 |
 
 Sources: `results/spend_2026-12.json`, `results/spend_2026-09_10_legacy.json`

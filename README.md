@@ -159,6 +159,16 @@ measurement, no power measurement).
 
 ### 5.1 SHD (Spiking Heidelberg Digits) keyword spotting, speaker-disjoint protocol
 
+**Headline (where ES-FA wins).** ES-FA is not the most accurate SHD system.
+Its advantage is the operating point: a 37,396-parameter integer spiking
+network, selected without touching the test file, runs bit-exactly on an
+event-driven core that fits a 5,280-cell Lattice iCE40UP5K (4,244 logic
+cells) at 91.34 +/- 1.80% test accuracy. Published FPGA SHD designs above 90%
+use 20,488 to 40,521 lookup tables (4.8x to 9.5x more logic, counting iCE40
+cells against Xilinx LUTs). Float models of the same size reach about 2 points
+more and the best test-selected models about 4 points more. Comparison data:
+`results/pareto/published_shd.json`; figures in `paper/figures/`.
+
 Preprint: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`,
 markdown `paper/PAPER.md`, reproduction map `paper/REPRODUCE.md`). Full
 ledger: [`EVIDENCE.md`](EVIDENCE.md), section "Current status (2026-12-21)".
@@ -175,8 +185,10 @@ read per final model. All numbers MEASURED on the official SHD test file
 | Distilled single model | 95.63 +/- 0.18 (split), 95.82 +/- 0.23 (full-train), 3 seeds | recipe fixed before the test read |
 | Validation-chosen committees | 95.85 / 96.02 / 95.76 (3 / 5 / 7 members) | temperature scaling fitted on validation |
 | Place-tied first layer (our contribution) | 95.44 +/- 0.88 vs 95.55 +/- 0.54 dense (paired -0.11 +/- 1.05) | no accuracy gain; 373x fewer first-layer synaptic parameters |
-| Small integer model, 37,396 parameters (`results/shd_clean_small/`) | 91.34 +/- 1.80 (5 seeds) | bit-exact integer inference |
-| iCE40UP5K event-driven core (`hardware/silicon/`) | no accuracy claimed (random weights) | 4,454 / 5,280 LC at 20 MHz; RTL bit-exact vs integer reference on all 2,264 test inputs (SIMULATION) |
+| Small integer model, 37,396 parameters (`results/shd_clean_small/`) | 91.34 +/- 1.80 (5 seeds) | integer; selected by speaker-fold CV; runs bit-exactly on the iCE40 core |
+| Same model on the iCE40UP5K event-driven core (`hardware/silicon/`, ADAPT = 1, P = 4) | **91.34 +/- 1.80** (bit-exact on all 2,264 test inputs, 5 seeds) | 4,244 / 5,280 LC, 25 EBR, 2 SPRAM, 4 DSP; 28.4 ms per utterance at 16 MHz (SIMULATION, no board) |
+| Lower-activity models on the same core | 90.06 +/- 1.43 (1.34 M accumulates), 87.11 +/- 1.79 (0.61 M accumulates, 9.8 ms) | rate penalty and binary input, bit-exact |
+| Two-layer 2x96 small model (43,796 parameters) | 91.28 +/- 1.48 (held-out fold), 92.57 +/- 1.28 (all speakers, CV epoch) | pre-registered finals; needs a two-layer core |
 
 The project target of 96.5% is not met by any model type.
 
